@@ -1,0 +1,908 @@
+{
+  "alignment_revision": "floor_vertical_center_v1",
+  "color_space": {
+    "BaseColor": "sRGB",
+    "EmissionMask": "raw/linear",
+    "FaceMask": "raw/linear",
+    "RimMask": "raw/linear",
+    "Symbol": "sRGB + straight alpha"
+  },
+  "confidence": "medium",
+  "constraints": [
+    "Not automatically applied to any USD or runtime controller.",
+    "ONPreview is a flat color illustration, never a PBR input.",
+    "Metallic/roughness recommendations are starting points, not measured values.",
+    "FaceMask selects metallic face only; glyph/emission inserts are dielectric. RimMask selects chrome trim.",
+    "Square UV files: use design.aspect as the physical face width/height ratio.",
+    "No braille, baked reflections, exposure highlights or implied certification.",
+    "Dangsan floor 1 and up arrow observed; other display glyphs/down direction are derived."
+  ],
+  "entries": [
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#969493",
+        "font": "sans",
+        "glyph": "#e1e7ed",
+        "led": "#619bff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/up/yangcheongu_office/up_yangcheongu_office.png",
+          "sha256": "9e7f829bb21b5d7f005b857a94efdb264dfb67710d033849eb5da6c954eacde8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/yangcheongu_office/_maps/up_yangcheongu_office_EmissionMask.png",
+          "sha256": "100e96b94368fbdd9f8cadf9da65ea0230fb922e88b010058f00462c2d5f20a4",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/yangcheongu_office/_maps/up_yangcheongu_office_FaceMask.png",
+          "sha256": "b2c88538f0e2b94a9a5022102ead42e43c98b487fdc7ffa83518dc03ec1490f2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/up/yangcheongu_office/_maps/up_yangcheongu_office_ONPreview.png",
+          "sha256": "51b69de60d3828baa58861542105deed1a8ba06a7cd942b10ad1f5632c9e9015",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/yangcheongu_office/_maps/up_yangcheongu_office_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/up/yangcheongu_office/_maps/up_yangcheongu_office_Symbol.png",
+          "sha256": "aa1928bc2ebb74929b4250a2a62ebe4ad489ef8802a32ac25ae827ec62b16b54",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "up",
+      "kind": "hall",
+      "on_evidence": "observed ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#969493",
+        "font": "sans",
+        "glyph": "#e1e7ed",
+        "led": "#619bff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/down/yangcheongu_office/down_yangcheongu_office.png",
+          "sha256": "4e9c0f09a03af2a3f7e66cf91bdf8c7bf3be4c687025f85a36a61d270440c8e7",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/yangcheongu_office/_maps/down_yangcheongu_office_EmissionMask.png",
+          "sha256": "5f787c266f460218410e7fc705ae444b2dfaa809c3d842586668196f2ef3501a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/yangcheongu_office/_maps/down_yangcheongu_office_FaceMask.png",
+          "sha256": "a2efe826107fd88706be7956332abb9b5694e6041f800cfaa7d573ab690f72e8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/down/yangcheongu_office/_maps/down_yangcheongu_office_ONPreview.png",
+          "sha256": "7516cc8fd0b8f6d7e9f640356b487d58d6dcce81e70e1a7e98e5104f3ff42a30",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/yangcheongu_office/_maps/down_yangcheongu_office_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/down/yangcheongu_office/_maps/down_yangcheongu_office_Symbol.png",
+          "sha256": "049772adce2c8cf64ae8f9350e0d0883ac47bf57f3e17f6409b710c0b77b34c7",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "down",
+      "kind": "hall",
+      "on_evidence": "observed ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#969493",
+        "font": "sans",
+        "glyph": "#e1e7ed",
+        "led": "#619bff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/yangcheongu_office/floor_B1.png",
+          "sha256": "dcc63746adafc0bcd5c1f12a21eb479c60165fb5bb5d3e462b74ced3de4dad9a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/yangcheongu_office/_maps/floor_B1_EmissionMask.png",
+          "sha256": "213c811367952b0c16770c82a120607f38fc6b2a29ee9235b0f8d2a459fe02c2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/yangcheongu_office/_maps/floor_B1_FaceMask.png",
+          "sha256": "f2d253cf6c16e55d047fdfcce0fd82f7645a557c78b7857ac957eeea8d229adb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/yangcheongu_office/_maps/floor_B1_ONPreview.png",
+          "sha256": "716ecf7aed08200012361a24202907509d82f3b4349816a73506e96f0606edeb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/yangcheongu_office/_maps/floor_B1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B1/yangcheongu_office/_maps/floor_B1_Symbol.png",
+          "sha256": "0f805cfbfbabd8efba652c85c8e8258cf64cd30b77e9eac95e408c26239d950f",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B1",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#969493",
+        "font": "sans",
+        "glyph": "#e1e7ed",
+        "led": "#619bff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/1/yangcheongu_office/floor_1.png",
+          "sha256": "dc8fc54e8a545c1a736139dd53c0d4fe4be4023e9f45821730997499623b1ca8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/yangcheongu_office/_maps/floor_1_EmissionMask.png",
+          "sha256": "97ea1c98e8c7288be6efa866a57a6259308c4dee35d2159390cf57e95875d721",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/yangcheongu_office/_maps/floor_1_FaceMask.png",
+          "sha256": "a8303819b1f772811e6ee31d70361b4ecbbdb9db7265d1a1a93dcfc053850b81",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/1/yangcheongu_office/_maps/floor_1_ONPreview.png",
+          "sha256": "ada79e9dbb6d8ab74b5e587b17d4dbc10d80c7e8174dbdf9034cf89810653e15",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/yangcheongu_office/_maps/floor_1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/1/yangcheongu_office/_maps/floor_1_Symbol.png",
+          "sha256": "265fe68149da38bb1b4f48d392df40d31ae49a5d5abe81bf2439f566be6ec661",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "1",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#969493",
+        "font": "sans",
+        "glyph": "#e1e7ed",
+        "led": "#619bff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/2/yangcheongu_office/floor_2.png",
+          "sha256": "076b22f3c075ac2672bfe76accc9decd9cf7b7f2b7c3dc7c8ad31ddb803b2b09",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/yangcheongu_office/_maps/floor_2_EmissionMask.png",
+          "sha256": "0679c83d4ee5af4af124dadb81fe433bdee4980468b750e4e665183d269aef27",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/yangcheongu_office/_maps/floor_2_FaceMask.png",
+          "sha256": "45310e992ca1a5c0735820fbc8d337c3a3c187ed68f7f3e6360f7ce30376e3bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/2/yangcheongu_office/_maps/floor_2_ONPreview.png",
+          "sha256": "1bf34713bd0183230e821f3f580f2e6b96efce2a8e1cf702bc7b0fa4bced102e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/yangcheongu_office/_maps/floor_2_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/2/yangcheongu_office/_maps/floor_2_Symbol.png",
+          "sha256": "0817af1b270f66eae5b9353bd7d66a259263ef4562dd07e8c9aa25931fb7b4ed",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "2",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#969493",
+        "font": "sans",
+        "glyph": "#e1e7ed",
+        "led": "#619bff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/3/yangcheongu_office/floor_3.png",
+          "sha256": "4c9af90c5865ddf3414efb472aff2ca046e77989f12223409e904c0f389401e5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/yangcheongu_office/_maps/floor_3_EmissionMask.png",
+          "sha256": "e3c214c4dbfe8b95e19d43086a55c46cd69bf676c290b817d7dc9bc774af901e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/yangcheongu_office/_maps/floor_3_FaceMask.png",
+          "sha256": "b97fa47a3e3239e4a21ba76323a85658e7cedde1104d1b8c0cc79b8e5d1e8dbd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/3/yangcheongu_office/_maps/floor_3_ONPreview.png",
+          "sha256": "6f6baf353d2ff9a4bb669f5327dd6fbc59f392c027d61b1f11e4a0761a70eef0",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/yangcheongu_office/_maps/floor_3_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/3/yangcheongu_office/_maps/floor_3_Symbol.png",
+          "sha256": "c25085f5d6d9b7082defcec9c62d04362929aee96ff1134ba87b234fc909b47d",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "3",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#969493",
+        "font": "sans",
+        "glyph": "#e1e7ed",
+        "led": "#619bff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/4/yangcheongu_office/floor_4.png",
+          "sha256": "6970561131896dc72f40621d1cba000d542793c6548bd4e8d67e07ac978bc2dd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/yangcheongu_office/_maps/floor_4_EmissionMask.png",
+          "sha256": "d5f8ea6c13c89a03a95a4f22245136ca9b73ed7ded29f43257cb953fd5f8c2c8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/yangcheongu_office/_maps/floor_4_FaceMask.png",
+          "sha256": "115f36a50a5b7aed5c1e117b951ee20e26491e08c0743e46631689904aaec032",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/4/yangcheongu_office/_maps/floor_4_ONPreview.png",
+          "sha256": "c865d37396bc02ff5056ef660aa630e573b5167e14f3cf51e50e2cdcdde118bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/yangcheongu_office/_maps/floor_4_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/4/yangcheongu_office/_maps/floor_4_Symbol.png",
+          "sha256": "e9f36e06fb9f494f68aab2001738490935d0862238088a8ca070739370b0ad03",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "4",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#969493",
+        "font": "sans",
+        "glyph": "#e1e7ed",
+        "led": "#619bff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/5/yangcheongu_office/floor_5.png",
+          "sha256": "c26f117693f34f00fc820593187bf0c1f1051db77ce251471934607ea69c5b8b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/yangcheongu_office/_maps/floor_5_EmissionMask.png",
+          "sha256": "9de54431fafed2f10e26b1d0618ca2fc2df65e9e2b5902f2f563bfa99a8cade1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/yangcheongu_office/_maps/floor_5_FaceMask.png",
+          "sha256": "cae370b6c9d5deb96bd28bec77595d749ff649c839918c973ea898101e538ceb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/5/yangcheongu_office/_maps/floor_5_ONPreview.png",
+          "sha256": "6109c45d84d2ab106a88a6035169e07a7d1d67c7ce91cb1caa43d54372bf7e00",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/yangcheongu_office/_maps/floor_5_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/5/yangcheongu_office/_maps/floor_5_Symbol.png",
+          "sha256": "677a5ec49e03cbfa36d779842fd7e5bd00f51c3dec68e6b4ee96b5a5a59a44ad",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "5",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#969493",
+        "font": "sans",
+        "glyph": "#e1e7ed",
+        "led": "#619bff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/6/yangcheongu_office/floor_6.png",
+          "sha256": "24588e74e307055d6b7b44fa60c1cf192bd0fc8418f872ced0a99a1b1654b3e8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/yangcheongu_office/_maps/floor_6_EmissionMask.png",
+          "sha256": "c50b4cba40feedc0791cbb1d31d3e54e04f36617af0d7a4b82cbc39b51953fd0",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/yangcheongu_office/_maps/floor_6_FaceMask.png",
+          "sha256": "42d01411295714531beac9207a078ef95938db8ecf3fe409b8f825307ae24fef",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/6/yangcheongu_office/_maps/floor_6_ONPreview.png",
+          "sha256": "c95e38e206dae8004587b8133b0b701a0f70543fb610eb7c0c20dc05c82d0c3c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/yangcheongu_office/_maps/floor_6_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/6/yangcheongu_office/_maps/floor_6_Symbol.png",
+          "sha256": "e9aa9ca409be2119a1ae5247200f2bc5d512aeafa1d0035df4a508e0baa5df9f",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "6",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#969493",
+        "font": "sans",
+        "glyph": "#e1e7ed",
+        "led": "#619bff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/7/yangcheongu_office/floor_7.png",
+          "sha256": "85bd5009311ffc20a216e766430bb8b3277874dec7f74f722eda81e06f7fe3d3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/yangcheongu_office/_maps/floor_7_EmissionMask.png",
+          "sha256": "1d1a74ecc4d835465c4c1c9c9ea6817e870a894fed8a64fc73d029db93fef877",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/yangcheongu_office/_maps/floor_7_FaceMask.png",
+          "sha256": "1844749256e050a0d8f52df269cb0cb8816d55f65d2e94cd43e025a9a63e853e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/7/yangcheongu_office/_maps/floor_7_ONPreview.png",
+          "sha256": "6d32b8aee58bde944e50b4b1abf75a38b84adf8bcbdad3f20be133ffead42d88",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/yangcheongu_office/_maps/floor_7_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/7/yangcheongu_office/_maps/floor_7_Symbol.png",
+          "sha256": "26fa11ea307c13852fb34fd81d71cab7212fc36d757468e1dcc37b10065d84fa",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "7",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    }
+  ],
+  "environment": "yangcheongu_office",
+  "extra_assets": [],
+  "fonts": {
+    "bold": {
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895"
+    },
+    "italic": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
+      "sha256": "c80fa7f2ffa0e01d4d8dcd6a6d1e43eda665222d1b4db597dde1174c456006cf"
+    },
+    "sans": {
+      "path": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+      "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08"
+    },
+    "serif": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+      "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+    },
+    "thin": {
+      "path": "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+      "sha256": "37e90bba45a2a1172d9f6078e45daebaa1b4e537943205cc1309f142a254fe40"
+    }
+  },
+  "layout": "basic_sibling_environment_v1",
+  "layout_notes": [
+    "BaseColor is the sole PNG at each inside_btn/<key>/<env> or outside_btn/<key>/<env> root.",
+    "Symbol, EmissionMask, FaceMask, RimMask and ONPreview live under _maps/.",
+    "Accessibility remains a static hall decal under outside_btn/accessibility/<env>/.",
+    "Controller and generator code are unchanged; environment selection/output layout migration is deferred."
+  ],
+  "notes": "반사 원형 캡. 사진에서 대기 문자/링은 희고 선택 시 청색~청보라. 완전 소등 상태/대기 백색 발광 여부는 미확인. 청색 번짐은 굽지 않음. 브론즈 주변 반사를 고유 캡색으로 확정하지 않음.",
+  "photo_count": 10,
+  "photos": [
+    {
+      "file": "yangcheongu_office_CP/2024-05-21-15-34-57.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "59a3a969e82ac90bf4badd5b6acc6fdf49a952701a9623438c03d19cdb5870d0"
+    },
+    {
+      "file": "yangcheongu_office_CP/2024-05-21-15-45-41.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "ee4784d91fd3303e6214bbb28c48659148f2dadb07fa8bddfaf7f95dedbc643b"
+    },
+    {
+      "file": "yangcheongu_office_CP/2024-05-21-15-46-07.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "251fa944ecf6b138440949626ed50593858fd57d25a60e4d9873781d3a605c03"
+    },
+    {
+      "file": "yangcheongu_office_CP/2024-05-21-16-08-08.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "81584b4a55783c07d735eda303d769408799e734df2cc5fa7ae78bbde00a0e3d"
+    },
+    {
+      "file": "yangcheongu_office_CP/2024-05-21-16-12-17.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "049721008b849e38ed3fc523779a2b5e6ddd2bf4224528791a6bb655bea416e4"
+    },
+    {
+      "file": "yangcheongu_office_CP/2024-05-21-16-13-47.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "07880cf289ad621cc0a73b42412bcc1e6514e3f7824aa4c39e80a2868ab73dbb"
+    },
+    {
+      "file": "yangcheongu_office_CP/2024-05-21-16-20-33.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "f4e6369215d3703ad3671f415adff335c59c88bd7ae2b410ce04500c96055da9"
+    },
+    {
+      "file": "yangcheongu_office_CP/2024-05-21-16-22-08.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "606ea99e029748d91f5d461513d4053fddf51941a63e3f4df1a84f1ab5044995"
+    },
+    {
+      "file": "yangcheongu_office_CP/2024-05-21-16-24-52.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "3f5e42a4996e15195c774cc1b5709385fbec2d00e881fd16de124ba4019df186"
+    },
+    {
+      "file": "yangcheongu_office_CP/2024-05-21-16-29-04.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "b700db864a8dc0963a7bafb52957f8c70177cc58d2fa82575ffd8e4c99e66dd9"
+    }
+  ],
+  "references": [
+    {
+      "crop_xyxy_normalized": [
+        0.39,
+        0.13,
+        0.64,
+        0.36
+      ],
+      "file": "yangcheongu_office_CP/2024-05-21-16-08-08.jpg",
+      "role": "hall blue down"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.1,
+        0.03,
+        0.78,
+        0.4
+      ],
+      "file": "yangcheongu_office_CP/2024-05-21-16-22-08.jpg",
+      "role": "cabin blue B1/4"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0,
+        0,
+        1,
+        0.5
+      ],
+      "file": "yangcheongu_office_CP/2024-05-21-16-24-52.jpg",
+      "role": "cabin white idle / blue selected"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.26,
+        0.05,
+        0.55,
+        0.46
+      ],
+      "file": "yangcheongu_office_CP/2024-05-21-16-29-04.jpg",
+      "role": "hall blue up/down"
+    }
+  ],
+  "schema_version": 2
+}

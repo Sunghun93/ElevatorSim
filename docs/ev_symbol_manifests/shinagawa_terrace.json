@@ -1,0 +1,1138 @@
+{
+  "alignment_revision": "floor_vertical_center_v1",
+  "color_space": {
+    "BaseColor": "sRGB",
+    "EmissionMask": "raw/linear",
+    "FaceMask": "raw/linear",
+    "RimMask": "raw/linear",
+    "Symbol": "sRGB + straight alpha"
+  },
+  "confidence": "high",
+  "constraints": [
+    "Not automatically applied to any USD or runtime controller.",
+    "ONPreview is a flat color illustration, never a PBR input.",
+    "Metallic/roughness recommendations are starting points, not measured values.",
+    "FaceMask selects metallic face only; glyph/emission inserts are dielectric. RimMask selects chrome trim.",
+    "Square UV files: use design.aspect as the physical face width/height ratio.",
+    "No braille, baked reflections, exposure highlights or implied certification.",
+    "Dangsan floor 1 and up arrow observed; other display glyphs/down direction are derived."
+  ],
+  "entries": [
+    {
+      "design": {
+        "arrow": "shaft",
+        "arrow_width": 7,
+        "aspect": 1.0,
+        "face": "#dce0dc",
+        "font": "sans",
+        "glyph": "#292b2b",
+        "led": "#ffdf73",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/up/shinagawa_terrace/up_shinagawa_terrace.png",
+          "sha256": "fb343348ad6a09e3629964ae0cd9548c13a15ee132410bcfd84f3b404b4b4cbc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/shinagawa_terrace/_maps/up_shinagawa_terrace_EmissionMask.png",
+          "sha256": "cd1c956d714de252f4c5ec9e74dbd9586a136e894be5a8e5455642116c74ebfa",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/shinagawa_terrace/_maps/up_shinagawa_terrace_FaceMask.png",
+          "sha256": "95a44839cfe9922e4f1806d93ab97e623a8070d46b10f0bd093439699fad1f3a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/up/shinagawa_terrace/_maps/up_shinagawa_terrace_ONPreview.png",
+          "sha256": "407bb40cbb915b8942de60f9f13d6f50b887092f8f85d55b26cf9de54a9ffc83",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/shinagawa_terrace/_maps/up_shinagawa_terrace_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/up/shinagawa_terrace/_maps/up_shinagawa_terrace_Symbol.png",
+          "sha256": "97dde2d0877e2cca631d1c38bd77b165fc5ad3fe100f0426748904fc0356f0d6",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "up",
+      "kind": "hall",
+      "on_evidence": "observed ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "arrow_width": 7,
+        "aspect": 1.0,
+        "face": "#dce0dc",
+        "font": "sans",
+        "glyph": "#292b2b",
+        "led": "#ffdf73",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/down/shinagawa_terrace/down_shinagawa_terrace.png",
+          "sha256": "194d52f6e55ab973051e3db5d7e19f97e3eb3ead71a81169694843208ff727d1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/shinagawa_terrace/_maps/down_shinagawa_terrace_EmissionMask.png",
+          "sha256": "c2cb1667d0ba03c6ad9ded2fcf53e515c38aedc5008b393b105b49a281cc1b5b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/shinagawa_terrace/_maps/down_shinagawa_terrace_FaceMask.png",
+          "sha256": "32530aedaca24595b6aa2af8eea6ac2f52b1083dc0fe70a07184e8ec90a40366",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/down/shinagawa_terrace/_maps/down_shinagawa_terrace_ONPreview.png",
+          "sha256": "a15c8366fa5c8840dc4505e4473285eab6e89205496bdc740684d6990bc67f20",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/shinagawa_terrace/_maps/down_shinagawa_terrace_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/down/shinagawa_terrace/_maps/down_shinagawa_terrace_Symbol.png",
+          "sha256": "5c28a7105ccecb68652367f39c41cefe367e941bc5719b7fe229544ace7f1165",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "down",
+      "kind": "hall",
+      "on_evidence": "derived ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 2.0,
+        "face": "#979b98",
+        "font": "serif",
+        "glyph": "#242726",
+        "led": "#ffc03d",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square",
+        "subtitle": "LOBBY"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/3/shinagawa_terrace/floor_3.png",
+          "sha256": "24c1e98a3d981ff767314b77174e1288744af1634024052df99f58217865a54c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/shinagawa_terrace/_maps/floor_3_EmissionMask.png",
+          "sha256": "032c9e811c992aa9af4b89ebe1454808d11afb12d2c9ca9923729feaf1096a39",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/shinagawa_terrace/_maps/floor_3_FaceMask.png",
+          "sha256": "4fa8d951afab60a9de6a943df03854aa1db7a46f6d50957b32a80c242ef549ad",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/3/shinagawa_terrace/_maps/floor_3_ONPreview.png",
+          "sha256": "bce105edc978ca5044654bc5a4f26e9a6d65c994deac0c7a7cc9644877c509e1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/shinagawa_terrace/_maps/floor_3_RimMask.png",
+          "sha256": "eb90420be97de0d09dc18cc8ae0ce436b591bfdfeb56dc0871bb75d88bd268bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/3/shinagawa_terrace/_maps/floor_3_Symbol.png",
+          "sha256": "52403b9e22de11cb976d6cf2b29601e72cefde72781de78a25c04e057fdea3a6",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "3",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 2.0,
+        "face": "#979b98",
+        "font": "serif",
+        "glyph": "#242726",
+        "led": "#ffc03d",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/12/shinagawa_terrace/floor_12.png",
+          "sha256": "c797f6e308608a519720cd88bd7c6324f74ff6777892ad48caabe67b73994a49",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/shinagawa_terrace/_maps/floor_12_EmissionMask.png",
+          "sha256": "51ae882fe1d518bd0bc2fb63b913c8558164c5e2028f5220908137e84e050571",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/shinagawa_terrace/_maps/floor_12_FaceMask.png",
+          "sha256": "47923872a34fcb0c4cd9165f3c0a245e9b9dbaf60d3293c4ba8ecf71dbe51d2e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/12/shinagawa_terrace/_maps/floor_12_ONPreview.png",
+          "sha256": "ecb593517f5458c00923240c07f3903c5019d399c01a0354d0b9afdfac50809b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/shinagawa_terrace/_maps/floor_12_RimMask.png",
+          "sha256": "eb90420be97de0d09dc18cc8ae0ce436b591bfdfeb56dc0871bb75d88bd268bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/12/shinagawa_terrace/_maps/floor_12_Symbol.png",
+          "sha256": "1af1709cbf662573c5dae5cd13cebd5545d06996dc255c9aaebb0f8c991eba13",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "12",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 2.0,
+        "face": "#979b98",
+        "font": "serif",
+        "glyph": "#242726",
+        "led": "#ffc03d",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/13/shinagawa_terrace/floor_13.png",
+          "sha256": "c135cb9da3b4cff3b4d03f3b70f1f4241c41222897a5494b3e0ba0e70fd4c583",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/shinagawa_terrace/_maps/floor_13_EmissionMask.png",
+          "sha256": "076a32fea8b860e79f98c853767050569c67eee9ef7ed640615757b8e7c21022",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/shinagawa_terrace/_maps/floor_13_FaceMask.png",
+          "sha256": "26aa57d216516f1ef034c40118e2023c5d826d5d0d76f55e5a50f840ed039654",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/13/shinagawa_terrace/_maps/floor_13_ONPreview.png",
+          "sha256": "c3c1e2c640db0c58224264ff022a50e6a6d159ac2a77fbb14de1295e9597c895",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/shinagawa_terrace/_maps/floor_13_RimMask.png",
+          "sha256": "eb90420be97de0d09dc18cc8ae0ce436b591bfdfeb56dc0871bb75d88bd268bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/13/shinagawa_terrace/_maps/floor_13_Symbol.png",
+          "sha256": "7aa141d5ff0c90d1d5d9d181167c8350ac848fc074b56280af02906add269c5e",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "13",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 2.0,
+        "face": "#979b98",
+        "font": "serif",
+        "glyph": "#242726",
+        "led": "#ffc03d",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/14/shinagawa_terrace/floor_14.png",
+          "sha256": "a10e0e0f5f39cd6092143a4d6482cea6573a0a3db65adb051bfb7a148e7728e6",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/shinagawa_terrace/_maps/floor_14_EmissionMask.png",
+          "sha256": "7227c0efeadbbecc0cc24cd19527699822fb8444d8ea5a6ec4511a196ef4cac4",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/shinagawa_terrace/_maps/floor_14_FaceMask.png",
+          "sha256": "070819b6328769be4a4875109ff1e92219525924c17c7cf2a382a0dd64f4d857",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/14/shinagawa_terrace/_maps/floor_14_ONPreview.png",
+          "sha256": "108542a91f3851b8762ca60ffaa0906929520dc505d0db1aec36c21b9ce924c3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/shinagawa_terrace/_maps/floor_14_RimMask.png",
+          "sha256": "eb90420be97de0d09dc18cc8ae0ce436b591bfdfeb56dc0871bb75d88bd268bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/14/shinagawa_terrace/_maps/floor_14_Symbol.png",
+          "sha256": "cefd512f8bb75ff784dc8b7aa4c0e0b5dc7d53e8e5fe8dbb9634e9c36d5b1f3f",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "14",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 2.0,
+        "face": "#979b98",
+        "font": "serif",
+        "glyph": "#242726",
+        "led": "#ffc03d",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/15/shinagawa_terrace/floor_15.png",
+          "sha256": "2bf8cdb6515daead398c0711ecd692ac7e847911cc288160e9f1647c3a3936bc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/shinagawa_terrace/_maps/floor_15_EmissionMask.png",
+          "sha256": "17b173092014ddbfc347cd4a765653c32d622999e608aa0a508c81e7f34f389e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/shinagawa_terrace/_maps/floor_15_FaceMask.png",
+          "sha256": "4ca0fe779536c4622d289235950c31c5aa831e9b757d5c503af722c88001d089",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/15/shinagawa_terrace/_maps/floor_15_ONPreview.png",
+          "sha256": "9c8b26921f975ea74f0123da4ad879444cd16d464278d9760d2a541422430a72",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/shinagawa_terrace/_maps/floor_15_RimMask.png",
+          "sha256": "eb90420be97de0d09dc18cc8ae0ce436b591bfdfeb56dc0871bb75d88bd268bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/15/shinagawa_terrace/_maps/floor_15_Symbol.png",
+          "sha256": "80054177a2730a94eb6fda3bff0b099cfbdf3ce6c6c0ee2b1d762d9489af6c56",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "15",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 2.0,
+        "face": "#979b98",
+        "font": "serif",
+        "glyph": "#242726",
+        "led": "#ffc03d",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/16/shinagawa_terrace/floor_16.png",
+          "sha256": "4c2be3cbc2ba759f9145f4594e14abbc873898ee959a7bcd6b36f87a3b4e9314",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/16/shinagawa_terrace/_maps/floor_16_EmissionMask.png",
+          "sha256": "19a4bb1f138afa086408003641a8b1a003fcccf3ce6b55b817f0ce3c75b23520",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/16/shinagawa_terrace/_maps/floor_16_FaceMask.png",
+          "sha256": "1cfd0a1837f4ea35afcb6640da8dba7125dc7ef410cbe7b6fc4beba238992f93",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/16/shinagawa_terrace/_maps/floor_16_ONPreview.png",
+          "sha256": "20af6f4066d1846b23cf23e16587675c1bcf07824f6ad308317bb7284fbbc509",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/16/shinagawa_terrace/_maps/floor_16_RimMask.png",
+          "sha256": "eb90420be97de0d09dc18cc8ae0ce436b591bfdfeb56dc0871bb75d88bd268bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/16/shinagawa_terrace/_maps/floor_16_Symbol.png",
+          "sha256": "7edfd09e464b7a422750a83304ad1666048ce87c7f1557fe0c3663e0e007d4f3",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "16",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 2.0,
+        "face": "#979b98",
+        "font": "serif",
+        "glyph": "#242726",
+        "led": "#ffc03d",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/17/shinagawa_terrace/floor_17.png",
+          "sha256": "1e8c15ddabc0f16c0c5eed1a5637419a53e6b945883ae17cd9399320804f5376",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/17/shinagawa_terrace/_maps/floor_17_EmissionMask.png",
+          "sha256": "616e1d1429d726f59785dee5cdf4f31fa2b85091473f5de38c58173206101101",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/17/shinagawa_terrace/_maps/floor_17_FaceMask.png",
+          "sha256": "3d441747371ecebade5733b86d36e8bdaf533a1f0cb85767ddf98630b620a5e1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/17/shinagawa_terrace/_maps/floor_17_ONPreview.png",
+          "sha256": "885a964c5eb210db78e54d891b2bfa5199c6d569cc68593cbec040c10f773091",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/17/shinagawa_terrace/_maps/floor_17_RimMask.png",
+          "sha256": "eb90420be97de0d09dc18cc8ae0ce436b591bfdfeb56dc0871bb75d88bd268bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/17/shinagawa_terrace/_maps/floor_17_Symbol.png",
+          "sha256": "630d5f176d4c363bd132bcdcabcede8fd11dbace835a10616ad7d390945bf420",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "17",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 2.0,
+        "face": "#979b98",
+        "font": "serif",
+        "glyph": "#242726",
+        "led": "#ffc03d",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/18/shinagawa_terrace/floor_18.png",
+          "sha256": "a848179734919925dfc71034df6e2aa11a9849edbacf6ea37a15b3a9a20b51e7",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/18/shinagawa_terrace/_maps/floor_18_EmissionMask.png",
+          "sha256": "214cb99f5a7566a436f89eec76ceea74942b3d797370b037c7264d6f306b3ef3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/18/shinagawa_terrace/_maps/floor_18_FaceMask.png",
+          "sha256": "c64be1a434d5c9a886b4d056fe918d18d0bb8a886b0895906d51a8dc9046972b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/18/shinagawa_terrace/_maps/floor_18_ONPreview.png",
+          "sha256": "b8b198e7e4ba793d40f52c968e19f4b7bd68328a21d73224545764a05a7a1145",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/18/shinagawa_terrace/_maps/floor_18_RimMask.png",
+          "sha256": "eb90420be97de0d09dc18cc8ae0ce436b591bfdfeb56dc0871bb75d88bd268bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/18/shinagawa_terrace/_maps/floor_18_Symbol.png",
+          "sha256": "2fe5cd6714a1bb26f09dfc2c8af1638f7621deeebc5dffee24704c8496e0ac33",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "18",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 2.0,
+        "face": "#979b98",
+        "font": "serif",
+        "glyph": "#242726",
+        "led": "#ffc03d",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/19/shinagawa_terrace/floor_19.png",
+          "sha256": "bc2b4aad6e81d776a816d837f62d5db411e7ef1480d0547d57e54f1c6395c63b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/19/shinagawa_terrace/_maps/floor_19_EmissionMask.png",
+          "sha256": "5ef59f93503e94508420ac4425770adffa8b919526bc4c96475a531334e2251f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/19/shinagawa_terrace/_maps/floor_19_FaceMask.png",
+          "sha256": "a413481335b87babacfed96a0afefee175d9f4c2c23fa6d664165504b8ebdba7",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/19/shinagawa_terrace/_maps/floor_19_ONPreview.png",
+          "sha256": "4cfbfd5d608677e76a01a9985899a9c297ee0188a22d4f3b7327c332af90c1b6",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/19/shinagawa_terrace/_maps/floor_19_RimMask.png",
+          "sha256": "eb90420be97de0d09dc18cc8ae0ce436b591bfdfeb56dc0871bb75d88bd268bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/19/shinagawa_terrace/_maps/floor_19_Symbol.png",
+          "sha256": "89caec1679bbde28251c8ad77c7b0f794648c9289b6ad3bfc29b848781a75ccf",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "19",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#979b98",
+        "font": "serif",
+        "glyph": "#242726",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/open/shinagawa_terrace/open.png",
+          "sha256": "bf5e103398e29512cca96d0a41032f8fc499fcfbaa1fef44d35232926e2602aa",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/open/shinagawa_terrace/_maps/open_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/open/shinagawa_terrace/_maps/open_FaceMask.png",
+          "sha256": "951375144722fcf98d5787144cb737bea6302c30c356dfa8606e2df31a92e8c9",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/open/shinagawa_terrace/_maps/open_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/open/shinagawa_terrace/_maps/open_Symbol.png",
+          "sha256": "a7386892d8280e210e0416810f795a221a5c87d3fdda36edc995084828f63f71",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "open",
+      "kind": "special",
+      "on_evidence": "ON unknown"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#979b98",
+        "font": "serif",
+        "glyph": "#242726",
+        "led": "#ffc03d",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/close/shinagawa_terrace/close.png",
+          "sha256": "c391cc60e4aa0b3857d34c87584e7b9410213b29b70382848cc210ea5bb04fca",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/close/shinagawa_terrace/_maps/close_EmissionMask.png",
+          "sha256": "46e9d34eb877c03dd683fb381f01f80c8b2741fb1678c9852099d73892e5bcf3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/close/shinagawa_terrace/_maps/close_FaceMask.png",
+          "sha256": "67de0dc255315d271f3edd8d558b0771281da5c5775e929c61d487aa03239670",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/close/shinagawa_terrace/_maps/close_ONPreview.png",
+          "sha256": "ef7391f4b769eb0d5534b29219f02dce9309ce46bde7e36d99acb714a64818ba",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/close/shinagawa_terrace/_maps/close_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/close/shinagawa_terrace/_maps/close_Symbol.png",
+          "sha256": "1dee91ac597b9568e3d417ce6d458df92d6926c20b850a829b096bcadaeb5aa1",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "close",
+      "kind": "special",
+      "on_evidence": "observed ON"
+    }
+  ],
+  "environment": "shinagawa_terrace",
+  "extra_assets": [],
+  "fonts": {
+    "bold": {
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895"
+    },
+    "italic": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
+      "sha256": "c80fa7f2ffa0e01d4d8dcd6a6d1e43eda665222d1b4db597dde1174c456006cf"
+    },
+    "sans": {
+      "path": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+      "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08"
+    },
+    "serif": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+      "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+    },
+    "thin": {
+      "path": "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+      "sha256": "37e90bba45a2a1172d9f6078e45daebaa1b4e537943205cc1309f142a254fe40"
+    }
+  },
+  "layout": "basic_sibling_environment_v1",
+  "layout_notes": [
+    "BaseColor is the sole PNG at each inside_btn/<key>/<env> or outside_btn/<key>/<env> root.",
+    "Symbol, EmissionMask, FaceMask, RimMask and ONPreview live under _maps/.",
+    "Accessibility remains a static hall decal under outside_btn/accessibility/<env>/.",
+    "Controller and generator code are unchanged; environment selection/output layout migration is deferred."
+  ],
+  "notes": "캐빈은 회색 가로 직사각형·가는 세리프, 3 LOBBY 별도. ON은 앰버 전면 발광. 홀 원형과 캐빈 사각을 분리. 작은 점자는 생성하지 않음.",
+  "photo_count": 12,
+  "photos": [
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-14-23-01.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "0abef675ff3de4c508a1636775b7f0ef9bed8f3c79adbf04679c3f70c0736254"
+    },
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-14-26-04.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "d7875ed7280cb5e8c1623e19a7e143ed0a34216733f51783a5aa51435761bae2"
+    },
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-14-26-05_1.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "3cb5758c32fe7b45abe2aa6fdfda5f2b989739626e7307a22c99046b8276bede"
+    },
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-14-37-59.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "25b1370ebdc3f127f2c36d6c0cc0449701fdf0844fd0550d3711477214cbb1f2"
+    },
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-14-39-02.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "232bbf1aaa1d098cb89b7981312a86e13ec72ddc124284247f76df997f4f6636"
+    },
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-14-39-13_1.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "9d992941c20f2c6e1eb64012f97df30de8b3ca98253a03b7af9fca35a652be8e"
+    },
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-14-39-22_1.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "0233a6268506b25c635549d0ff287e9951a2553aacbe1db053b2895c305c0986"
+    },
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-20-58-13.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "bdc418384c862d67619010b823b2bfcb524e58fc8cae85934acf0ba8c13175f7"
+    },
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-20-58-47.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "0d43835c4f6c20e3e54be305653ff34ca8bf1b9362526d6fbceb0582a4f00069"
+    },
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-20-58-57.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "e381491057eaa4c7e75c77c70743496fa8e277f0e1f9679a99917eedc61304d0"
+    },
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-21-09-28.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "7883dade53c5b6cba3ad4e1216e5e95ed1f29f404dcb6193e5be210569731b2c"
+    },
+    {
+      "file": "shinagawa_terrace_CP/2024-04-18-21-10-40_1.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "2a86912a80268d529c1408178fbecb616cf63fad369c21e9f37d99ca62fedcbd"
+    }
+  ],
+  "references": [
+    {
+      "crop_xyxy_normalized": [
+        0.24,
+        0.035,
+        0.63,
+        0.43
+      ],
+      "file": "shinagawa_terrace_CP/2024-04-18-14-26-04.jpg",
+      "role": "hall idle"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.2,
+        0.01,
+        0.8,
+        0.48
+      ],
+      "file": "shinagawa_terrace_CP/2024-04-18-14-26-05_1.jpg",
+      "role": "hall up selected"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.37,
+        0.04,
+        0.75,
+        0.47
+      ],
+      "file": "shinagawa_terrace_CP/2024-04-18-14-39-13_1.jpg",
+      "role": "cabin 13 / close selected, 3 LOBBY"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0,
+        0,
+        1,
+        0.5
+      ],
+      "file": "shinagawa_terrace_CP/2024-04-18-14-39-22_1.jpg",
+      "role": "cabin upper floors"
+    }
+  ],
+  "schema_version": 2
+}

@@ -1,0 +1,1602 @@
+{
+  "alignment_revision": "floor_vertical_center_v1",
+  "color_space": {
+    "BaseColor": "sRGB",
+    "EmissionMask": "raw/linear",
+    "FaceMask": "raw/linear",
+    "RimMask": "raw/linear",
+    "Symbol": "sRGB + straight alpha"
+  },
+  "confidence": "high",
+  "constraints": [
+    "Not automatically applied to any USD or runtime controller.",
+    "ONPreview is a flat color illustration, never a PBR input.",
+    "Metallic/roughness recommendations are starting points, not measured values.",
+    "FaceMask selects metallic face only; glyph/emission inserts are dielectric. RimMask selects chrome trim.",
+    "Square UV files: use design.aspect as the physical face width/height ratio.",
+    "No braille, baked reflections, exposure highlights or implied certification.",
+    "Dangsan floor 1 and up arrow observed; other display glyphs/down direction are derived."
+  ],
+  "entries": [
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#722d29",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/up/ibk_euijiro_head/up_ibk_euijiro_head.png",
+          "sha256": "82b1d9e30f61fb012639d0f85b46b337ba9d7207bc836c7c3370ab0c7f364cdd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/ibk_euijiro_head/_maps/up_ibk_euijiro_head_EmissionMask.png",
+          "sha256": "100e96b94368fbdd9f8cadf9da65ea0230fb922e88b010058f00462c2d5f20a4",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/ibk_euijiro_head/_maps/up_ibk_euijiro_head_FaceMask.png",
+          "sha256": "b2c88538f0e2b94a9a5022102ead42e43c98b487fdc7ffa83518dc03ec1490f2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/up/ibk_euijiro_head/_maps/up_ibk_euijiro_head_ONPreview.png",
+          "sha256": "ce5cb31ce88745d9437ae8d35a202b1ff2a1b7ab20c02b7010ea03c040da335b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/ibk_euijiro_head/_maps/up_ibk_euijiro_head_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/up/ibk_euijiro_head/_maps/up_ibk_euijiro_head_Symbol.png",
+          "sha256": "f0e013b6355336b184534ad9ecbc2d255b87bb980585611c2b274ce2c4bca387",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "up",
+      "kind": "hall",
+      "on_evidence": "derived ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#722d29",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/down/ibk_euijiro_head/down_ibk_euijiro_head.png",
+          "sha256": "2901c04d797fb84b0d67d8eb140f4d7848549987c8ed0dc8de95a41d24718751",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/ibk_euijiro_head/_maps/down_ibk_euijiro_head_EmissionMask.png",
+          "sha256": "5f787c266f460218410e7fc705ae444b2dfaa809c3d842586668196f2ef3501a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/ibk_euijiro_head/_maps/down_ibk_euijiro_head_FaceMask.png",
+          "sha256": "a2efe826107fd88706be7956332abb9b5694e6041f800cfaa7d573ab690f72e8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/down/ibk_euijiro_head/_maps/down_ibk_euijiro_head_ONPreview.png",
+          "sha256": "10782402be8dcfb89736e202fa4f129ff3d547be0ace923e18e16616fa8ee4e5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/ibk_euijiro_head/_maps/down_ibk_euijiro_head_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/down/ibk_euijiro_head/_maps/down_ibk_euijiro_head_Symbol.png",
+          "sha256": "d9aaed887e8006cfa40ae7194cb6134129e1c4c9002058169a50794e698a1952",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "down",
+      "kind": "hall",
+      "on_evidence": "observed ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/1/ibk_euijiro_head/floor_1.png",
+          "sha256": "2b9741e320b4f45931327b1c07fba403f524735499ddc64c28ab4ff4f43a43c7",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/ibk_euijiro_head/_maps/floor_1_EmissionMask.png",
+          "sha256": "97ea1c98e8c7288be6efa866a57a6259308c4dee35d2159390cf57e95875d721",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/ibk_euijiro_head/_maps/floor_1_FaceMask.png",
+          "sha256": "a8303819b1f772811e6ee31d70361b4ecbbdb9db7265d1a1a93dcfc053850b81",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/1/ibk_euijiro_head/_maps/floor_1_ONPreview.png",
+          "sha256": "d3941aec942a04e8bf3c399f27fdfc02a7a1a78983176af36221fea2b546674e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/ibk_euijiro_head/_maps/floor_1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/1/ibk_euijiro_head/_maps/floor_1_Symbol.png",
+          "sha256": "9897953df0b3226ac699296b8c8637d68a32feeac9485c768e1bfb48a4d12323",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "1",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/2/ibk_euijiro_head/floor_2.png",
+          "sha256": "fd2a96193855d02c86b537baf94e0fd0fe53a0f4c2487dd853c2e465e4a55877",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/ibk_euijiro_head/_maps/floor_2_EmissionMask.png",
+          "sha256": "0679c83d4ee5af4af124dadb81fe433bdee4980468b750e4e665183d269aef27",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/ibk_euijiro_head/_maps/floor_2_FaceMask.png",
+          "sha256": "45310e992ca1a5c0735820fbc8d337c3a3c187ed68f7f3e6360f7ce30376e3bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/2/ibk_euijiro_head/_maps/floor_2_ONPreview.png",
+          "sha256": "8259181eae0eb7015431259d23f6e61b0a274b0b023a6b02e791b4752a9ea202",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/ibk_euijiro_head/_maps/floor_2_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/2/ibk_euijiro_head/_maps/floor_2_Symbol.png",
+          "sha256": "162b033db22a1d1ad49a66cd2ef119cb1d53ffd02fa1a29de1e436a65aaa68b5",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "2",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/3/ibk_euijiro_head/floor_3.png",
+          "sha256": "ed547b9a540b00ed5b69b3fc788de70fd4f7bb8a207d8319f91d71b13a85155e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/ibk_euijiro_head/_maps/floor_3_EmissionMask.png",
+          "sha256": "e3c214c4dbfe8b95e19d43086a55c46cd69bf676c290b817d7dc9bc774af901e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/ibk_euijiro_head/_maps/floor_3_FaceMask.png",
+          "sha256": "b97fa47a3e3239e4a21ba76323a85658e7cedde1104d1b8c0cc79b8e5d1e8dbd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/3/ibk_euijiro_head/_maps/floor_3_ONPreview.png",
+          "sha256": "2367186c5b3a3b460da4c36022e77902ccc2d14cd1ba89e5a501724197ca516e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/ibk_euijiro_head/_maps/floor_3_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/3/ibk_euijiro_head/_maps/floor_3_Symbol.png",
+          "sha256": "0dc022e09ab69cc52fc06c06460aee666240106553d1da1b307e42767fd5d980",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "3",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/4/ibk_euijiro_head/floor_4.png",
+          "sha256": "86efb90ba2c3c66534fac1c942c3af08cdf601d0ccb5dfbdc55271ba09eb103d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/ibk_euijiro_head/_maps/floor_4_EmissionMask.png",
+          "sha256": "d5f8ea6c13c89a03a95a4f22245136ca9b73ed7ded29f43257cb953fd5f8c2c8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/ibk_euijiro_head/_maps/floor_4_FaceMask.png",
+          "sha256": "115f36a50a5b7aed5c1e117b951ee20e26491e08c0743e46631689904aaec032",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/4/ibk_euijiro_head/_maps/floor_4_ONPreview.png",
+          "sha256": "5015bf1db53aa5d2e325ad3d7d7c14a8e45e9b879c8fd6ecb634acb2169c12b5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/ibk_euijiro_head/_maps/floor_4_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/4/ibk_euijiro_head/_maps/floor_4_Symbol.png",
+          "sha256": "72c5d30a91f36139c55e685ad9a39bceff04f4dcfbe730d8cc7b6692b7c737cf",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "4",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/5/ibk_euijiro_head/floor_5.png",
+          "sha256": "cf87c94066a13be2484ca937e2d20671f3f866b0322523aaf74003b75633e719",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/ibk_euijiro_head/_maps/floor_5_EmissionMask.png",
+          "sha256": "9de54431fafed2f10e26b1d0618ca2fc2df65e9e2b5902f2f563bfa99a8cade1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/ibk_euijiro_head/_maps/floor_5_FaceMask.png",
+          "sha256": "cae370b6c9d5deb96bd28bec77595d749ff649c839918c973ea898101e538ceb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/5/ibk_euijiro_head/_maps/floor_5_ONPreview.png",
+          "sha256": "73fb4208d9c280ad6dd792882c47ecb9a2ac05d1d11c4475237c3783ebf7894c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/ibk_euijiro_head/_maps/floor_5_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/5/ibk_euijiro_head/_maps/floor_5_Symbol.png",
+          "sha256": "8abcbb5387ce664fdbee2de728a760a04d2c26f14eec86f86380c3ac67fdbbc6",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "5",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/6/ibk_euijiro_head/floor_6.png",
+          "sha256": "733110c82715492918a375763f569e49c023ee1f7052ec6d96128838a0a60158",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/ibk_euijiro_head/_maps/floor_6_EmissionMask.png",
+          "sha256": "c50b4cba40feedc0791cbb1d31d3e54e04f36617af0d7a4b82cbc39b51953fd0",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/ibk_euijiro_head/_maps/floor_6_FaceMask.png",
+          "sha256": "42d01411295714531beac9207a078ef95938db8ecf3fe409b8f825307ae24fef",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/6/ibk_euijiro_head/_maps/floor_6_ONPreview.png",
+          "sha256": "067ca950878d7ffddf007339558d0931a9bc1afb82a2be49db9b3144657f1cf9",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/ibk_euijiro_head/_maps/floor_6_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/6/ibk_euijiro_head/_maps/floor_6_Symbol.png",
+          "sha256": "5f7e13ae678ff7ed82d4f47cdc6388dcabb6b4731e0ed322342370eea1fecb1f",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "6",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/7/ibk_euijiro_head/floor_7.png",
+          "sha256": "5b2078cb3c6d7127a8cd77401017cca8c52db54fd0412d69afe5bca0fd37567a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/ibk_euijiro_head/_maps/floor_7_EmissionMask.png",
+          "sha256": "1d1a74ecc4d835465c4c1c9c9ea6817e870a894fed8a64fc73d029db93fef877",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/ibk_euijiro_head/_maps/floor_7_FaceMask.png",
+          "sha256": "1844749256e050a0d8f52df269cb0cb8816d55f65d2e94cd43e025a9a63e853e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/7/ibk_euijiro_head/_maps/floor_7_ONPreview.png",
+          "sha256": "c38e5b72ba7a17ff1886fd22afb3aaf7ca4fea2c9521f0c0a3d91c3fae9de4d1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/ibk_euijiro_head/_maps/floor_7_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/7/ibk_euijiro_head/_maps/floor_7_Symbol.png",
+          "sha256": "c062bd6e41b1839adbdc894300c9d828dd2bcbccc26762069e1367621696dc78",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "7",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/8/ibk_euijiro_head/floor_8.png",
+          "sha256": "303ad9b8380e7f45b938822f603079e3a881fd9fc57c63f651ef8687804a63ca",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/ibk_euijiro_head/_maps/floor_8_EmissionMask.png",
+          "sha256": "8e9d36b87a6145368df7664e088e84738627f419665696d1f968ef8392a088d1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/ibk_euijiro_head/_maps/floor_8_FaceMask.png",
+          "sha256": "4c167380b4d41cd53dec3159b84179c6b3bbd455e2e5e6366f8edc9759ede6da",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/8/ibk_euijiro_head/_maps/floor_8_ONPreview.png",
+          "sha256": "b96054e7ff93b7306825998c005745524f92415aaf63491f5e857ef1c3d42507",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/ibk_euijiro_head/_maps/floor_8_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/8/ibk_euijiro_head/_maps/floor_8_Symbol.png",
+          "sha256": "58e0930cc24d0daa9eba69a6018eb50affb94a043e536ab5747424877b0736ac",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "8",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/9/ibk_euijiro_head/floor_9.png",
+          "sha256": "29adfea0e0184f6c0caea7b963c39c098d3afa9c71920fac795d2205aef33e1a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/ibk_euijiro_head/_maps/floor_9_EmissionMask.png",
+          "sha256": "35a2af12b43ee245eaa318ed042a65d053e1515ecc2e20cbd238d5eec67ddd79",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/ibk_euijiro_head/_maps/floor_9_FaceMask.png",
+          "sha256": "7590dc0472b13141964dd64a12909f00d49523c173ca1675d133b8bb7570760f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/9/ibk_euijiro_head/_maps/floor_9_ONPreview.png",
+          "sha256": "12a7006931e81b1e70a952aa56597fddb83887cee96a0d3242335277ce7d5bce",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/ibk_euijiro_head/_maps/floor_9_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/9/ibk_euijiro_head/_maps/floor_9_Symbol.png",
+          "sha256": "22c44f0247d747515c9549c3f062e2545b2d1f101d5ca649328d22a682b55f8d",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "9",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/10/ibk_euijiro_head/floor_10.png",
+          "sha256": "e3bd2147bf2df2efe21b009c26390ff68368d73b409390a7c9d1ffd675e9ebe9",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/ibk_euijiro_head/_maps/floor_10_EmissionMask.png",
+          "sha256": "2c94b06cab9de9827995e28f9ec8ad89aa7c82f56f7298da3dc71913fc880548",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/ibk_euijiro_head/_maps/floor_10_FaceMask.png",
+          "sha256": "c42e0cb14b31022e6b3e4df8260e92952fc8d1be43214a2b0bdc69bdbf766093",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/10/ibk_euijiro_head/_maps/floor_10_ONPreview.png",
+          "sha256": "3da540c42cedc73af4e67c348939726d3f2bfdb63d9a5434933a6302623e7ba1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/ibk_euijiro_head/_maps/floor_10_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/10/ibk_euijiro_head/_maps/floor_10_Symbol.png",
+          "sha256": "279f037c5abeb69ddd9965d9538304d324cee9fc5ede3b2178bfa3b5e708d433",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "10",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/11/ibk_euijiro_head/floor_11.png",
+          "sha256": "40b79375a30e80bee9764b9864fab6c94199ce5752448f44f34399c5557b5525",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/ibk_euijiro_head/_maps/floor_11_EmissionMask.png",
+          "sha256": "d6b24beb74b6fb4d4eac66a13766075a2cd131d0fae9b657981ea0616fccbb80",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/ibk_euijiro_head/_maps/floor_11_FaceMask.png",
+          "sha256": "d82ac3897104ce28544cbef8b57f7f3309708f6f42a5fe5847e80055673584a2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/11/ibk_euijiro_head/_maps/floor_11_ONPreview.png",
+          "sha256": "3bb6541720f4e236a89dd1be921dc7d5ecd0f0427ff6defbbb8c98b588cff1ab",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/ibk_euijiro_head/_maps/floor_11_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/11/ibk_euijiro_head/_maps/floor_11_Symbol.png",
+          "sha256": "55f8166eef82ebb55c9840d21a14372d939634443e9cc4d8a9f6cd7aae45e399",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "11",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/12/ibk_euijiro_head/floor_12.png",
+          "sha256": "eb7c51a9f89d86019c4e5391c25f63c0a9c7bfe37c371a5310d01d3118539c9d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/ibk_euijiro_head/_maps/floor_12_EmissionMask.png",
+          "sha256": "d3c051add63d5c98e76573dad80217ab5fbd7e1c44e5f7685812589024b2afbc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/ibk_euijiro_head/_maps/floor_12_FaceMask.png",
+          "sha256": "e5984f80e647e371bb8909af8809d79a8729a0d836aa1549bc1688daae603ef5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/12/ibk_euijiro_head/_maps/floor_12_ONPreview.png",
+          "sha256": "dd2653437be222b1da1e61cd75b1b14ba09b6146441c7cd867f0f342e1ad4378",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/ibk_euijiro_head/_maps/floor_12_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/12/ibk_euijiro_head/_maps/floor_12_Symbol.png",
+          "sha256": "c75444b642e332f76022e661fe5f7df9fdae101f30009abab0bb4acb3d2dd904",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "12",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/13/ibk_euijiro_head/floor_13.png",
+          "sha256": "79de6e0c310d5c8d591f123119a81860bad36f7a905d05b0ed1e393e5a681878",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/ibk_euijiro_head/_maps/floor_13_EmissionMask.png",
+          "sha256": "da6f47a17326ba31dc4c405107dbde97d017f26aceee285c9c4c52b7018dac7e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/ibk_euijiro_head/_maps/floor_13_FaceMask.png",
+          "sha256": "9653f0a34015f25e3b2b2dc12dce42ef1efed4e9239c67b8fc3f18853b399464",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/13/ibk_euijiro_head/_maps/floor_13_ONPreview.png",
+          "sha256": "736ab6585dbdd9c6e1b21a3a4d1b9e168ba7a1eed58c8dc802c0d85541f34dd0",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/ibk_euijiro_head/_maps/floor_13_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/13/ibk_euijiro_head/_maps/floor_13_Symbol.png",
+          "sha256": "0cfb93c5bb2b70a23a515baa37d7a623d5b2ed2e04f361b69038ca40ff945a93",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "13",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/14/ibk_euijiro_head/floor_14.png",
+          "sha256": "62cc8a34a4d010ce6118c3c70d6f50c19d92eeeb25b87cbfbbda28cee1653ed2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/ibk_euijiro_head/_maps/floor_14_EmissionMask.png",
+          "sha256": "bb9c8985ef55d3cc084d51500d35b1fa2318d910c674791090ce556550b30967",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/ibk_euijiro_head/_maps/floor_14_FaceMask.png",
+          "sha256": "28ea6e0c218324d21c541a529c207362522aa6c37b9993197ac17ce67f8e0ce5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/14/ibk_euijiro_head/_maps/floor_14_ONPreview.png",
+          "sha256": "cb14e9bcf75b23a977e2e69a9191861fe8bacfac60b0a1bca54268f3d013e78d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/ibk_euijiro_head/_maps/floor_14_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/14/ibk_euijiro_head/_maps/floor_14_Symbol.png",
+          "sha256": "f948fa4b4d77db208b9c69df146d1c4443ac89bf945d3c51b031f578aa865b72",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "14",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/M1/ibk_euijiro_head/floor_M1.png",
+          "sha256": "85be20745611d91cbd91e9401a89414411db073199b3e794881a7ad68bf4e223",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/M1/ibk_euijiro_head/_maps/floor_M1_EmissionMask.png",
+          "sha256": "817553336807c52467034b4f1951b41d0f9540522ec9fb28903be6c59c65ffc6",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/M1/ibk_euijiro_head/_maps/floor_M1_FaceMask.png",
+          "sha256": "8519bda6c8c8b3024fc7e7a927159fa52fb14ce949e8efaabbdd1c501534308b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/M1/ibk_euijiro_head/_maps/floor_M1_ONPreview.png",
+          "sha256": "cfb21a0564c63f8e6f047a99aabdafc7080178aba04bee792368dd8dbd290b25",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/M1/ibk_euijiro_head/_maps/floor_M1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/M1/ibk_euijiro_head/_maps/floor_M1_Symbol.png",
+          "sha256": "de972ed24b5d8b453e7b078c1cf059b21327f042e9c2635926f1b398dd84baad",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "M1",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/ibk_euijiro_head/floor_B1.png",
+          "sha256": "672f31e9acc2735344dbb26493306217fc1b000a2cd2497f1b56423d51d7f49c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/ibk_euijiro_head/_maps/floor_B1_EmissionMask.png",
+          "sha256": "213c811367952b0c16770c82a120607f38fc6b2a29ee9235b0f8d2a459fe02c2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/ibk_euijiro_head/_maps/floor_B1_FaceMask.png",
+          "sha256": "f2d253cf6c16e55d047fdfcce0fd82f7645a557c78b7857ac957eeea8d229adb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/ibk_euijiro_head/_maps/floor_B1_ONPreview.png",
+          "sha256": "a79ffa4e2bbde598dbd3abf61d268b78edc08686a9219e1f201773693b01456b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/ibk_euijiro_head/_maps/floor_B1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B1/ibk_euijiro_head/_maps/floor_B1_Symbol.png",
+          "sha256": "4ec165f2761eea85817c8c077d5916cca9bdc638a591f89b3263377bff8a7a1c",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B1",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#999d9e",
+        "font": "sans",
+        "glyph": "#862f27",
+        "led": "#ffbc37",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/ibk_euijiro_head/floor_B2.png",
+          "sha256": "bab5ce29474938ed2090ebda8d874c612de766ef9656698ec4fdfda45bdb094b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/ibk_euijiro_head/_maps/floor_B2_EmissionMask.png",
+          "sha256": "af13e17d5a6ab74e99ec2d72870c0af9e87a1d9a223335218a22d8cbe9ca60b5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/ibk_euijiro_head/_maps/floor_B2_FaceMask.png",
+          "sha256": "b3474f4e756e22181268a71aa7fc78cbd281b8df6e477a473b3588493d47714d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/ibk_euijiro_head/_maps/floor_B2_ONPreview.png",
+          "sha256": "e9b5296b8464414376d35c42ba6ef82418d9f9d8b2b23bd41e7818d27e6c1cf4",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/ibk_euijiro_head/_maps/floor_B2_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B2/ibk_euijiro_head/_maps/floor_B2_Symbol.png",
+          "sha256": "fd5f2cb7ef642c848722a2381109b3885268e6a608ce3b4767bdf377db91c6b2",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B2",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    }
+  ],
+  "environment": "ibk_euijiro_head",
+  "extra_assets": [],
+  "fonts": {
+    "bold": {
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895"
+    },
+    "italic": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
+      "sha256": "c80fa7f2ffa0e01d4d8dcd6a6d1e43eda665222d1b4db597dde1174c456006cf"
+    },
+    "sans": {
+      "path": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+      "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08"
+    },
+    "serif": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+      "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+    },
+    "thin": {
+      "path": "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+      "sha256": "37e90bba45a2a1172d9f6078e45daebaa1b4e537943205cc1309f142a254fe40"
+    }
+  },
+  "layout": "basic_sibling_environment_v1",
+  "layout_notes": [
+    "BaseColor is the sole PNG at each inside_btn/<key>/<env> or outside_btn/<key>/<env> root.",
+    "Symbol, EmissionMask, FaceMask, RimMask and ONPreview live under _maps/.",
+    "Accessibility remains a static hall decal under outside_btn/accessibility/<env>/.",
+    "Controller and generator code are unchanged; environment selection/output layout migration is deferred."
+  ],
+  "notes": "은색 반사 캡의 짙은 적갈색 숫자/화살표. 선택 시 앰버 문자+링. 반사된 검정/주황 주변 물체는 베이스에 굽지 않음. 특수 버튼은 판독 부족으로 제외.",
+  "photo_count": 12,
+  "photos": [
+    {
+      "file": "ibk_euijiro_head_CP/2025_02_04_16_57_28_12.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "360c28647fe0fa8ec4ec349cf0dc8ab022daced192d9269b0003bea5cfdbd4d7"
+    },
+    {
+      "file": "ibk_euijiro_head_CP/2025_02_04_17_04_35_381.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "5fb32144f7b8d6b55c83b29f5180e9fc849a73d57f454f991899f80a8b1ce52c"
+    },
+    {
+      "file": "ibk_euijiro_head_CP/2025_02_04_17_57_58_37.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "f3bffa32eded0ea89d48ab1acaceb6d39dcd81e609b8f0570b05664fe7af1358"
+    },
+    {
+      "file": "ibk_euijiro_head_CP/2025_02_04_17_58_51_117.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "da23455d92382d2c00a90f899eea6f14350b626365a2e4e87e07ec11ded127aa"
+    },
+    {
+      "file": "ibk_euijiro_head_CP/2025_02_04_18_28_02_15.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "7db091084c265c6867ad0aa38ba02b24bb7938bb6b2cc9c063cd64d670436d2c"
+    },
+    {
+      "file": "ibk_euijiro_head_CP/2025_02_04_18_28_20_43.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "d31059c1a5ea14b9896e3d04cbf49ad64f51c3357fa669d5e14098ba8732ed31"
+    },
+    {
+      "file": "ibk_euijiro_head_CP/2025_04_10_15_44_07_288.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "f88fc60ed99188fbe561c61c6f695557c2e48affc555ebaef618a65096eb6c1b"
+    },
+    {
+      "file": "ibk_euijiro_head_CP/2025_04_10_15_44_30_304.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "7122c5089e9fdd9b4a14ebd71484042627a573766398283f52f22036dd9b4174"
+    },
+    {
+      "file": "ibk_euijiro_head_CP/gaemi-0-g31-0060_2025-06-02-17-13-36-297.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "e2040ef485a3c1eddbc8065dafd2ce8539d6568b6bb188b116d79768413af803"
+    },
+    {
+      "file": "ibk_euijiro_head_CP/gaemi-0-g31-0060_2025-06-02-17-14-59-350.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "22497c37f5f443ac909ea87067948d826ffa28c6bf6b6e7e8c7c911e5a1e2d0a"
+    },
+    {
+      "file": "ibk_euijiro_head_CP/gaemi-0-g31-0060_2025-06-02-17-19-23-491.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "067b1c01fefb29c1c3b7b8d6cca6157767039e34a5c8d83ab60551b9fc682f1a"
+    },
+    {
+      "file": "ibk_euijiro_head_CP/gaemi-0-g31-0060_2025-06-02-17-20-28-457.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "39684aa31325c5cd51be1715269fb00ea2a9a3e5e92846afabcc2d87c84ce8bb"
+    }
+  ],
+  "references": [
+    {
+      "crop_xyxy_normalized": [
+        0.35,
+        0.01,
+        0.63,
+        0.46
+      ],
+      "file": "ibk_euijiro_head_CP/gaemi-0-g31-0060_2025-06-02-17-13-36-297.jpg",
+      "role": "hall idle"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0,
+        0,
+        1,
+        0.5
+      ],
+      "file": "ibk_euijiro_head_CP/gaemi-0-g31-0060_2025-06-02-17-14-59-350.jpg",
+      "role": "hall down selected"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.27,
+        0.08,
+        0.85,
+        0.5
+      ],
+      "file": "ibk_euijiro_head_CP/gaemi-0-g31-0060_2025-06-02-17-20-28-457.jpg",
+      "role": "cabin red idle / amber B2"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0,
+        0,
+        1,
+        0.5
+      ],
+      "file": "ibk_euijiro_head_CP/gaemi-0-g31-0060_2025-06-02-17-19-23-491.jpg",
+      "role": "cabin floor coverage"
+    }
+  ],
+  "schema_version": 2
+}

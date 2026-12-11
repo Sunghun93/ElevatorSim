@@ -1,0 +1,1569 @@
+{
+  "alignment_revision": "floor_vertical_center_v1",
+  "color_space": {
+    "BaseColor": "sRGB",
+    "EmissionMask": "raw/linear",
+    "FaceMask": "raw/linear",
+    "RimMask": "raw/linear",
+    "Symbol": "sRGB + straight alpha"
+  },
+  "confidence": "medium",
+  "constraints": [
+    "Not automatically applied to any USD or runtime controller.",
+    "ONPreview is a flat color illustration, never a PBR input.",
+    "Metallic/roughness recommendations are starting points, not measured values.",
+    "FaceMask selects metallic face only; glyph/emission inserts are dielectric. RimMask selects chrome trim.",
+    "Square UV files: use design.aspect as the physical face width/height ratio.",
+    "No braille, baked reflections, exposure highlights or implied certification.",
+    "Dangsan floor 1 and up arrow observed; other display glyphs/down direction are derived."
+  ],
+  "entries": [
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/up/ninetree/up_ninetree.png",
+          "sha256": "f9b3ceb3aa888697cfc6490618806f430f84811160276b5a2b5467444a114ebd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/ninetree/_maps/up_ninetree_EmissionMask.png",
+          "sha256": "100e96b94368fbdd9f8cadf9da65ea0230fb922e88b010058f00462c2d5f20a4",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/ninetree/_maps/up_ninetree_FaceMask.png",
+          "sha256": "b2c88538f0e2b94a9a5022102ead42e43c98b487fdc7ffa83518dc03ec1490f2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/up/ninetree/_maps/up_ninetree_ONPreview.png",
+          "sha256": "da4e368f0621950a200e4d450a54443fa3dadc72adcadd70a53cdafab94c6350",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/ninetree/_maps/up_ninetree_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/up/ninetree/_maps/up_ninetree_Symbol.png",
+          "sha256": "6f563e8f2740c5061149c362ee43baad8881486463ddd9422655a67a34329796",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "up",
+      "kind": "hall",
+      "on_evidence": "derived ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/down/ninetree/down_ninetree.png",
+          "sha256": "3725dc20bd2ebfdad42ae2f13975fceb905f97069276e4716a3f957e3369b90c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/ninetree/_maps/down_ninetree_EmissionMask.png",
+          "sha256": "5f787c266f460218410e7fc705ae444b2dfaa809c3d842586668196f2ef3501a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/ninetree/_maps/down_ninetree_FaceMask.png",
+          "sha256": "a2efe826107fd88706be7956332abb9b5694e6041f800cfaa7d573ab690f72e8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/down/ninetree/_maps/down_ninetree_ONPreview.png",
+          "sha256": "3ae26fec01be44ccafc471e316163da3ff2f35156b0e582a4bb78890bfc06b1b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/ninetree/_maps/down_ninetree_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/down/ninetree/_maps/down_ninetree_Symbol.png",
+          "sha256": "1238d8539000f561275ade23a01013f85b73d09be858f8eb8cf515320d490ba9",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "down",
+      "kind": "hall",
+      "on_evidence": "observed ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/1/ninetree/floor_1.png",
+          "sha256": "d9446932874db9bf5c499e1ca36519758769ce0d1c21a6ae88ab70293a118542",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/ninetree/_maps/floor_1_EmissionMask.png",
+          "sha256": "97ea1c98e8c7288be6efa866a57a6259308c4dee35d2159390cf57e95875d721",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/ninetree/_maps/floor_1_FaceMask.png",
+          "sha256": "a8303819b1f772811e6ee31d70361b4ecbbdb9db7265d1a1a93dcfc053850b81",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/1/ninetree/_maps/floor_1_ONPreview.png",
+          "sha256": "ab98998fdca28ef58d79e7ec992a15b56865169be86bdaaf3cb9371004f3d68d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/ninetree/_maps/floor_1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/1/ninetree/_maps/floor_1_Symbol.png",
+          "sha256": "671e54e4ee9247d6d666b07a6b3aa0aafc07e94185bdde438e3af9b3328e83e2",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "1",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/2/ninetree/floor_2.png",
+          "sha256": "cfcf01791a52aff0851e714c1034d8f196b7d6e25735a006ce16aaa7df3ab637",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/ninetree/_maps/floor_2_EmissionMask.png",
+          "sha256": "0679c83d4ee5af4af124dadb81fe433bdee4980468b750e4e665183d269aef27",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/ninetree/_maps/floor_2_FaceMask.png",
+          "sha256": "45310e992ca1a5c0735820fbc8d337c3a3c187ed68f7f3e6360f7ce30376e3bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/2/ninetree/_maps/floor_2_ONPreview.png",
+          "sha256": "acf7d1a008616d61f8d3d07786919424fed13044de10368e13938bf469ccff4f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/ninetree/_maps/floor_2_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/2/ninetree/_maps/floor_2_Symbol.png",
+          "sha256": "41e2d4aec5357704aa331206afd3e721b7312decc8416aee25e3a2595fe9215a",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "2",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/3/ninetree/floor_3.png",
+          "sha256": "8f96f432afc32b052728c39004baa4cb0a6c15496765016679573efbce429b18",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/ninetree/_maps/floor_3_EmissionMask.png",
+          "sha256": "e3c214c4dbfe8b95e19d43086a55c46cd69bf676c290b817d7dc9bc774af901e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/ninetree/_maps/floor_3_FaceMask.png",
+          "sha256": "b97fa47a3e3239e4a21ba76323a85658e7cedde1104d1b8c0cc79b8e5d1e8dbd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/3/ninetree/_maps/floor_3_ONPreview.png",
+          "sha256": "421f4d17c4042889b657ec1d23583c2708d41c4ed66d03a8c608609a07acf143",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/ninetree/_maps/floor_3_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/3/ninetree/_maps/floor_3_Symbol.png",
+          "sha256": "aedf50539fb054be97e715bcb2278408a59837d0110f5181d17d8dbeace63c71",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "3",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/4/ninetree/floor_4.png",
+          "sha256": "c21e9554a4a9ea1e782724c24953843b719e75e2aef0148730ec5ce24d94c0bc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/ninetree/_maps/floor_4_EmissionMask.png",
+          "sha256": "d5f8ea6c13c89a03a95a4f22245136ca9b73ed7ded29f43257cb953fd5f8c2c8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/ninetree/_maps/floor_4_FaceMask.png",
+          "sha256": "115f36a50a5b7aed5c1e117b951ee20e26491e08c0743e46631689904aaec032",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/4/ninetree/_maps/floor_4_ONPreview.png",
+          "sha256": "187a3ecada6a219915580eff15f98ece06ee94eb3d99a3bf5be6f0f991d4be5f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/ninetree/_maps/floor_4_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/4/ninetree/_maps/floor_4_Symbol.png",
+          "sha256": "2fff7544415d6ddba50a295c27ffaef24a54f47a1b4e693a7bcf37ea75c67008",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "4",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/5/ninetree/floor_5.png",
+          "sha256": "23e88970e1e5005a7a13f07030884f70bc87e825d16694edff07f7594b127df6",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/ninetree/_maps/floor_5_EmissionMask.png",
+          "sha256": "9de54431fafed2f10e26b1d0618ca2fc2df65e9e2b5902f2f563bfa99a8cade1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/ninetree/_maps/floor_5_FaceMask.png",
+          "sha256": "cae370b6c9d5deb96bd28bec77595d749ff649c839918c973ea898101e538ceb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/5/ninetree/_maps/floor_5_ONPreview.png",
+          "sha256": "f03c28ef529a7f027fd2ee6bbbaf3aa14ef784737c6ac3e5442dd9ce34911527",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/ninetree/_maps/floor_5_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/5/ninetree/_maps/floor_5_Symbol.png",
+          "sha256": "fbb0eadc79a554aaab92405440cf3eb73916fe6bea0aba019a063e395262fb0a",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "5",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/6/ninetree/floor_6.png",
+          "sha256": "87bc112b46dcf98d18539f3c353501e2f640bd28b92f08f78a0392746635a577",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/ninetree/_maps/floor_6_EmissionMask.png",
+          "sha256": "c50b4cba40feedc0791cbb1d31d3e54e04f36617af0d7a4b82cbc39b51953fd0",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/ninetree/_maps/floor_6_FaceMask.png",
+          "sha256": "42d01411295714531beac9207a078ef95938db8ecf3fe409b8f825307ae24fef",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/6/ninetree/_maps/floor_6_ONPreview.png",
+          "sha256": "03c946c4f87c2f7ffc1bd6812f6b25e10af0ddaa0220b610efad2e60c4998df7",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/ninetree/_maps/floor_6_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/6/ninetree/_maps/floor_6_Symbol.png",
+          "sha256": "824ca22f18d0932d4e0e6673d7dc5935c9e59e665851f54fafd256a05018d952",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "6",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/7/ninetree/floor_7.png",
+          "sha256": "9062eb6a0d8d58281c15e98670d0ed817a522a7367d092097f660c2b69b32034",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/ninetree/_maps/floor_7_EmissionMask.png",
+          "sha256": "1d1a74ecc4d835465c4c1c9c9ea6817e870a894fed8a64fc73d029db93fef877",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/ninetree/_maps/floor_7_FaceMask.png",
+          "sha256": "1844749256e050a0d8f52df269cb0cb8816d55f65d2e94cd43e025a9a63e853e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/7/ninetree/_maps/floor_7_ONPreview.png",
+          "sha256": "6ef1c948d00c1f07753e7914a0827248ec129bd9feed40fced127fd3da2981d4",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/ninetree/_maps/floor_7_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/7/ninetree/_maps/floor_7_Symbol.png",
+          "sha256": "eade02a5a4af262c8485bf1f7eb1f4487ffeaeb03fb39fc9613a1a38e70f614d",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "7",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/8/ninetree/floor_8.png",
+          "sha256": "c0a79f4395d3d11607fb17c7b5503e533839f28b31598791cefee57ecbd3ad0c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/ninetree/_maps/floor_8_EmissionMask.png",
+          "sha256": "8e9d36b87a6145368df7664e088e84738627f419665696d1f968ef8392a088d1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/ninetree/_maps/floor_8_FaceMask.png",
+          "sha256": "4c167380b4d41cd53dec3159b84179c6b3bbd455e2e5e6366f8edc9759ede6da",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/8/ninetree/_maps/floor_8_ONPreview.png",
+          "sha256": "7c0c539554cef3e6e6bb991786cac82370e2cb500d2f2285b8a397bee822aebb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/ninetree/_maps/floor_8_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/8/ninetree/_maps/floor_8_Symbol.png",
+          "sha256": "ac4d4016cd679723671e6042399f8b207681b7fbc3e7d6c20d41ea1253e5e2d3",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "8",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/9/ninetree/floor_9.png",
+          "sha256": "f3a39263177cd2af2f6bcd18670517b48a83eb520725708aaad83d7e9129ffc6",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/ninetree/_maps/floor_9_EmissionMask.png",
+          "sha256": "35a2af12b43ee245eaa318ed042a65d053e1515ecc2e20cbd238d5eec67ddd79",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/ninetree/_maps/floor_9_FaceMask.png",
+          "sha256": "7590dc0472b13141964dd64a12909f00d49523c173ca1675d133b8bb7570760f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/9/ninetree/_maps/floor_9_ONPreview.png",
+          "sha256": "83138d8cc18c475004368ba5da5dd00d8d8d0092e9efe9f29beff606af5982a9",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/ninetree/_maps/floor_9_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/9/ninetree/_maps/floor_9_Symbol.png",
+          "sha256": "8dc703e7c65656bc974ec0f3c6cec41e1f418c1f7331a08e4ea1071358ab8382",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "9",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/10/ninetree/floor_10.png",
+          "sha256": "b16e82fc1d6ce600373a087627bc8abfd4338efe8e870a710eae6b66d03ff9eb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/ninetree/_maps/floor_10_EmissionMask.png",
+          "sha256": "2c94b06cab9de9827995e28f9ec8ad89aa7c82f56f7298da3dc71913fc880548",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/ninetree/_maps/floor_10_FaceMask.png",
+          "sha256": "c42e0cb14b31022e6b3e4df8260e92952fc8d1be43214a2b0bdc69bdbf766093",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/10/ninetree/_maps/floor_10_ONPreview.png",
+          "sha256": "69e15ee2e2dbd22d525d82c3c5ccdbe4ceaa27eba61c845bd652ceabe57e08d3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/ninetree/_maps/floor_10_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/10/ninetree/_maps/floor_10_Symbol.png",
+          "sha256": "0016a2053ae7328f55cb22e3ad5d3709b601e5012a2695e50ee5f3855f89db8c",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "10",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/11/ninetree/floor_11.png",
+          "sha256": "e0e47873ba42ffaae7dd47944388cd873de3be31552a44d4732918152e4aba88",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/ninetree/_maps/floor_11_EmissionMask.png",
+          "sha256": "d6b24beb74b6fb4d4eac66a13766075a2cd131d0fae9b657981ea0616fccbb80",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/ninetree/_maps/floor_11_FaceMask.png",
+          "sha256": "d82ac3897104ce28544cbef8b57f7f3309708f6f42a5fe5847e80055673584a2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/11/ninetree/_maps/floor_11_ONPreview.png",
+          "sha256": "e3fb2e108893df6cccdbbcbf0cfaa1c1ecaff7315a791794e805d302ee11e430",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/ninetree/_maps/floor_11_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/11/ninetree/_maps/floor_11_Symbol.png",
+          "sha256": "3d50605d801b0b36734522bfa33496835e301f8b7fd07f1fe2446510ba021b64",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "11",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/12/ninetree/floor_12.png",
+          "sha256": "bf93b21a8718c5a9ada507ed2d2c59ff2e33d291decac72c5746d7604ef716a2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/ninetree/_maps/floor_12_EmissionMask.png",
+          "sha256": "d3c051add63d5c98e76573dad80217ab5fbd7e1c44e5f7685812589024b2afbc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/ninetree/_maps/floor_12_FaceMask.png",
+          "sha256": "e5984f80e647e371bb8909af8809d79a8729a0d836aa1549bc1688daae603ef5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/12/ninetree/_maps/floor_12_ONPreview.png",
+          "sha256": "0b256c8de8766c9d032e7d48ba726a6349814f141aec908045225ae993e880b9",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/ninetree/_maps/floor_12_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/12/ninetree/_maps/floor_12_Symbol.png",
+          "sha256": "9e8f85c38deda255459d1393ac997c65ac5867826f704b99f8686fc8da096050",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "12",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/14/ninetree/floor_14.png",
+          "sha256": "084f71f4811ab52509458faf32b36c1d20200904dff796e3f80ff20d17817c4d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/ninetree/_maps/floor_14_EmissionMask.png",
+          "sha256": "bb9c8985ef55d3cc084d51500d35b1fa2318d910c674791090ce556550b30967",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/ninetree/_maps/floor_14_FaceMask.png",
+          "sha256": "28ea6e0c218324d21c541a529c207362522aa6c37b9993197ac17ce67f8e0ce5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/14/ninetree/_maps/floor_14_ONPreview.png",
+          "sha256": "d3eedf75f8575ced5643e3c29629e520364265bf673cfc1125dcc270f483b4be",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/ninetree/_maps/floor_14_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/14/ninetree/_maps/floor_14_Symbol.png",
+          "sha256": "0862be0b9e46f4f7b4a2901af5ca0cb921f359c5c3be7e08325a446a158547be",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "14",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/15/ninetree/floor_15.png",
+          "sha256": "b65d23305fadba76bd081a52a179173445e0be25973190bcb8ef1ac956a09096",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/ninetree/_maps/floor_15_EmissionMask.png",
+          "sha256": "25e9e015dfbc6a352dc1a28a5f9791560a44ca680054d65166c7a6610d93e332",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/ninetree/_maps/floor_15_FaceMask.png",
+          "sha256": "d301495fce43806ae54a0492a3894d996418b4c736eacb68d51d4cc7cc8ee942",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/15/ninetree/_maps/floor_15_ONPreview.png",
+          "sha256": "02d72de8af657fe3013d47d152ba38c94e301dfd8ab42dd549fc851ac3668583",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/ninetree/_maps/floor_15_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/15/ninetree/_maps/floor_15_Symbol.png",
+          "sha256": "ad68c17d6a042f4a0e8d961a60eacce275e12e2ecfac2389ef8bada11abc91e6",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "15",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": "#ffb246",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/16/ninetree/floor_16.png",
+          "sha256": "4a01a77a4c410f82694ede1dff683fa92cb90c9e18d68efc34f4d5364a244474",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/16/ninetree/_maps/floor_16_EmissionMask.png",
+          "sha256": "ecd538c62696718f69b277b2b6a9c9296b7fab1b8f9a6bd9e27c7fed6ecfbc8f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/16/ninetree/_maps/floor_16_FaceMask.png",
+          "sha256": "aa2604e3a9c0ef0916dd5e462d68bb12f9f1e1238b5fa0443ed3dd93bf1c651c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/16/ninetree/_maps/floor_16_ONPreview.png",
+          "sha256": "15783ee23b7f0dde7f212530c959743c1f37882845762d9dacdaaa1a39ce3ebd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/16/ninetree/_maps/floor_16_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/16/ninetree/_maps/floor_16_Symbol.png",
+          "sha256": "9ed83cf25dfa9c9f77d0ca972d9c1c7de66b72ad3c10e099fa16f68850800a86",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "16",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "door": "shaft",
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": null,
+        "metallic": 1.0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/open/ninetree/open.png",
+          "sha256": "3451da4290e9e2cc31a3f842558a1f6077333cd87ccaf7c61fe21c3fd3ae0366",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/open/ninetree/_maps/open_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/open/ninetree/_maps/open_FaceMask.png",
+          "sha256": "00a1bb5b0198493c4452ecba2d80fa0d071d33c8d44d6b5dd49097e0b532a92a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/open/ninetree/_maps/open_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/open/ninetree/_maps/open_Symbol.png",
+          "sha256": "6d5f9d626e8b2b37f247c365d4f710bca539eb625a656802bb262a5940d1aa3d",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "open",
+      "kind": "special",
+      "on_evidence": "ON unknown"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "door": "shaft",
+        "face": "#959a9d",
+        "font": "sans",
+        "glyph": "#713a32",
+        "led": null,
+        "metallic": 1.0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/close/ninetree/close.png",
+          "sha256": "59fd01168173723454d4ad6ad03a7877df3ef4c094dd1a2eedd61b08c22ce10b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/close/ninetree/_maps/close_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/close/ninetree/_maps/close_FaceMask.png",
+          "sha256": "2e2d52056e5791ef94251ebd9569a6724bdcf12916453c452c6be662fd217ae8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/close/ninetree/_maps/close_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/close/ninetree/_maps/close_Symbol.png",
+          "sha256": "cd80840fb0052f243eccbef71a6a4de4921eca34cd8b50ca587d93c84a5f9bf2",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "close",
+      "kind": "special",
+      "on_evidence": "ON unknown"
+    }
+  ],
+  "environment": "ninetree",
+  "extra_assets": [],
+  "fonts": {
+    "bold": {
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895"
+    },
+    "italic": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
+      "sha256": "c80fa7f2ffa0e01d4d8dcd6a6d1e43eda665222d1b4db597dde1174c456006cf"
+    },
+    "sans": {
+      "path": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+      "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08"
+    },
+    "serif": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+      "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+    },
+    "thin": {
+      "path": "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+      "sha256": "37e90bba45a2a1172d9f6078e45daebaa1b4e537943205cc1309f142a254fe40"
+    }
+  },
+  "layout": "basic_sibling_environment_v1",
+  "layout_notes": [
+    "BaseColor is the sole PNG at each inside_btn/<key>/<env> or outside_btn/<key>/<env> root.",
+    "Symbol, EmissionMask, FaceMask, RimMask and ONPreview live under _maps/.",
+    "Accessibility remains a static hall decal under outside_btn/accessibility/<env>/.",
+    "Controller and generator code are unchanged; environment selection/output layout migration is deferred."
+  ],
+  "notes": "원형 은색 캡·적갈색 숫자·앰버 문자+링. 문은 삼각형 대신 가는 화살표와 중앙 막대. 13층은 사진에서 확인하지 못해 생성 제외. 비상 버튼 판독 부족.",
+  "photo_count": 9,
+  "photos": [
+    {
+      "file": "ninetree_CP/11828_1.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "00f6792f2a87cb03b2f19ab83bd5dd1ad8b6516fbb7f29bc9ffa9ac5dd40ff30"
+    },
+    {
+      "file": "ninetree_CP/256.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "c1e60ae7d18f33e797fca138d53a15e6b2b2ac5dd2ea5f4d8381cbb6310256fb"
+    },
+    {
+      "file": "ninetree_CP/300.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "a8511485b07522543d240b61b987182a621c5d530c0f9d9833afc7690b577771"
+    },
+    {
+      "file": "ninetree_CP/392_2.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "2ead82c224b45e0a1bb0d17dc3c52c28b252b2ae4091848b0f3dffc42e5cfd3e"
+    },
+    {
+      "file": "ninetree_CP/444_2_1.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "98765b2f0afaab8a7f145bfecb658f954ce02da3ec2420cb3b9616d16dada08b"
+    },
+    {
+      "file": "ninetree_CP/5194_1.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "50df3f0186dcfe28b0f4bc75e6166f16dce949525001918bce6041054ff5db29"
+    },
+    {
+      "file": "ninetree_CP/530.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "3c68b35d45d26eac006253e638583bbd5a121c8df053e32533986cb729c28ef4"
+    },
+    {
+      "file": "ninetree_CP/5318.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "7305d32c7a2c0ae1593f91fc23023a4810afbfdccca96699d214c72d3f8da284"
+    },
+    {
+      "file": "ninetree_CP/5536.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "839cf752596d2b2ea9348b478370b235b230b08e50052744b2b75bc27b8bba3b"
+    }
+  ],
+  "references": [
+    {
+      "crop_xyxy_normalized": [
+        0.23,
+        0.31,
+        0.36,
+        0.49
+      ],
+      "file": "ninetree_CP/11828_1.jpg",
+      "role": "hall down selected"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.25,
+        0,
+        0.91,
+        0.48
+      ],
+      "file": "ninetree_CP/5194_1.jpg",
+      "role": "cabin selected"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.25,
+        0.07,
+        0.92,
+        0.46
+      ],
+      "file": "ninetree_CP/5318.jpg",
+      "role": "cabin idle / door arrows"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0,
+        0,
+        1,
+        0.5
+      ],
+      "file": "ninetree_CP/530.jpg",
+      "role": "cabin floor coverage"
+    }
+  ],
+  "schema_version": 2
+}

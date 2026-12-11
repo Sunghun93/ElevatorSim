@@ -1,0 +1,863 @@
+{
+  "alignment_revision": "floor_vertical_center_v1",
+  "color_space": {
+    "BaseColor": "sRGB",
+    "EmissionMask": "raw/linear",
+    "FaceMask": "raw/linear",
+    "RimMask": "raw/linear",
+    "Symbol": "sRGB + straight alpha"
+  },
+  "confidence": "medium",
+  "constraints": [
+    "Not automatically applied to any USD or runtime controller.",
+    "ONPreview is a flat color illustration, never a PBR input.",
+    "Metallic/roughness recommendations are starting points, not measured values.",
+    "FaceMask selects metallic face only; glyph/emission inserts are dielectric. RimMask selects chrome trim.",
+    "Square UV files: use design.aspect as the physical face width/height ratio.",
+    "No braille, baked reflections, exposure highlights or implied certification.",
+    "Dangsan floor 1 and up arrow observed; other display glyphs/down direction are derived."
+  ],
+  "entries": [
+    {
+      "design": {
+        "arrow": "chevron",
+        "aspect": 1.0,
+        "face": "#9b9fa0",
+        "font": "sans",
+        "glyph": "#e2e7e7",
+        "led": "#48dfd1",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/up/coex_sevenluck/up_coex_sevenluck.png",
+          "sha256": "9f9183253fa237e8a118d354a72c253cd9bdf5dba30d3b6a49ba7dae915734f1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/coex_sevenluck/_maps/up_coex_sevenluck_EmissionMask.png",
+          "sha256": "44ded647374293c00df3c03b1ad3770b8b8172daf0f1c9b9664133b636c5a4c8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/coex_sevenluck/_maps/up_coex_sevenluck_FaceMask.png",
+          "sha256": "c6c25d7437831b5cd0eb9eea615a2613cd6f744b52e543e89622a20eb7c70a20",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/up/coex_sevenluck/_maps/up_coex_sevenluck_ONPreview.png",
+          "sha256": "d13988e23a64b83101b14adbcbe2ca405fb4d4eb92f6c92f34a9ea7dbb9b709f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/coex_sevenluck/_maps/up_coex_sevenluck_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/up/coex_sevenluck/_maps/up_coex_sevenluck_Symbol.png",
+          "sha256": "a09302eb9fb53d37da9a0878ad2f9a23bc86bf3d70001329cd3760964eff0813",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "up",
+      "kind": "hall",
+      "on_evidence": "derived ON"
+    },
+    {
+      "design": {
+        "arrow": "chevron",
+        "aspect": 1.0,
+        "face": "#9b9fa0",
+        "font": "sans",
+        "glyph": "#e2e7e7",
+        "led": "#48dfd1",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/down/coex_sevenluck/down_coex_sevenluck.png",
+          "sha256": "b06da72d0ed019d4e94fec6cc7a8b1550b1dee44c09a6be32859e5bf0c510a5a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/coex_sevenluck/_maps/down_coex_sevenluck_EmissionMask.png",
+          "sha256": "2f0c2cf37e213038dd9bfd2401f4c8e9c2c0b2b12540355d48f0262a7bd081a5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/coex_sevenluck/_maps/down_coex_sevenluck_FaceMask.png",
+          "sha256": "00024782fb177c516de37df6f4f264235ad22849539d958ebf29aefd59503dce",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/down/coex_sevenluck/_maps/down_coex_sevenluck_ONPreview.png",
+          "sha256": "e87fb80657c234ea828a2f25e525d829bc5f84e810aadf47afd48db52b164113",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/coex_sevenluck/_maps/down_coex_sevenluck_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/down/coex_sevenluck/_maps/down_coex_sevenluck_Symbol.png",
+          "sha256": "bb6a0fe12ded8bdb2255edddb1c171e2631388b94fca0fac6f0ea37203425060",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "down",
+      "kind": "hall",
+      "on_evidence": "observed ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#9b9fa0",
+        "font": "sans",
+        "glyph": "#e2e7e7",
+        "led": null,
+        "metallic": 1.0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/1/coex_sevenluck/floor_1.png",
+          "sha256": "948031827488d7aff387c51c0dffe216748bd98e666e202c3dc490fbda049469",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/coex_sevenluck/_maps/floor_1_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/coex_sevenluck/_maps/floor_1_FaceMask.png",
+          "sha256": "a8303819b1f772811e6ee31d70361b4ecbbdb9db7265d1a1a93dcfc053850b81",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/coex_sevenluck/_maps/floor_1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/1/coex_sevenluck/_maps/floor_1_Symbol.png",
+          "sha256": "f7ef8f6e370783b5060b0c5b7d0d217666ee50fafa33cc198cd51aab8f6219e6",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "1",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#9b9fa0",
+        "font": "sans",
+        "glyph": "#e2e7e7",
+        "led": null,
+        "metallic": 1.0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/2/coex_sevenluck/floor_2.png",
+          "sha256": "79176861e84c63b4208cafb16d3b26f935ab025b1fec8b81fa85919568c842f4",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/coex_sevenluck/_maps/floor_2_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/coex_sevenluck/_maps/floor_2_FaceMask.png",
+          "sha256": "45310e992ca1a5c0735820fbc8d337c3a3c187ed68f7f3e6360f7ce30376e3bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/coex_sevenluck/_maps/floor_2_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/2/coex_sevenluck/_maps/floor_2_Symbol.png",
+          "sha256": "7f5c578b72a642ad0a4602ff62feb64603fbb9790f1d2580e639c99b730fbdc7",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "2",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#9b9fa0",
+        "font": "sans",
+        "glyph": "#e2e7e7",
+        "led": null,
+        "metallic": 1.0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/3/coex_sevenluck/floor_3.png",
+          "sha256": "93491b67af8193da12ba0e789f898785076da012e8c64cfd952152d7acc8f683",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/coex_sevenluck/_maps/floor_3_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/coex_sevenluck/_maps/floor_3_FaceMask.png",
+          "sha256": "b97fa47a3e3239e4a21ba76323a85658e7cedde1104d1b8c0cc79b8e5d1e8dbd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/coex_sevenluck/_maps/floor_3_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/3/coex_sevenluck/_maps/floor_3_Symbol.png",
+          "sha256": "634353fcd941429326f265709ff7c19138b574b52afd9e8a455002a5ef689e92",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "3",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#9b9fa0",
+        "font": "sans",
+        "glyph": "#e2e7e7",
+        "led": null,
+        "metallic": 1.0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/4/coex_sevenluck/floor_4.png",
+          "sha256": "1c6190175a2dfe162cf7eb4d2f78a8cacf610bfe248dae75ec43e62a3d970ee6",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/coex_sevenluck/_maps/floor_4_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/coex_sevenluck/_maps/floor_4_FaceMask.png",
+          "sha256": "115f36a50a5b7aed5c1e117b951ee20e26491e08c0743e46631689904aaec032",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/coex_sevenluck/_maps/floor_4_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/4/coex_sevenluck/_maps/floor_4_Symbol.png",
+          "sha256": "5c40a11fce9208675a7f40e05a850d3d68612586776b52f971ccab46050819d7",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "4",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#9b9fa0",
+        "font": "sans",
+        "glyph": "#e2e7e7",
+        "led": null,
+        "metallic": 1.0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/5/coex_sevenluck/floor_5.png",
+          "sha256": "8ca3276d8b1b03818b28609c9f6121fe2f626d2ae3e8b0f36290cf5dac71ee81",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/coex_sevenluck/_maps/floor_5_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/coex_sevenluck/_maps/floor_5_FaceMask.png",
+          "sha256": "cae370b6c9d5deb96bd28bec77595d749ff649c839918c973ea898101e538ceb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/coex_sevenluck/_maps/floor_5_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/5/coex_sevenluck/_maps/floor_5_Symbol.png",
+          "sha256": "d8ef37ba622d30ecd5d950e7806093aea320070f59eb4ea73f158e005815339e",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "5",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#9b9fa0",
+        "font": "sans",
+        "glyph": "#e2e7e7",
+        "led": null,
+        "metallic": 1.0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/6/coex_sevenluck/floor_6.png",
+          "sha256": "51a2d545391f95f4da594051457a7cf4fd5f7f25cd65f9a34d95fddfaa5f6570",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/coex_sevenluck/_maps/floor_6_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/coex_sevenluck/_maps/floor_6_FaceMask.png",
+          "sha256": "42d01411295714531beac9207a078ef95938db8ecf3fe409b8f825307ae24fef",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/coex_sevenluck/_maps/floor_6_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/6/coex_sevenluck/_maps/floor_6_Symbol.png",
+          "sha256": "3cbb24a86014cbd69560432c1f5ad15b2bc177b2186f98304a03483f9a02633a",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "6",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#9b9fa0",
+        "font": "sans",
+        "glyph": "#e2e7e7",
+        "led": null,
+        "metallic": 1.0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/coex_sevenluck/floor_B1.png",
+          "sha256": "12a303e24cb8a060722ac9b46662c82729aa305318a7e488ac85d6320ea942ad",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/coex_sevenluck/_maps/floor_B1_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/coex_sevenluck/_maps/floor_B1_FaceMask.png",
+          "sha256": "f2d253cf6c16e55d047fdfcce0fd82f7645a557c78b7857ac957eeea8d229adb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/coex_sevenluck/_maps/floor_B1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B1/coex_sevenluck/_maps/floor_B1_Symbol.png",
+          "sha256": "1be71c1db5a957e9727192f463ed7d927388791ea9a2a702e7fe0c95120df798",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B1",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#9b9fa0",
+        "font": "sans",
+        "glyph": "#e2e7e7",
+        "led": null,
+        "metallic": 1.0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/coex_sevenluck/floor_B2.png",
+          "sha256": "e8e11d967482a3e264e607da9505549cee19c1c5e0f8129c1c054feb63f8507b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/coex_sevenluck/_maps/floor_B2_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/coex_sevenluck/_maps/floor_B2_FaceMask.png",
+          "sha256": "b3474f4e756e22181268a71aa7fc78cbd281b8df6e477a473b3588493d47714d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/coex_sevenluck/_maps/floor_B2_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B2/coex_sevenluck/_maps/floor_B2_Symbol.png",
+          "sha256": "5904552ae475d2e39c7b00d57fb1e9f6f388b370ee85aa469014398c31366a99",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B2",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#9b9fa0",
+        "font": "sans",
+        "glyph": "#e2e7e7",
+        "led": null,
+        "metallic": 1.0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B3/coex_sevenluck/floor_B3.png",
+          "sha256": "5d68caea737e389d3ad1b96613912c497b959c0037adfb2ef30323f1d78eb224",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B3/coex_sevenluck/_maps/floor_B3_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B3/coex_sevenluck/_maps/floor_B3_FaceMask.png",
+          "sha256": "b1f93aea74300129bbf17a01ffe3c85028c7647b329af6260b0c63e8b5a00f89",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B3/coex_sevenluck/_maps/floor_B3_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B3/coex_sevenluck/_maps/floor_B3_Symbol.png",
+          "sha256": "aa0a776cf31b6c5e34792f8b0c9d205198ae9cb6dd136d3964690de03fca7574",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B3",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    }
+  ],
+  "environment": "coex_sevenluck",
+  "extra_assets": [],
+  "fonts": {
+    "bold": {
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895"
+    },
+    "italic": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
+      "sha256": "c80fa7f2ffa0e01d4d8dcd6a6d1e43eda665222d1b4db597dde1174c456006cf"
+    },
+    "sans": {
+      "path": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+      "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08"
+    },
+    "serif": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+      "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+    },
+    "thin": {
+      "path": "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+      "sha256": "37e90bba45a2a1172d9f6078e45daebaa1b4e537943205cc1309f142a254fe40"
+    }
+  },
+  "layout": "basic_sibling_environment_v1",
+  "layout_notes": [
+    "BaseColor is the sole PNG at each inside_btn/<key>/<env> or outside_btn/<key>/<env> root.",
+    "Symbol, EmissionMask, FaceMask, RimMask and ONPreview live under _maps/.",
+    "Accessibility remains a static hall decal under outside_btn/accessibility/<env>/.",
+    "Controller and generator code are unchanged; environment selection/output layout migration is deferred."
+  ],
+  "notes": "은색 원형 캡과 밝은 가는 숫자. 홀 청록 점등만 확인; 캐빈 점등은 미확인. 비상벨/문 버튼은 작거나 가려져 제외.",
+  "photo_count": 4,
+  "photos": [
+    {
+      "file": "coex_sevenluck_CP/g30_0029_2025_10_02_12_46_45_326.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "811292be828abd30fe507193eabd9f7501acd928bee1780fa6af68070668f37b"
+    },
+    {
+      "file": "coex_sevenluck_CP/g30_0029_2025_10_02_12_46_55_092.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "c402263522510c45661fb30ef22237a9a9f8c934b6b7383f9e2b1269c94b8e72"
+    },
+    {
+      "file": "coex_sevenluck_CP/g30_0029_2025_10_02_12_50_02_166.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "b2282c3ef4c0747d335418624cfb73337f3573c37c4c71ec2a947ed0ef172a62"
+    },
+    {
+      "file": "coex_sevenluck_CP/g30_0029_2025_10_02_13_08_53_667.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "bfb50f3acb4bd185ad99aa92c18cef5450f439fddc817504623ebde5bf498034"
+    }
+  ],
+  "references": [
+    {
+      "crop_xyxy_normalized": [
+        0.42,
+        0.02,
+        0.91,
+        0.42
+      ],
+      "file": "coex_sevenluck_CP/g30_0029_2025_10_02_12_46_45_326.jpg",
+      "role": "hall idle"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.4,
+        0.08,
+        0.81,
+        0.42
+      ],
+      "file": "coex_sevenluck_CP/g30_0029_2025_10_02_12_46_55_092.jpg",
+      "role": "hall down selected"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.75,
+        0.08,
+        1,
+        0.49
+      ],
+      "file": "coex_sevenluck_CP/g30_0029_2025_10_02_13_08_53_667.jpg",
+      "role": "cabin"
+    }
+  ],
+  "schema_version": 2
+}

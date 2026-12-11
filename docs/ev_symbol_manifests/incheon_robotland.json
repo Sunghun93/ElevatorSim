@@ -1,0 +1,2220 @@
+{
+  "alignment_revision": "floor_vertical_center_v1",
+  "color_space": {
+    "BaseColor": "sRGB",
+    "EmissionMask": "raw/linear",
+    "FaceMask": "raw/linear",
+    "RimMask": "raw/linear",
+    "Symbol": "sRGB + straight alpha"
+  },
+  "confidence": "high",
+  "constraints": [
+    "Not automatically applied to any USD or runtime controller.",
+    "ONPreview is a flat color illustration, never a PBR input.",
+    "Metallic/roughness recommendations are starting points, not measured values.",
+    "FaceMask selects metallic face only; glyph/emission inserts are dielectric. RimMask selects chrome trim.",
+    "Square UV files: use design.aspect as the physical face width/height ratio.",
+    "No braille, baked reflections, exposure highlights or implied certification.",
+    "Dangsan floor 1 and up arrow observed; other display glyphs/down direction are derived."
+  ],
+  "entries": [
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "sans",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/up/incheon_robotland/up_incheon_robotland.png",
+          "sha256": "75172c056452a414dd22c52c60bc0261f233f0949d3cacafd53da1fd86a590b1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/incheon_robotland/_maps/up_incheon_robotland_EmissionMask.png",
+          "sha256": "100e96b94368fbdd9f8cadf9da65ea0230fb922e88b010058f00462c2d5f20a4",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/incheon_robotland/_maps/up_incheon_robotland_FaceMask.png",
+          "sha256": "b2c88538f0e2b94a9a5022102ead42e43c98b487fdc7ffa83518dc03ec1490f2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/up/incheon_robotland/_maps/up_incheon_robotland_ONPreview.png",
+          "sha256": "bf67186841ee10cd261377c505c14c64defaf62e62d424b504b7047d1a19e972",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/incheon_robotland/_maps/up_incheon_robotland_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/up/incheon_robotland/_maps/up_incheon_robotland_Symbol.png",
+          "sha256": "da6270acba4c144c7f51b1c79fdeb7767e11af89080f4ad0eb76bb1f22bea223",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "up",
+      "kind": "hall",
+      "on_evidence": "observed ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "sans",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/down/incheon_robotland/down_incheon_robotland.png",
+          "sha256": "ebeecefe7155f3b612f1a1edd010a5217cdc21fc5dc27b988e16f8ceaaab6c41",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/incheon_robotland/_maps/down_incheon_robotland_EmissionMask.png",
+          "sha256": "5f787c266f460218410e7fc705ae444b2dfaa809c3d842586668196f2ef3501a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/incheon_robotland/_maps/down_incheon_robotland_FaceMask.png",
+          "sha256": "a2efe826107fd88706be7956332abb9b5694e6041f800cfaa7d573ab690f72e8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/down/incheon_robotland/_maps/down_incheon_robotland_ONPreview.png",
+          "sha256": "bac686a3aac87024c65d79f83410ef2c468bce72ced4b7baaee2f08fafc0a627",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/incheon_robotland/_maps/down_incheon_robotland_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/down/incheon_robotland/_maps/down_incheon_robotland_Symbol.png",
+          "sha256": "873a3994487ef1fb5cb980e36d00bb7454ebb23c341a30525cf1bf38576b516b",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "down",
+      "kind": "hall",
+      "on_evidence": "derived ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/1/incheon_robotland/floor_1.png",
+          "sha256": "d709ef5e1cd5cb30a94e1469e7c0077514eb3f147df8a2a2a07b49ce7d82e62d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/incheon_robotland/_maps/floor_1_EmissionMask.png",
+          "sha256": "b46324a07b59256a215eda62968b278d355e9da956c8cbd75d9a6447be8703dd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/incheon_robotland/_maps/floor_1_FaceMask.png",
+          "sha256": "4f0af8d748ccbe8a3788e6491ea333f97351c5e643fb33f6ab9e688460542d52",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/1/incheon_robotland/_maps/floor_1_ONPreview.png",
+          "sha256": "86c052ed6ce8e2444a11e754b69cfd1c10bfe055d1b54f27674bb2b5a71f3108",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/incheon_robotland/_maps/floor_1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/1/incheon_robotland/_maps/floor_1_Symbol.png",
+          "sha256": "18f0aad6ed9ee2832ac090c70f2108797604426d9c0aa5a19314c952869adcf9",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "1",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/2/incheon_robotland/floor_2.png",
+          "sha256": "00eb4df50d39acc98683fbe01e7597ae5d1e9f7414ee4eadcfd2097943c177d8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/incheon_robotland/_maps/floor_2_EmissionMask.png",
+          "sha256": "6a0c5128561a1ed5578b42f7106ba805317f90a70ce7b384ef66535154b5858c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/incheon_robotland/_maps/floor_2_FaceMask.png",
+          "sha256": "a4d27cb1048ec15c3a60292e3c33da4d930ba22315f7b2aee5042ba677e72274",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/2/incheon_robotland/_maps/floor_2_ONPreview.png",
+          "sha256": "0a28d78f2abf820757593eebdc2ee65ba3aa6d76099ade88812266b55f99380f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/incheon_robotland/_maps/floor_2_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/2/incheon_robotland/_maps/floor_2_Symbol.png",
+          "sha256": "75db9277310ca8031a35500cab48de67cf53333f3dc7352ec4f43f8c33742e8e",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "2",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/3/incheon_robotland/floor_3.png",
+          "sha256": "eb14dbe7691e3414eb6e0ffb9987ff24c1f46e0f972c653e597e3f50ed81f4e3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/incheon_robotland/_maps/floor_3_EmissionMask.png",
+          "sha256": "f62a8ab65984a1d0c30ad39327ffbc661ede91ee7c76793674430a0e55fd7889",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/incheon_robotland/_maps/floor_3_FaceMask.png",
+          "sha256": "f4155e326c909c1a6748be43afac13ea99edb5555e5a576ca2b0bb83855d2b30",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/3/incheon_robotland/_maps/floor_3_ONPreview.png",
+          "sha256": "6e81ff628a17f534bcf501e188bf2c21b378196e3dc24c0aab76ea6774b9c6ac",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/incheon_robotland/_maps/floor_3_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/3/incheon_robotland/_maps/floor_3_Symbol.png",
+          "sha256": "85391f8a2f7148387f7615913718b9496c412de8f8f346f09a01186c4b0d146e",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "3",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/4/incheon_robotland/floor_4.png",
+          "sha256": "da50b301fdeaf2001a9a712f287e3f3b15c222e77a913ea43fca0ac6ed4eb956",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/incheon_robotland/_maps/floor_4_EmissionMask.png",
+          "sha256": "24ea3c5ace4457afe62d6ae529185f6ada6c4ef157a0003126c8f79ae2b5bca8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/incheon_robotland/_maps/floor_4_FaceMask.png",
+          "sha256": "7bad8c9158a53be429894777435cb5c020521066c2fa60537ac0497586c23406",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/4/incheon_robotland/_maps/floor_4_ONPreview.png",
+          "sha256": "bea66b96c31d8420e92ab195f9111503c13da3d8680b76f3629ce092e022c041",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/incheon_robotland/_maps/floor_4_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/4/incheon_robotland/_maps/floor_4_Symbol.png",
+          "sha256": "12f98b73221ece2d4ecad05a2e1c5d40653358cf8dc0af03ab2cfa7d594e32ab",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "4",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/5/incheon_robotland/floor_5.png",
+          "sha256": "ad0d7c40930c6cab89fe456da0ad34d88a756a71596954975887f583045e4d2f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/incheon_robotland/_maps/floor_5_EmissionMask.png",
+          "sha256": "c7604ba2c1ac8b51eaadb7ed08d4ec232fb198b3c464f8afcece81f9eab00408",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/incheon_robotland/_maps/floor_5_FaceMask.png",
+          "sha256": "927dc18065b92f78fa4f278938596fd1315d30e280f1ff998ea9791d3df02a87",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/5/incheon_robotland/_maps/floor_5_ONPreview.png",
+          "sha256": "964acc1f3709928978517bf38f1b7ab133e4bb514e191a328ed6afdc4005c834",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/incheon_robotland/_maps/floor_5_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/5/incheon_robotland/_maps/floor_5_Symbol.png",
+          "sha256": "e363f3ff2200665c85dd8e2da2c2c83c1ee11cc3cb60318afe4ecd1e517cee16",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "5",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/6/incheon_robotland/floor_6.png",
+          "sha256": "2c7c126396b2e024f5e5a294a4bde70b7c5a4bfbf215538963050669c2b4e4ca",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/incheon_robotland/_maps/floor_6_EmissionMask.png",
+          "sha256": "c8ed1dfac9294a283f4e2b05a39942c204402d87040a288d089f23f81c69c0e6",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/incheon_robotland/_maps/floor_6_FaceMask.png",
+          "sha256": "4443c0e47366673ae7bd234e1610132616ab1b034ed92fd121cb027185092939",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/6/incheon_robotland/_maps/floor_6_ONPreview.png",
+          "sha256": "6b6ad1115f2a4811bf357e37356e2b6a6b1b72b534ae9f05b542149c9fa365ce",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/incheon_robotland/_maps/floor_6_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/6/incheon_robotland/_maps/floor_6_Symbol.png",
+          "sha256": "6af070d76d952f128be850902e7862b2fbdc9f5651a204e902be54b944f60543",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "6",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/7/incheon_robotland/floor_7.png",
+          "sha256": "681ea46c84a97d85a11dde8b9bcaa4982a3b7250b5e9dc21723e3dae5029ea20",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/incheon_robotland/_maps/floor_7_EmissionMask.png",
+          "sha256": "64f292a3807a3e0eb066294b84ffbf54027cfe4c8661238f0e6908a17a3ab6ac",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/incheon_robotland/_maps/floor_7_FaceMask.png",
+          "sha256": "a195ee1db9d2a9b7d3ef8f603ddf2272951353d5d02623840cbb4bd7d9c8a8bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/7/incheon_robotland/_maps/floor_7_ONPreview.png",
+          "sha256": "92a7c64ac9812bdaceb7c21a02ff53007484fc4bd02ce222295f216d7596e4f4",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/incheon_robotland/_maps/floor_7_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/7/incheon_robotland/_maps/floor_7_Symbol.png",
+          "sha256": "a0e48d32d97f4af1ac0e5f2d0fa83c6a58481e3d9c59ed7a96a208347b1a8cd4",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "7",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/8/incheon_robotland/floor_8.png",
+          "sha256": "d4b0aef0760983cd2366989bb4c1219bf50c62ab2dbf73996257f5f215fd6835",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/incheon_robotland/_maps/floor_8_EmissionMask.png",
+          "sha256": "3fa0b8cf3e3f971b60304ab72302f0bcce6c526799abf223f7ea7901541a60ae",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/incheon_robotland/_maps/floor_8_FaceMask.png",
+          "sha256": "9b286ad0f5be676594af8626533fe657fccd731f45e8ee8b9f2546286a4c901f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/8/incheon_robotland/_maps/floor_8_ONPreview.png",
+          "sha256": "cef913e8544cea740abb17f493c7f60b88aadc836a02b5407ddb915020c17340",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/incheon_robotland/_maps/floor_8_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/8/incheon_robotland/_maps/floor_8_Symbol.png",
+          "sha256": "f66e8fe1f60fee45c96f023f7396dbbb25c77e87651be1af7626507f110d2bd2",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "8",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/9/incheon_robotland/floor_9.png",
+          "sha256": "0f3e384d934766922e06e66f242e678bb2631940bdab50dfee81db68eeab23a3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/incheon_robotland/_maps/floor_9_EmissionMask.png",
+          "sha256": "6f6ac5c41ea3ae6c12ff7b175394d62dc3327e786b6553d29c9dbc5596c3cd1b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/incheon_robotland/_maps/floor_9_FaceMask.png",
+          "sha256": "45270ebb26fa569fc9999fb6490f7dd1d075e873bdffc7ea2dbd300e1bb258b1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/9/incheon_robotland/_maps/floor_9_ONPreview.png",
+          "sha256": "b1510e13693eeb593f8f32c9ee4175c9bf7d3c5b51e38eb09a0e715e8c7c551f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/incheon_robotland/_maps/floor_9_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/9/incheon_robotland/_maps/floor_9_Symbol.png",
+          "sha256": "7f8eba89ada0d724e62364f00e7cfcf2e2f4b300c780e577b08a45e370c9bfd4",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "9",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/10/incheon_robotland/floor_10.png",
+          "sha256": "f41cab34c0378a6201d1d83e8f8127297fedc9918dc41c41d89d43056672caf1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/incheon_robotland/_maps/floor_10_EmissionMask.png",
+          "sha256": "c019f22f5af2dffc10e5b9cd77f995ab05e24983f410f5beb66069277cbdfa6a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/incheon_robotland/_maps/floor_10_FaceMask.png",
+          "sha256": "09d4e4f3e4ddabf84c1c5a1161cff99f26e0514f9d0705eb624846c65cdf55b7",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/10/incheon_robotland/_maps/floor_10_ONPreview.png",
+          "sha256": "81049de03f1dee5cb1fa11821d8b73feb52270d4a3a4503a1f063850b2873089",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/incheon_robotland/_maps/floor_10_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/10/incheon_robotland/_maps/floor_10_Symbol.png",
+          "sha256": "03735afb2de072c066a22ffb7f2b6733294f089d6a03f3acbcc6f4edc40e4846",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "10",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/11/incheon_robotland/floor_11.png",
+          "sha256": "c4da8955fd41271377623a21a9a960e8c140030d026df41d512e1ddba85f85eb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/incheon_robotland/_maps/floor_11_EmissionMask.png",
+          "sha256": "e9edbe19b34ae934e2dee56034796115edad39ee5ef50eb2af833e1f7bffdd08",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/incheon_robotland/_maps/floor_11_FaceMask.png",
+          "sha256": "ee40a942b5d76e457e04c8f209d9edc3e454b5044e6fed608cbac06806e6c25f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/11/incheon_robotland/_maps/floor_11_ONPreview.png",
+          "sha256": "cdb91729440a27725e40a78b66207a6344711ac6316238b62eb35cc0f70195ac",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/incheon_robotland/_maps/floor_11_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/11/incheon_robotland/_maps/floor_11_Symbol.png",
+          "sha256": "8d6b41e15ce47b6952457a2febfd1f749cd16a36b47902f35ef589ccc9988bb2",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "11",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/12/incheon_robotland/floor_12.png",
+          "sha256": "4c53a04e72df23ce19ea7ce07eda4f3fdfccc10e5ac36834d7716662d5eb1dc3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/incheon_robotland/_maps/floor_12_EmissionMask.png",
+          "sha256": "852409726e65de48f1f9ee5ae89eef2e54d129d55957fde8c4936455bdc64488",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/incheon_robotland/_maps/floor_12_FaceMask.png",
+          "sha256": "688fdfbe71d09f06fe3ec3984f43937bdb5a8242d461dcb8ccff56872cf873c8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/12/incheon_robotland/_maps/floor_12_ONPreview.png",
+          "sha256": "f690252dcf7fbcd65807bd3f105de3cb607f98129feea43781afb78fcf7a1264",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/incheon_robotland/_maps/floor_12_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/12/incheon_robotland/_maps/floor_12_Symbol.png",
+          "sha256": "d3e6c9051e39d64246f8dbad69b5fbe7ab969f0e1666184b49a29963bb9e38dd",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "12",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/13/incheon_robotland/floor_13.png",
+          "sha256": "8f2fefef978024e89be1fd495d625e1e8766d646fee2bb998fcfe110886b8be6",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/incheon_robotland/_maps/floor_13_EmissionMask.png",
+          "sha256": "3aa719e45a7ffa05eea879b286c27ae63e53a69d6339d0ee8cb85a16ff878c8f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/incheon_robotland/_maps/floor_13_FaceMask.png",
+          "sha256": "a952aaf65f846216be42899814dd9a896d17044d7eb861d6b597306d965aad3b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/13/incheon_robotland/_maps/floor_13_ONPreview.png",
+          "sha256": "02fd4b763fe9f4fa5ccfbad083508b02976be877a55a62adbbafdebf6eff8c1f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/incheon_robotland/_maps/floor_13_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/13/incheon_robotland/_maps/floor_13_Symbol.png",
+          "sha256": "ae5d543ab1867787cc4d8d156a02e5d486478c1817a7cbfb2ab07d7822b52d41",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "13",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/14/incheon_robotland/floor_14.png",
+          "sha256": "3b641c1dcd8c57f0804d52e80b759f54d7762de0369b7b51fd920363b4b80b9f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/incheon_robotland/_maps/floor_14_EmissionMask.png",
+          "sha256": "5355e35543e200b0d093b641714b16c862d68cb3b856339d839ba3cc4fd6cda2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/incheon_robotland/_maps/floor_14_FaceMask.png",
+          "sha256": "f46c5c26ce84302198dbf2579b11cf13e3dec2a36b038e2ce2000989a3675409",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/14/incheon_robotland/_maps/floor_14_ONPreview.png",
+          "sha256": "0cea30cd1d24cf00e65db334141670d0bf8d37f3b5ba201f5526e058ef6f9df7",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/incheon_robotland/_maps/floor_14_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/14/incheon_robotland/_maps/floor_14_Symbol.png",
+          "sha256": "1b4ab13b56cd1c3fca3aa64948eddd43c6b072a6d485dbc48525d12c7848a6ec",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "14",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/15/incheon_robotland/floor_15.png",
+          "sha256": "afa7f47052cd88dc52dbfd4d3aa298504b1850da8835478150201979e32cd2a1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/incheon_robotland/_maps/floor_15_EmissionMask.png",
+          "sha256": "195949d867dac552d09127cdcefb74bcb17fba95a19e9ab54eed0b91ba23e913",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/incheon_robotland/_maps/floor_15_FaceMask.png",
+          "sha256": "9656768f151c0a68225ffef99a2271026ca14007870684340f1ad69814d6d90e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/15/incheon_robotland/_maps/floor_15_ONPreview.png",
+          "sha256": "8422631a0d7c9565c6bd8d5f4290a78b6ff8869df9c7b16b8c937213fa772403",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/incheon_robotland/_maps/floor_15_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/15/incheon_robotland/_maps/floor_15_Symbol.png",
+          "sha256": "9401cad9f5b7fc6f2278da5d7decb7a7a333faad6ac9e3a1f3fea27eb4bca73d",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "15",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/16/incheon_robotland/floor_16.png",
+          "sha256": "5f1399e334b88b258e48f18dec051f7e5b93f0c1ef51b7c976edc58fd05b06a8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/16/incheon_robotland/_maps/floor_16_EmissionMask.png",
+          "sha256": "46bb4fd77ab718eb7631b85c29febaa4b0da4907a5f8c5308752f95121c60f24",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/16/incheon_robotland/_maps/floor_16_FaceMask.png",
+          "sha256": "3b8bc6cd7785707dfef5b51c95415d0fc959b7f9b8e90485292f5e1f689e2012",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/16/incheon_robotland/_maps/floor_16_ONPreview.png",
+          "sha256": "263dd33bcfea8be23ba2fd3bd4e9ed6dbdaff2e71cbdb61a28875157e3bef355",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/16/incheon_robotland/_maps/floor_16_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/16/incheon_robotland/_maps/floor_16_Symbol.png",
+          "sha256": "d956dc6d0b70debc877dbbf5905b530339425908912f953e42cdd5fb903047a7",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "16",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/17/incheon_robotland/floor_17.png",
+          "sha256": "025c18b206dd6375f53df9583765444841a3b6cec3c6efb117dc58cdedcddc92",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/17/incheon_robotland/_maps/floor_17_EmissionMask.png",
+          "sha256": "cde725c8ab1bb8a9019a6fcaf35ad3645d3c14658068b17aaa587cc67924b2e9",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/17/incheon_robotland/_maps/floor_17_FaceMask.png",
+          "sha256": "af149b52df739b6ebcd607938b04b6da0f146252552ff5e6429afec3949a77a3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/17/incheon_robotland/_maps/floor_17_ONPreview.png",
+          "sha256": "4805304230f4880f1a01adac617e68b4a92b0fffa8f0f650b1ab1a4de94e3303",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/17/incheon_robotland/_maps/floor_17_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/17/incheon_robotland/_maps/floor_17_Symbol.png",
+          "sha256": "288d80de845de7fa5dd55c3cc6bbfe3f125a2f87c8c8653380ac6c430fa7da56",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "17",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/18/incheon_robotland/floor_18.png",
+          "sha256": "8c55db6b13db5e76045a5094c441cfe633f079d7ca6f98a5b784c9bd9ed2cc97",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/18/incheon_robotland/_maps/floor_18_EmissionMask.png",
+          "sha256": "0c5f2561f469f52ec399971873881a181e953a959a56b27aba803d39c04ffd81",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/18/incheon_robotland/_maps/floor_18_FaceMask.png",
+          "sha256": "50ea7f13840d20833225037e0d6c50f975b58832004d052688171d5882d9785f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/18/incheon_robotland/_maps/floor_18_ONPreview.png",
+          "sha256": "0e691570578caa1a226a4ec01e631fc2a343e22e52975c4c57d1b86ac2b8a0fc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/18/incheon_robotland/_maps/floor_18_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/18/incheon_robotland/_maps/floor_18_Symbol.png",
+          "sha256": "de2c230ee84a672b5b23bd8251b353a82d5c98b40cec4dd98421a4a3e3d0a0d0",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "18",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/19/incheon_robotland/floor_19.png",
+          "sha256": "c26a8c199cd2c7f11ac40c9aaa07e03f9a96589ab1c9ee6b65abeee7a2b8cc3e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/19/incheon_robotland/_maps/floor_19_EmissionMask.png",
+          "sha256": "0ac9a79b11e88ceee276be376508ef615a926c988df084a4bdf1bbe5d7535e58",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/19/incheon_robotland/_maps/floor_19_FaceMask.png",
+          "sha256": "b285b1c61070de1883cf65899f80f776185312204e257ec3a9a2839b1083fe7d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/19/incheon_robotland/_maps/floor_19_ONPreview.png",
+          "sha256": "04f3eae48a89459d60a9bb927410b69712e0c660a157fe62e05d27d0f04ddc26",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/19/incheon_robotland/_maps/floor_19_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/19/incheon_robotland/_maps/floor_19_Symbol.png",
+          "sha256": "f80236d4c15b2ab1c565c0a2b5c6d80957119c299d63ffc3ad5faa9fbd0d014e",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "19",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/20/incheon_robotland/floor_20.png",
+          "sha256": "7ab89d7a52c4b4e8f7bed5dcf80185358775ab50011b121110348013ecbf553f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/20/incheon_robotland/_maps/floor_20_EmissionMask.png",
+          "sha256": "fb80a5f354393ec0b23cfb45f4c170b5ed0673237498c6734f4dc3438e59e803",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/20/incheon_robotland/_maps/floor_20_FaceMask.png",
+          "sha256": "7e1c3b233fef67903c4eff74c18098ea02b9ec45576e568d628ab6ca6342b9fc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/20/incheon_robotland/_maps/floor_20_ONPreview.png",
+          "sha256": "d296d38aeed78b63fc0141ee654727649bca81dde99b08072ce9020a8d75775d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/20/incheon_robotland/_maps/floor_20_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/20/incheon_robotland/_maps/floor_20_Symbol.png",
+          "sha256": "e8214bdc3408154e1595c30b68bfff3f0cfedeba390e7e9e6f35abfe5afbda79",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "20",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/21/incheon_robotland/floor_21.png",
+          "sha256": "4a3e48556268470cae02d13b4352134a54ab0378bb9acf8d72e874416658835b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/21/incheon_robotland/_maps/floor_21_EmissionMask.png",
+          "sha256": "c059e1c9e5930570005cc2043906f2777f655342e2e8c2329406c12a4325abbd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/21/incheon_robotland/_maps/floor_21_FaceMask.png",
+          "sha256": "68004ddf426e1ad2233a3104fc2af33bd5e445c8e079354357eda82d5070bfbc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/21/incheon_robotland/_maps/floor_21_ONPreview.png",
+          "sha256": "84e16e416e32713af624f3f45e8c156f6794b050f3650267bb3354921206c220",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/21/incheon_robotland/_maps/floor_21_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/21/incheon_robotland/_maps/floor_21_Symbol.png",
+          "sha256": "f19e0b3723be741c31eda50a014d00c7812b60a553f0705f2edcf37a3775e95e",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "21",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/22/incheon_robotland/floor_22.png",
+          "sha256": "79d0c410f933ae681ad51b7b12453303d5c0eda149ff5f3dc300cc1082ce9c12",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/22/incheon_robotland/_maps/floor_22_EmissionMask.png",
+          "sha256": "1ae16e8be478ba8076ced48da90d589c487c194f050a86be977490e8a7a43d48",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/22/incheon_robotland/_maps/floor_22_FaceMask.png",
+          "sha256": "e78a602114f6d2d38ada9481c39cd95e7f7480bad0a14923ddda28e1d8450cbb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/22/incheon_robotland/_maps/floor_22_ONPreview.png",
+          "sha256": "8a72bf27255e8d4f16b5163b8a9ee84793e47ef91f0050455eb8037f47d56407",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/22/incheon_robotland/_maps/floor_22_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/22/incheon_robotland/_maps/floor_22_Symbol.png",
+          "sha256": "041ccc6a40f5554b4de7695abac9f967790e00ba3d8a9b83a5922a8c6cdb7c46",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "22",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/23/incheon_robotland/floor_23.png",
+          "sha256": "22cada060d4b479c0a6d45775b465829fb85ad22d51cf788c86f89ba9490baf8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/23/incheon_robotland/_maps/floor_23_EmissionMask.png",
+          "sha256": "4df2f6a2227e5a8df1a085b7606a95cb800f7b95866ed0e8cfb86964f061678e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/23/incheon_robotland/_maps/floor_23_FaceMask.png",
+          "sha256": "c89908d2b34fdb9ab1983c86ad294e43e0cc42f41878db7fd7c9db2ae9e4c0aa",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/23/incheon_robotland/_maps/floor_23_ONPreview.png",
+          "sha256": "69cec89fe7e396901968708c88e6df59485fc348599b1a60a0473516d5ccd9bd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/23/incheon_robotland/_maps/floor_23_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/23/incheon_robotland/_maps/floor_23_Symbol.png",
+          "sha256": "7fc22a0aeb9c50f52d00a4d30999832be791dab3bde05b705748e8cfd091e53d",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "23",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#949b9e",
+        "font": "bold",
+        "glyph": "#d6dddd",
+        "led": "#f3f5ff",
+        "metallic": 1.0,
+        "mode": "glyph_ring",
+        "rim": "#c4c8ca",
+        "roughness": 0.23,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/incheon_robotland/floor_B1.png",
+          "sha256": "0cfcf72b64e045fe125bc4040cb96c3002ed7e7814f9b956ca6e50f53e9182ef",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/incheon_robotland/_maps/floor_B1_EmissionMask.png",
+          "sha256": "3253e17af3bc7ae223e991ab330a6579585b77bdf21d660e49d5b94c7f6db080",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/incheon_robotland/_maps/floor_B1_FaceMask.png",
+          "sha256": "07003ad410efdb99e5a4d678102efb48ee258f2b49c7321b6c74fdc15cece34a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/incheon_robotland/_maps/floor_B1_ONPreview.png",
+          "sha256": "086ca7ff62fae0ff5da469767b84ec842db4ca4129dc1ecd0ade7b44799e8972",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/incheon_robotland/_maps/floor_B1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B1/incheon_robotland/_maps/floor_B1_Symbol.png",
+          "sha256": "a52c0340ee5097763495f230acb0726df9e7fe9b84eb054cd4d78ec0a64dc2e0",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B1",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#247e9b",
+        "font": "sans",
+        "glyph": "#ffffff",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/incheon_robotland/accessibility.png",
+          "sha256": "3a8a6d29004e8c8a4fac346f548c60a93811775aec7e25aff7f671da92a076d2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/incheon_robotland/_maps/accessibility_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/incheon_robotland/_maps/accessibility_FaceMask.png",
+          "sha256": "a442f43ac9e1ef8d0a2b843093966f4e112149be77ebe3c2c6b95b9cd740387d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/incheon_robotland/_maps/accessibility_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/accessibility/incheon_robotland/_maps/accessibility_Symbol.png",
+          "sha256": "13c77c03f18ba0f30c6f27445bf4e3ad2b348f7c8712b368aa24628590f1b6da",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "accessibility",
+      "kind": "decal",
+      "on_evidence": "ON unknown"
+    }
+  ],
+  "environment": "incheon_robotland",
+  "extra_assets": [],
+  "fonts": {
+    "bold": {
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895"
+    },
+    "italic": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
+      "sha256": "c80fa7f2ffa0e01d4d8dcd6a6d1e43eda665222d1b4db597dde1174c456006cf"
+    },
+    "sans": {
+      "path": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+      "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08"
+    },
+    "serif": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+      "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+    },
+    "thin": {
+      "path": "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+      "sha256": "37e90bba45a2a1172d9f6078e45daebaa1b4e537943205cc1309f142a254fe40"
+    }
+  },
+  "layout": "basic_sibling_environment_v1",
+  "layout_notes": [
+    "BaseColor is the sole PNG at each inside_btn/<key>/<env> or outside_btn/<key>/<env> root.",
+    "Symbol, EmissionMask, FaceMask, RimMask and ONPreview live under _maps/.",
+    "Accessibility remains a static hall decal under outside_btn/accessibility/<env>/.",
+    "Controller and generator code are unchanged; environment selection/output layout migration is deferred."
+  ],
+  "notes": "은색 원형, 밝은 굵은 숫자와 백색/약한 보라색 번짐의 문자+링 점등. 렌즈 번짐은 제외. 빨강/초록 홀 랜턴과 구분. 특수 버튼은 판독 부족으로 제외.",
+  "photo_count": 14,
+  "photos": [
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_14_25_04_060.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "505825e1f8199f064378e6e6c10135d4bb4816190986fa747b06d90d0c542edf"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_14_25_54_364.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "cc3b5e8e3646f7486e3e65faf10b2654833e23cfc8dd19bd262b056d4582ebd6"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_14_50_05_182.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "e49e64aa1d6c9ec62e2944edd5c17521f0dca2bbb38ce53b19c05c9432f50463"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_14_51_34_161.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "3e3da8cc4fcd3e1caeeac9a872d40864824ac58d6bba3a482d50ebbd4d13318d"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_14_51_42_272.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "501ec6a5e28f382b2ae1f6b68fe9b26f2f5f647024567fc48a5195af4de1104e"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_14_54_49_839.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "cc57a0d87b9e134eedc93d9fe4ab7636a3ca86ef48d4cc8ff38cf492b0f8d149"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_14_54_58_531.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "e0d9fe128876b286949ce284e0eb23f0171b1473fd0f6313faadc97ee0dbd6a1"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_14_59_15_702.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "97d6941fc1e452942b48b719db591c7d1f37eadb320f0f0f14f25c33d83e1416"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_14_59_25_037.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "efef8f4edb4850826104cee24d16b8d0996fadd0a94ab014b32f5e569d248bc2"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_15_19_45_929.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "be56dc55195d81be2237372a552013e0a8449ed8f161b85abc4fec143b7180c4"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_15_34_52_298.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "af601ccdc9ba17ce8a46cf008a65b763d4f9c604ac78c8ff97b01f3d250fea27"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_15_35_00_816.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "36e8080685a012dd94cc2e57d6f33e9f388e8e4eb3cd2bda70c1ee2a315e7c36"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_15_36_31_169.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "16c58abc738b037b4d8c404a64a6e8d4d7c2b44af0c0a1b751be863659ce385a"
+    },
+    {
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_15_43_34_631.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "4bfe502aead39b4c847ac35bf452625ebe801200a3ad0505cdcf5043c4c27395"
+    }
+  ],
+  "references": [
+    {
+      "crop_xyxy_normalized": [
+        0.38,
+        0.08,
+        0.62,
+        0.48
+      ],
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_14_25_04_060.jpg",
+      "role": "hall idle / accessibility"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.46,
+        0.06,
+        0.77,
+        0.49
+      ],
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_14_25_54_364.jpg",
+      "role": "hall up selected"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.1,
+        0.015,
+        0.9,
+        0.44
+      ],
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_15_35_00_816.jpg",
+      "role": "cabin white 20 selected"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0,
+        0,
+        1,
+        0.5
+      ],
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_15_34_52_298.jpg",
+      "role": "cabin 21/22 selected"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0,
+        0,
+        1,
+        0.5
+      ],
+      "file": "incheon_robotland_CP/g31_0059_2026_03_11_15_36_31_169.jpg",
+      "role": "cabin 6/7/14/15 selected"
+    }
+  ],
+  "schema_version": 2
+}
