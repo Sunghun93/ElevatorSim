@@ -1,0 +1,941 @@
+{
+  "alignment_revision": "floor_vertical_center_v1",
+  "color_space": {
+    "BaseColor": "sRGB",
+    "EmissionMask": "raw/linear",
+    "FaceMask": "raw/linear",
+    "RimMask": "raw/linear",
+    "Symbol": "sRGB + straight alpha"
+  },
+  "confidence": "medium",
+  "constraints": [
+    "Not automatically applied to any USD or runtime controller.",
+    "ONPreview is a flat color illustration, never a PBR input.",
+    "Metallic/roughness recommendations are starting points, not measured values.",
+    "FaceMask selects metallic face only; glyph/emission inserts are dielectric. RimMask selects chrome trim.",
+    "Square UV files: use design.aspect as the physical face width/height ratio.",
+    "No braille, baked reflections, exposure highlights or implied certification.",
+    "Dangsan floor 1 and up arrow observed; other display glyphs/down direction are derived."
+  ],
+  "entries": [
+    {
+      "design": {
+        "arrow": "blank",
+        "aspect": 1.0,
+        "face": "#aebbb8",
+        "font": "sans",
+        "glyph": "#252a29",
+        "led": "#fff08a",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/up/haneda_royalpark/up_haneda_royalpark.png",
+          "sha256": "1ef52620d8b960ff5ab43fa365af15b1c0e4adc3be66aa34dc1a27f2cdf916fa",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/haneda_royalpark/_maps/up_haneda_royalpark_EmissionMask.png",
+          "sha256": "00c9ba17f909033c4bf990b398cf15940fc474468449413e4483de06d3a4819b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/haneda_royalpark/_maps/up_haneda_royalpark_FaceMask.png",
+          "sha256": "194dfd308370fedcd8bd5306fb28585ad1f439cee3d2f71ef0878a369821140f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/up/haneda_royalpark/_maps/up_haneda_royalpark_ONPreview.png",
+          "sha256": "0addcbd32bd2eaf725fe8a0794025c48c143df88c068cee6912aadf5197d44fc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/haneda_royalpark/_maps/up_haneda_royalpark_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/up/haneda_royalpark/_maps/up_haneda_royalpark_Symbol.png",
+          "sha256": "e1cabc0d8e1e6da0ae3da0f7505ad25fa945baae636baeb0bd3465bf7c5a60dc",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "up",
+      "kind": "hall",
+      "on_evidence": "observed ON"
+    },
+    {
+      "design": {
+        "arrow": "blank",
+        "aspect": 1.0,
+        "face": "#aebbb8",
+        "font": "sans",
+        "glyph": "#252a29",
+        "led": "#fff08a",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/down/haneda_royalpark/down_haneda_royalpark.png",
+          "sha256": "1ef52620d8b960ff5ab43fa365af15b1c0e4adc3be66aa34dc1a27f2cdf916fa",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/haneda_royalpark/_maps/down_haneda_royalpark_EmissionMask.png",
+          "sha256": "00c9ba17f909033c4bf990b398cf15940fc474468449413e4483de06d3a4819b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/haneda_royalpark/_maps/down_haneda_royalpark_FaceMask.png",
+          "sha256": "194dfd308370fedcd8bd5306fb28585ad1f439cee3d2f71ef0878a369821140f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/down/haneda_royalpark/_maps/down_haneda_royalpark_ONPreview.png",
+          "sha256": "0addcbd32bd2eaf725fe8a0794025c48c143df88c068cee6912aadf5197d44fc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/haneda_royalpark/_maps/down_haneda_royalpark_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/down/haneda_royalpark/_maps/down_haneda_royalpark_Symbol.png",
+          "sha256": "e1cabc0d8e1e6da0ae3da0f7505ad25fa945baae636baeb0bd3465bf7c5a60dc",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "down",
+      "kind": "hall",
+      "on_evidence": "observed ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#d6ded9",
+        "font": "serif",
+        "glyph": "#242a27",
+        "led": "#ffbd38",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/2/haneda_royalpark/floor_2.png",
+          "sha256": "77cdbd19ca76228c6a8f55a434c21327d367565072695990117a5db2be6e8db5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/haneda_royalpark/_maps/floor_2_EmissionMask.png",
+          "sha256": "aaeca373cd37d7c27afaf29cff8b2c0797925bb36aaa454e83911281a08ad5ee",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/haneda_royalpark/_maps/floor_2_FaceMask.png",
+          "sha256": "85290c07a44a7c39c0f53b7751728af1a91293ae7d9e01141e424a69a09d1505",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/2/haneda_royalpark/_maps/floor_2_ONPreview.png",
+          "sha256": "e2c14ef38426ee126614396359e5a769972c02d07dd2ce762ea6fb70190ed1e5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/haneda_royalpark/_maps/floor_2_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/2/haneda_royalpark/_maps/floor_2_Symbol.png",
+          "sha256": "696e84027909d2c03a31063ef16159f7b5de92b99dfd7f1ccd786e236c9f6f15",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "2",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#d6ded9",
+        "font": "serif",
+        "glyph": "#242a27",
+        "led": "#ffbd38",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/3/haneda_royalpark/floor_3.png",
+          "sha256": "e37d03cee33c03da312960fa91eefb1a0c3d6a17bd94d3ad5e03a3d11b3006eb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/haneda_royalpark/_maps/floor_3_EmissionMask.png",
+          "sha256": "72267636977124fabbae7e2edcc4f46b8b247c4eb0221062377784609df20072",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/haneda_royalpark/_maps/floor_3_FaceMask.png",
+          "sha256": "e0838c1bb6b3bae1de16b214617204a76468ff9a4588421a1e18079d848700c9",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/3/haneda_royalpark/_maps/floor_3_ONPreview.png",
+          "sha256": "24596a827d5d03ee9858ab4435e35fba141243823121e96bba44138d07b60a1c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/haneda_royalpark/_maps/floor_3_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/3/haneda_royalpark/_maps/floor_3_Symbol.png",
+          "sha256": "d83759b4bbbc2214f6ebc1bf881e81fd832d737f6381aa7a52ffb335f26d2053",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "3",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 2.8,
+        "face": "#d6ded9",
+        "font": "serif",
+        "glyph": "#242a27",
+        "label_left": true,
+        "led": "#ffbd38",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/4/haneda_royalpark/floor_4.png",
+          "sha256": "1f360e00eee7942db9801d25e72d526991297e4bef7e259ab46beee5c2e45612",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/haneda_royalpark/_maps/floor_4_EmissionMask.png",
+          "sha256": "d7341c546c520abfbc6070278883d071eb45b86537a1e257286dee9b55fd7e5b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/haneda_royalpark/_maps/floor_4_FaceMask.png",
+          "sha256": "f286c7446d0f3029a12ebc9cfd031f2081c1b3d384f99553f9773884030a95b4",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/4/haneda_royalpark/_maps/floor_4_ONPreview.png",
+          "sha256": "9c8d6b47e0e67541afc17267bf07c1ff94ca92b317f3441f90141d981eb35659",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/haneda_royalpark/_maps/floor_4_RimMask.png",
+          "sha256": "043f93143c2eaffbbf4d6d26482a304bc93e3b6014779ba629271a8df7ec9e18",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/4/haneda_royalpark/_maps/floor_4_Symbol.png",
+          "sha256": "e4a6772672ccab71071be9bed48431c69e738e5879eebfe759b25c752ba0117f",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "4",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 2.8,
+        "face": "#d6ded9",
+        "font": "serif",
+        "glyph": "#242a27",
+        "label_left": true,
+        "led": "#ffbd38",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/5/haneda_royalpark/floor_5.png",
+          "sha256": "d181e077dc8e40ab2534f731a58edea34d3036ab9361195f1a931ca27294bc07",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/haneda_royalpark/_maps/floor_5_EmissionMask.png",
+          "sha256": "59e5f945a951d94c23dab23d6a34173607983d3ebd5231a06391e43703eedfad",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/haneda_royalpark/_maps/floor_5_FaceMask.png",
+          "sha256": "cd8df2d48f00acc29d41e62d185903485065ac8d5e520cf36d5224365ae6fabb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/5/haneda_royalpark/_maps/floor_5_ONPreview.png",
+          "sha256": "d59e0d45086201b7038e49553089e43a38b7ca5b842099b4f25beea29811ece0",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/haneda_royalpark/_maps/floor_5_RimMask.png",
+          "sha256": "043f93143c2eaffbbf4d6d26482a304bc93e3b6014779ba629271a8df7ec9e18",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/5/haneda_royalpark/_maps/floor_5_Symbol.png",
+          "sha256": "fef8bf95ad009ae0c1dcd674285ca4eab037dad97a481d073575ccc1b27618d5",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "5",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#d6ded9",
+        "font": "serif",
+        "glyph": "#242a27",
+        "led": "#ffbd38",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/6/haneda_royalpark/floor_6.png",
+          "sha256": "9a4a01822d739aaa57c99fd0489e3b5cbf8407d40620a04be8cddb63539c7032",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/haneda_royalpark/_maps/floor_6_EmissionMask.png",
+          "sha256": "5d920994272f42033992febfeaff745fcf18a584055b72faed3e58b71d15813f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/haneda_royalpark/_maps/floor_6_FaceMask.png",
+          "sha256": "699c85b86be03e9fc887a07eb8d3267b3d13a6e436ad7ee25c0d4404b794cac3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/6/haneda_royalpark/_maps/floor_6_ONPreview.png",
+          "sha256": "e2651d7cbd1a833130951af1dcfa8d0682205d536cbea995d8b39c70cc7bc6d2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/haneda_royalpark/_maps/floor_6_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/6/haneda_royalpark/_maps/floor_6_Symbol.png",
+          "sha256": "f62bb9e9908248167e50b798088b5ee7e5d340a9a8d85f9ad8a4977b5311d16e",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "6",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#d6ded9",
+        "font": "serif",
+        "glyph": "#242a27",
+        "led": "#ffbd38",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/7/haneda_royalpark/floor_7.png",
+          "sha256": "8fce275c57da5d5271af96dda155ce023e7fa40c5d508632f2f2979b72e309fb",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/haneda_royalpark/_maps/floor_7_EmissionMask.png",
+          "sha256": "51c1c6d53ce13e8d6fef9715ddc24c5fc0d315479db01f9c747bb310c63637ec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/haneda_royalpark/_maps/floor_7_FaceMask.png",
+          "sha256": "bfb3e8f523090cab1ddccb0c50d4a765a26a6d6b96bb1b6f2ed17055f1582898",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/7/haneda_royalpark/_maps/floor_7_ONPreview.png",
+          "sha256": "699afe0780b7ca64901f5e20cd056cb83cb78c245dde5d7a4f2f01a5fd2ed634",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/haneda_royalpark/_maps/floor_7_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/7/haneda_royalpark/_maps/floor_7_Symbol.png",
+          "sha256": "a6a74d3bf9e00cf613661316d55d22c183864a21c5a7247518964314cd9eeabf",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "7",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#d6ded9",
+        "font": "serif",
+        "glyph": "#242a27",
+        "led": "#ffbd38",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/8/haneda_royalpark/floor_8.png",
+          "sha256": "28b8be2217900479707843f0f922fec165efa33f5274e131419d4aa854c27fe7",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/haneda_royalpark/_maps/floor_8_EmissionMask.png",
+          "sha256": "957177456e18392df0e845006c11d11c4a50dfa7fc840875925fce4a7f272bb7",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/haneda_royalpark/_maps/floor_8_FaceMask.png",
+          "sha256": "4e817548b3401c991e55a43c7128c5ed506344f0dd0331f5d89d9d9afb9eddac",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/8/haneda_royalpark/_maps/floor_8_ONPreview.png",
+          "sha256": "26f65f1c4eb0b5dbaaeab80d8bce433733189e264540717993c344836dae304f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/haneda_royalpark/_maps/floor_8_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/8/haneda_royalpark/_maps/floor_8_Symbol.png",
+          "sha256": "75f40c474126ba1a9ab3e549a0ae74326d0ae6b4cabc2c8c466a73b052a554b7",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "8",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#242825",
+        "font": "serif",
+        "glyph": "#ddc04f",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#ddc04f",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/emergency_phone/haneda_royalpark/emergency_phone.png",
+          "sha256": "3ec3321f037a4cbfed25a493f8b46189f30e1b903b9a6e8cd26f22c73eba0d88",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/emergency_phone/haneda_royalpark/_maps/emergency_phone_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/emergency_phone/haneda_royalpark/_maps/emergency_phone_FaceMask.png",
+          "sha256": "fe256d013e10de12210a3d516728829aab6fcd5ad1fd4c109724a19d9415d686",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/emergency_phone/haneda_royalpark/_maps/emergency_phone_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/emergency_phone/haneda_royalpark/_maps/emergency_phone_Symbol.png",
+          "sha256": "3e68c22127ce60f8cc649c6f99bd0577a130fbcb5cf77f094bb76d6378e2983c",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "emergency_phone",
+      "kind": "special",
+      "on_evidence": "ON unknown"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#b3b9b6",
+        "font": "sans",
+        "glyph": "#25488e",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/haneda_royalpark/accessibility.png",
+          "sha256": "ee510ebce91d33c6002ae6476832f9b1ab781d5527f03700484d941ce19110b3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/haneda_royalpark/_maps/accessibility_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/haneda_royalpark/_maps/accessibility_FaceMask.png",
+          "sha256": "a442f43ac9e1ef8d0a2b843093966f4e112149be77ebe3c2c6b95b9cd740387d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/haneda_royalpark/_maps/accessibility_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/accessibility/haneda_royalpark/_maps/accessibility_Symbol.png",
+          "sha256": "d8f3e4c76e377e04618435826d4227f8b5648a0be5ca53ff24be69e26f1ad196",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "accessibility",
+      "kind": "decal",
+      "on_evidence": "ON unknown"
+    }
+  ],
+  "environment": "haneda_royalpark",
+  "extra_assets": [],
+  "fonts": {
+    "bold": {
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895"
+    },
+    "italic": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
+      "sha256": "c80fa7f2ffa0e01d4d8dcd6a6d1e43eda665222d1b4db597dde1174c456006cf"
+    },
+    "sans": {
+      "path": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+      "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08"
+    },
+    "serif": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+      "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+    },
+    "thin": {
+      "path": "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+      "sha256": "37e90bba45a2a1172d9f6078e45daebaa1b4e537943205cc1309f142a254fe40"
+    }
+  },
+  "layout": "basic_sibling_environment_v1",
+  "layout_notes": [
+    "BaseColor is the sole PNG at each inside_btn/<key>/<env> or outside_btn/<key>/<env> root.",
+    "Symbol, EmissionMask, FaceMask, RimMask and ONPreview live under _maps/.",
+    "Accessibility remains a static hall decal under outside_btn/accessibility/<env>/.",
+    "Controller and generator code are unchanged; environment selection/output layout migration is deferred."
+  ],
+  "notes": "홀은 투과 회색 사각형; 화살표 판독 불가로 빈 캡. 캐빈은 세리프, 4/5는 가로로 긴 버튼의 왼쪽 숫자. 작은 부가 문구는 생략. 청록 반사를 LED 색으로 단정하지 않음.",
+  "photo_count": 5,
+  "photos": [
+    {
+      "file": "haneda_royalpark_CP/2025-02-25-19-11-37-592.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "aea1affa003ca613e541b2f87f6ed7af4827b71d8cff712267351917333f8eab"
+    },
+    {
+      "file": "haneda_royalpark_CP/2025-02-25-19-11-45-509.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "9056d6712cceb917ef489ca0ffdaadf6b16e0d2bc262079287ad23d8be7b92e5"
+    },
+    {
+      "file": "haneda_royalpark_CP/2025-02-25-19-41-29-548.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "a3bf69b8ce6a701e464ff0186210d2544c09e5246a9af06ed47a7e24c9d3dd2e"
+    },
+    {
+      "file": "haneda_royalpark_CP/2025_02_25_19_20_16_38.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "6978b281bc07fd9d41c3485c696f44d55593d73675e10f36064449a9b97425c0"
+    },
+    {
+      "file": "haneda_royalpark_CP/2025_02_25_19_50_20_50.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "6392ac91683ba08c389194fb4f61a45a0cf3150a83e4625fd06e8e7d65a1e9ab"
+    }
+  ],
+  "references": [
+    {
+      "crop_xyxy_normalized": [
+        0.36,
+        0.015,
+        0.66,
+        0.39
+      ],
+      "file": "haneda_royalpark_CP/2025-02-25-19-11-37-592.jpg",
+      "role": "hall idle (no legible arrow)"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.46,
+        0.05,
+        0.8,
+        0.48
+      ],
+      "file": "haneda_royalpark_CP/2025-02-25-19-11-45-509.jpg",
+      "role": "hall selected"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.28,
+        0.005,
+        0.58,
+        0.4
+      ],
+      "file": "haneda_royalpark_CP/2025-02-25-19-41-29-548.jpg",
+      "role": "cabin 2-5"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.64,
+        0.29,
+        0.8,
+        0.495
+      ],
+      "file": "haneda_royalpark_CP/2025_02_25_19_50_20_50.jpg",
+      "role": "cabin 5/6/8 selected / phone"
+    }
+  ],
+  "schema_version": 2
+}

@@ -1,0 +1,56 @@
+# Sim adapter for unchanged Cyclo ffw_sg2_full_body22. Isolated test domain 31.
+articulation:
+  prim_path: /World/Robot
+transport:
+  domain_id: 31
+  middleware: zenoh
+action:
+  command_in_topics:
+  - /leader/joint_trajectory_command_broadcaster_left/joint_trajectory
+  - /leader/joint_trajectory_command_broadcaster_right/joint_trajectory
+  - /leader/joystick_controller_left/joint_trajectory
+  - /leader/joystick_controller_right/joint_trajectory
+  command_topic: /isaac/joint_command
+observation:
+  joint_states_source: /isaac/joint_states
+  joint_states:
+  - topic: /joint_states
+    joints:
+    - arm_l_joint1
+    - arm_l_joint2
+    - arm_l_joint3
+    - arm_l_joint4
+    - arm_l_joint5
+    - arm_l_joint6
+    - arm_l_joint7
+    - gripper_l_joint1
+    - arm_r_joint1
+    - arm_r_joint2
+    - arm_r_joint3
+    - arm_r_joint4
+    - arm_r_joint5
+    - arm_r_joint6
+    - arm_r_joint7
+    - gripper_r_joint1
+    - head_joint1
+    - head_joint2
+    - lift_joint
+    rate_hz: 0
+  cameras:
+  - name: cam_head
+    topic: /zed/zed_node/left/image_rect_color/compressed
+    encoding: compressed
+    transport_rotation_deg: 0
+  - name: cam_left_wrist
+    topic: /camera_left/camera_left/color/image_rect_raw/compressed
+    encoding: compressed
+    transport_rotation_deg: 90
+  - name: cam_right_wrist
+    topic: /camera_right/camera_right/color/image_rect_raw/compressed
+    encoding: compressed
+    transport_rotation_deg: 90
+  odometry:
+    mode: fixed_base
+    topic: /odom
+    frame_id: world
+    child_frame_id: base_link

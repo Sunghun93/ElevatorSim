@@ -1,0 +1,18 @@
+# 한 건물의 씬 구성 (T1). 한 building.yaml = 한 건물.
+# 값 규약: stem(=base_dir/<stem>.usda) | 경로 | [목록](슬롯마다 랜덤).
+#   base_dir: exteriors=lib_dir, environments=env_dir(미지정 시 lib_dir).
+# 해석: 층 L → exteriors[L] 우선, 없으면 exteriors['common'] (environments 동일).
+
+lib_dir: /workspace/frontier_simulation/source/isaac_sim/assets/elevator/robotis
+# 기존 hall_exterior.usda 및 cabin/*.usda에 통합 원본 기준 외형이 반영되어 있음.
+# 공용 로비는 유지하고, 실제 파일이 있는 라이브러리에서 읽는다.
+env_dir: /workspace/frontier_simulation/source/isaac_sim/assets/elevator/robotis
+# floor_order: [P, B1, '1', '2', '3', '4']   # 생략 시 lib_dir 의 *_spec.yaml building.floors
+
+exteriors:                 # 층 → exterior(facade). hall_exterior = build_hall_exterior 산출(전 층 공통)
+  common: hall_exterior
+  # '1': floor_1_exterior  # (옵션) 말단층 등 버튼셋 다른 층만 override
+
+environments:              # 층 → env(B). 해석이 없으면 그 슬롯은 facade-only
+  common: common_lobby
+  # '5': floor_5_env       # (옵션) 층 전용 env

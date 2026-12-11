@@ -1,0 +1,535 @@
+output_root: /workspace/frontier_simulation/source/isaac_sim/assets/elevator/yangcheongu_office
+name: yangcheongu_office
+building:
+  floors:
+  - B1
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  build_floor: 1
+  floor_spacing: 4
+  base_z: 0.0
+  ref_floor: '1'
+selection:
+  wall: basic
+  door: center
+  cabin: center
+  button:
+    hall: circle
+    cabin:
+      default: circle
+  indicator:
+    hall:
+      type: horizontal
+      screen:
+      - number
+      - direction
+    cabin:
+    - type: horizontal
+      screen: number
+    - type: vertical
+      screen:
+      - number
+      - direction
+  hall_lantern: null
+  cabin_components:
+  - type: handrail
+    variant: back
+  - type: handrail
+    variant: side_left
+  - type: handrail
+    variant: side_right
+  - type: mirror
+    variant: main
+  - type: inside_rect_light
+    variant: ceiling_main
+schema_version: 2
+geometry:
+  doorway:
+    width: 1.4
+    height: 2.5
+  wall:
+    width: 6.0
+    height: 4.0
+    thickness: 0.35
+  hall_floor:
+    width: 2.0
+    depth: 3.0
+    thickness: 0.1
+  cabin:
+    width: 2.0
+    depth: 2.5
+    height: 3.0
+    wall_thickness: 0.01
+    front_offset: 0.06
+button:
+  common:
+    wall_gap: 0.005
+    panel_recess: 0.003
+    press_depth: 0.002
+    press_stiffness: 4000.0
+  circle:
+    filename: circle_btn.usda
+    prim_name: circle_btn
+    bezel:
+      outer_w: 0.05
+      outer_h: 0.05
+      inner_r: 0.0205
+      depth: 0.003
+      corner_r: 0.0
+    body:
+      radius: 0.02
+      height: 0.01
+  ellipse:
+    filename: ellipse_btn.usda
+    prim_name: ellipse_btn
+    body:
+      width: 0.025
+      height_z: 0.04
+      depth: 0.01
+    bezel:
+      outer_w: 0.031
+      outer_h: 0.046
+      inner_w: 0.026
+      inner_h: 0.041
+      depth: 0.003
+  rectangle:
+    filename: rectangle_btn.usda
+    prim_name: rectangle_btn
+    body:
+      width: 0.07
+      height: 0.04
+      depth: 0.013
+      corner_r: 0.004
+    bezel:
+      outer_w: 0.075
+      outer_h: 0.05
+      inner_w: 0.0705
+      inner_h: 0.0405
+      depth: 0.009
+      corner_r: 0.0
+  square:
+    filename: square_btn.usda
+    prim_name: square_btn
+    body:
+      size: 0.04
+      depth: 0.013
+      corner_r: 0.0
+    bezel:
+      outer_size: 0.05
+      inner_size: 0.0405
+      depth: 0.009
+      corner_r: 0.0
+door:
+  common:
+    thickness: 0.05
+  center:
+    filename: center_opening_door.usda
+    prim_name: center_opening_door
+  single_side:
+    filename: side_opening_door.usda
+    prim_name: side_opening_door
+  two_side:
+    filename: two_speed_side_door.usda
+    prim_name: two_speed_side_door
+    thickness: 0.04
+    panel_width_ratios:
+      front: 0.5
+      rear: 0.5
+    panel_gap: 0.01
+wall:
+  basic:
+    filename: exterior_wall.usda
+    prim_name: exterior_wall
+cabin:
+  center:
+    filename: center_opening_cabin.usda
+    prim_name: center_opening_cabin
+  side:
+    filename: side_opening_cabin.usda
+    prim_name: side_opening_cabin
+  two_speed:
+    filename: two_speed_cabin.usda
+    prim_name: two_speed_cabin
+  materials:
+    floor:
+      diffuse:
+      - 0.25
+      - 0.25
+      - 0.25
+      roughness: 0.7
+      metallic: 0.0
+    wall:
+      diffuse:
+      - 0.7
+      - 0.7
+      - 0.7
+      roughness: 0.3
+      metallic: 0.8
+    ceiling:
+      diffuse:
+      - 0.9
+      - 0.9
+      - 0.9
+      roughness: 0.5
+      metallic: 0.0
+cabin_component:
+  handrail:
+    defaults:
+      bar_w: 0.035
+      standoff: 0.05
+      bracket_w: 0.02
+      bracket_inset: 0.05
+      material:
+        diffuse:
+        - 0.75
+        - 0.75
+        - 0.75
+        roughness: 0.2
+        metallic: 1.0
+    variants:
+      back:
+        filename: handrail_back.usda
+        prim_name: handrail_back
+        length: 1.5
+        bracket_count: 3
+      side_left:
+        filename: handrail_side_left.usda
+        prim_name: handrail_side_left
+        length: 1.0
+        bracket_count: 2
+      side_right:
+        filename: handrail_side_right.usda
+        prim_name: handrail_side_right
+        length: 1.0
+        bracket_count: 2
+  mirror:
+    defaults:
+      thickness: 0.005
+      material:
+        diffuse:
+        - 0.95
+        - 0.95
+        - 0.95
+        roughness: 0.02
+        metallic: 1.0
+    variants:
+      main:
+        filename: mirror_main.usda
+        prim_name: mirror_main
+        width: 1.6
+        height: 1.05
+  info_board:
+    defaults:
+      thickness: 0.003
+      material:
+        diffuse:
+        - 0.1
+        - 0.1
+        - 0.12
+        roughness: 0.8
+        metallic: 0.0
+    variants:
+      default:
+        filename: info_board.usda
+        prim_name: info_board
+        width: 0.3
+        height: 0.2
+  inside_rect_light:
+    defaults:
+      depth: 0.002
+      color:
+      - 1.0
+      - 0.95
+      - 0.9
+      intensity: 5000
+      exposure: 5.0
+      enable_shadow: true
+    variants:
+      ceiling_main:
+        filename: inside_long_light.usda
+        prim_name: inside_rect_light
+        width: 0.3
+        length: 0.3
+  inside_circle_light:
+    defaults:
+      depth: 0.002
+      segments: 32
+      color:
+      - 1.0
+      - 0.95
+      - 0.9
+      intensity: 5000
+      exposure: 0.0
+      enable_shadow: true
+    variants:
+      ceiling_small:
+        filename: inside_circle_light.usda
+        prim_name: inside_circle_light
+        radius: 0.1
+hall_lantern:
+  common:
+    backplate_thickness: 0.003
+    default_up_color: green
+    default_down_color: red
+  integrated:
+    filename: integrated_lantern.usda
+    frame_w: 0.1
+    frame_h: 0.4
+    frame_depth: 0.05
+    lens_w: 0.07
+    lens_total_h: 0.34
+    lens_divider: 0.006
+  surface:
+    filename: surface_lantern.usda
+    backplate_w: 0.1
+    backplate_h: 0.4
+    lens_w: 0.07
+    lens_h: 0.17
+    lens_depth: 0.05
+    lens_gap: 0.01
+  rect_single:
+    filename: rect_single_lantern.usda
+    frame_w: 0.1
+    frame_h: 0.12
+    frame_depth: 0.05
+    lens_w: 0.07
+    lens_h: 0.08
+  circle_single:
+    filename: circle_single_lantern.usda
+    frame_w: 0.1
+    frame_h: 0.1
+    frame_depth: 0.05
+    lens_radius: 0.035
+    lens_segments: 32
+  circle_integrated:
+    filename: circle_integrated_lantern.usda
+    frame_w: 0.1
+    frame_h: 0.2
+    frame_depth: 0.05
+    lens_radius: 0.035
+    lens_gap: 0.02
+    lens_segments: 32
+  circle_surface:
+    filename: circle_surface_lantern.usda
+    backplate_w: 0.1
+    backplate_h: 0.2
+    lens_radius: 0.035
+    lens_depth: 0.05
+    lens_gap: 0.02
+    lens_segments: 32
+  color_options:
+    green:
+    - 0.0
+    - 0.8
+    - 0.0
+    red:
+    - 0.8
+    - 0.0
+    - 0.0
+    white:
+    - 1.0
+    - 1.0
+    - 1.0
+    orange:
+    - 1.0
+    - 0.55
+    - 0.0
+    yellow:
+    - 1.0
+    - 0.85
+    - 0.0
+    blue:
+    - 0.0
+    - 0.3
+    - 1.0
+  color_combinations:
+  - up: green
+    down: red
+  - up: white
+    down: white
+  - up: white
+    down: red
+  - up: orange
+    down: orange
+  - up: yellow
+    down: red
+  - up: blue
+    down: blue
+  - up: red
+    down: red
+indicator:
+  units: mm
+  horizontal:
+    description: 문 위 가로형 인디케이터
+    frame_width: 700
+    frame_height: 100
+    frame_depth: 15
+    frame_thickness: 5
+    screen_margin: 3
+    screen_recess: 1
+    output_file: horizontal_indicator.usda
+    prim_name: horizontal_indicator
+  vertical:
+    description: 외부 패널 통합 세로형 인디케이터
+    frame_width: 100
+    frame_height: 200
+    frame_depth: 15
+    frame_thickness: 5
+    screen_margin: 3
+    screen_recess: 1
+    output_file: vertical_indicator.usda
+    prim_name: vertical_indicator
+  square:
+    description: 내부 패널 위 사각형 인디케이터
+    frame_width: 150
+    frame_height: 150
+    frame_depth: 15
+    frame_thickness: 5
+    screen_margin: 3
+    screen_recess: 1
+    output_file: square_indicator.usda
+    prim_name: square_indicator
+  lcd_large:
+    description: 대형 LCD 멀티미디어 디스플레이
+    frame_width: 400
+    frame_height: 300
+    frame_depth: 20
+    frame_thickness: 8
+    screen_margin: 5
+    screen_recess: 2
+    output_file: lcd_large_indicator.usda
+    prim_name: lcd_large_indicator
+panel:
+  call_panel:
+    filename: call_panel.usda
+    prim_name: call_panel
+    width: 0.15
+    height: 0.3
+    depth: 0.025
+    hole:
+      width: 0.05
+      height: 0.05
+      margin_top: 0.045
+      spacing: 0.08
+  control_panel:
+    filename: control_panel.usda
+    prim_name: control_panel
+    panel_depth: 0.025
+    margin_side: 0.01
+    margin_top: 0.03
+    margin_bottom: 0.03
+    backplate_t: 0.002
+    cabin_mount_clearance: 0.01
+    hole_size: 0.05
+    hole_spacing_x: 0.06
+    hole_spacing_z: 0.06
+    gap_bottom: 0.07
+    gap_top: 0.05
+    columns: 2
+    bottom_buttons:
+    - open
+    - close
+    top_buttons:
+    - emergency
+    material:
+      diffuse:
+      - 0.6
+      - 0.6
+      - 0.6
+      roughness: 0.3
+      metallic: 1.0
+exterior:
+  seed: 42
+  ks_compliance:
+    button_z_min: 0.8
+    button_z_max: 1.2
+    door_edge_gap_min: 0.2
+    door_edge_gap_max: 0.5
+  vertical_gap: 0.05
+  hall_lantern_above_door_gap: 0.05
+  wall_top_margin: 0.02
+resolved_geometry:
+  version: 1
+  source: schema_v2
+  selection:
+    wall: basic
+    door: center
+    cabin: center
+  doorway:
+    width: 1.4000000476837156
+    height: 2.5
+  wall:
+    filename: exterior_wall.usda
+    prim_name: exterior_wall
+    variant: basic
+    width: 5.9999999523162835
+    height: 4.0
+    thickness: 0.35
+    opening:
+      width: 1.4
+      height: 2.5
+    floor:
+      width: 2.0
+      depth: 3.0
+      thickness: 0.1
+  hall_floor:
+    width: 2.0
+    depth: 3.0
+    thickness: 0.1
+  door:
+    filename: center_opening_door.usda
+    prim_name: center_opening_door
+    variant: center
+    height: 2.5
+    thickness: 0.05
+    wall_thickness: 0.35
+    panel_width: 0.7
+  cabin:
+    filename: center_opening_cabin.usda
+    prim_name: center_opening_cabin
+    variant: center
+    width: 2.0
+    depth: 2.5
+    height: 3.0
+    wall_thickness: 0.01
+    door_offset: 0.06
+    door_opening: 1.4
+    door_height: 2.5
+  hall:
+    surface_y: 0.175
+    wall_top_z: 4.0
+    door_head_z: 2.5
+    right_door_edge_x: 0.7
+  assembly:
+    landing_door_present: true
+    car_door_present: true
+    wall_thickness: 0.3499999940395355
+    selected_door_thickness: 0.05000000074505806
+    landing_door_y: -0.20099999999999998
+    cabin_root_y: -0.22499999999999998
+    car_door_reference_y: 0.175
+build_manifest:
+  generated_files:
+  - button/circle_btn.usda
+  - cabin/center_opening_cabin.usda
+  - cabin_component/handrail_back.usda
+  - cabin_component/handrail_side_left.usda
+  - cabin_component/handrail_side_right.usda
+  - cabin_component/inside_long_light.usda
+  - cabin_component/mirror_main.usda
+  - door/center_opening_door.usda
+  - door/landing_center_door.usda
+  - hall_exterior.usda
+  - indicator/horizontal_indicator_number.usda
+  - indicator/horizontal_indicator_number_direction.usda
+  - indicator/vertical_indicator_number_direction.usda
+  - panel/call_panel.usda
+  - panel/control_panel.usda
+  - stub.usda
+  - wall/exterior_wall.usda
+  - yangcheongu_office.usda

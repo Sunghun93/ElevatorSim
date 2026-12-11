@@ -1,0 +1,6 @@
+# Auto-launches Isaac Sim with the local X11 GUI.
+# Combine with: docker-compose.yml + docker-compose.local.yml + this file.
+services:
+  isaac-sim:
+    entrypoint: /isaac-sim/runapp.sh
+    command: []

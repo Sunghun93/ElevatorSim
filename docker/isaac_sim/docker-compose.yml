@@ -1,0 +1,80 @@
+services:
+  isaac-sim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: nvcr.io/nvidia/isaac-sim
+        BASE_TAG: 5.1.0
+    image: robotis/frontier-isaac-sim-custom:0.1.0-amd64
+    container_name: isaac-sim
+    # Run as the host user's uid:gid so any file produced inside the container
+    # (USDs, __pycache__, output/) lands on the host owned by the same user
+    # that runs docker. Without this the bind-mounted source tree accumulates
+    # root-owned files that the host user can't delete.
+    # USER_UID / USER_GID are exported by docker.sh from `id -u`/`id -g`;
+    # fall back to 1000:1000 when running `docker compose` directly.
+    user: "${USER_UID:-1000}:${USER_GID:-1000}"
+    # `/isaac-sim` in the image is `isaac-sim:isaac-sim 750`, so uid 1000 (in
+    # the "others" bucket) can't traverse it and the Kit cache bind mount
+    # underneath becomes unreachable. Add gid 1234 (= isaac-sim group) as a
+    # supplementary group so uid 1000 inherits group `rx` on /isaac-sim.
+    group_add:
+      - "1234"
+    # Default: keep the container alive in idle mode so users can `docker exec`
+    # in and launch isaac-sim/lab manually. Sim modes override this.
+    entrypoint: ["bash", "-c", "trap 'exit 0' SIGTERM; while true; do sleep 1; done"]
+    network_mode: host
+    shm_size: "16gb"
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp=unconfined
+    environment:
+      - ACCEPT_EULA=Y
+      - OMNI_KIT_ACCEPT_EULA=YES
+      - PRIVACY_CONSENT=Y
+      - NVIDIA_VISIBLE_DEVICES=all
+      # The container user has no write access to /root in the image, so
+      # redirect HOME and XDG cache to a host-bind-mounted dir under
+      # docker-data/. Path is intentionally generic (not host username) so the
+      # config is portable across machines.
+      - HOME=/home/isaac
+      - XDG_CACHE_HOME=/home/isaac/.cache
+      # ROS 2 / Zenoh — match frontier_robot's graph so the Isaac ROS2 bridge
+      # (system-ROS2 mode) joins it. Effective only when a ROS 2 process runs
+      # with /opt/ros/jazzy sourced; harmless otherwise. rmw_zenoh needs a router
+      # (`ros2 run rmw_zenoh_cpp rmw_zenohd`) on the host for discovery even on a
+      # single host — docker.sh `ensure_zenoh_router` now auto-starts it inside
+      # this container on `start`; ZENOH_ROUTER_CHECK_ATTEMPTS=-1 makes the bridge
+      # wait for it.
+      # See PLAN_ros2_controller_bridge.md §2.3/§6 + 결정 11.
+      - RMW_IMPLEMENTATION=rmw_zenoh_cpp
+      - ROS_DOMAIN_ID=30
+      - ZENOH_ROUTER_CHECK_ATTEMPTS=-1
+    volumes:
+      # Source
+      - ../..:/workspace/frontier_simulation
+      - ../../../frontier_description:/workspace/frontier_description
+      # Collected HDF5 lives on the data disk; identical host/container path.
+      - type: bind
+        source: /mnt/data/elevator/HDF5
+        target: /mnt/data/elevator/HDF5
+        bind:
+          create_host_path: false
+      # Writable HOME for the container user — holds nvidia GLCache,
+      # ComputeCache, and any other per-user state Kit/Isaac wants to write.
+      - ../../docker-data/isaac_sim/home:/home/isaac
+      # Kit shader cache lives at a hardcoded path inside the Isaac Sim install
+      # tree (/isaac-sim/kit/cache); bind it from docker-data so uid 1000 can
+      # write and the cache survives container recreation.
+      - ../../docker-data/isaac_sim/cache/kit:/isaac-sim/kit/cache
+      # Kit writes user.config.json + extension registry cache to
+      # /isaac-sim/kit/data (hardcoded). Image dir is owned by isaac-sim:isaac-sim
+      # 750 so uid 1000 has no write access → AppLauncher fails to save config
+      # and extension resolution dies. Same bind-mount pattern as cache/.
+      - ../../docker-data/isaac_sim/cache/data:/isaac-sim/kit/data
+    # GPU reservation is defined per-environment override
+    # (local → [gpu, graphics, display], remote → [gpu])
+    restart: unless-stopped
+    working_dir: /workspace/frontier_simulation/script/isaac_sim

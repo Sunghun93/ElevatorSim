@@ -1,0 +1,51 @@
+# robot_interface.yaml — frontier_prototype 의 ROS2 I/O 와이어 계약 (robot-agnostic)
+#
+# Isaac OmniGraph ROS2 브리지가 구독(action)/발행(observation)할 토픽을 선언한다.
+# collector.yaml(수집 런 설정)과 분리 — 이 계약은 teleop·VLA inference·(추후)TopicBasedSystem
+# 세 경로가 공유한다. 다른 로봇은 자기 폴더에 같은 스키마의 robot_interface.yaml 을 두면
+# 브리지 코드 수정 없이 동작한다(robot-agnostic).
+#
+# 토픽명은 physical_ai_tools 의 두 config 와 글자 그대로 일치해야 한다:
+#   - 액션: physical_ai_server command_topic_list → relay → command_topic (아래)
+#   - 관측: groot RobotClient(frontier_omy_f3m.yaml) 구독 토픽 = observation (아래)
+# 검증: PLAN_vla_inference_bridge.md §1.
+
+articulation:
+  prim_path: /World/Robot          # 브리지 ArticulationController/Publisher 대상
+
+transport:
+  domain_id: 30                    # frontier_robot 과 일치 (ROS_DOMAIN_ID=30)
+  middleware: zenoh                # rmw_zenoh_cpp 동일 graph
+
+# ── 액션 경로 (Isaac 구독) — 기존 L3 teleop 브리지, CLI 기본값을 config 로 승격 ──
+action:
+  command_topic: /isaac/joint_command   # relay(JointTrajectory→JointState) 출력. sensor_msgs/JointState
+
+# ── 관측 경로 (Isaac 발행) — VLA 추론 입력 ──
+observation:
+  # Isaac ROS2PublishJointState 가 articulation 전체 DOF(이름 포함)를 이 토픽에 발행.
+  # Isaac 5.1 PublishJointState 는 subset 미지원 + RobotClient 는 joint_names 선별 안 함
+  #   → 전체 발행 후 splitter(leader 컨테이너)가 그룹별로 select+reorder.
+  joint_states_source: /isaac/joint_states
+  # splitter 출력: source 에서 joints 를 이름으로 select+reorder 해 topic 에 발행. 로봇마다 그룹 수/토픽
+  # 다르므로 목록으로 일반화(frontier_prototype 은 arm 1그룹; 양팔/베이스/헤드는 줄 추가).
+  # joints 순서 = 학습 state modality 순서. leader 컨테이너는 cfg_module import 불가라 이름을 명시한다
+  #   (frontier_cfg JOINT_GROUPS["arm"] 와 동일해야 함 — 정합성 체크 대상).
+  joint_states:
+    - topic: /arm/joint_states     # RobotClient follower_arm 진실원 (physical_ai_server /joint_states 아님)
+      joints: [omy_joint1, omy_joint2, omy_joint3, omy_joint4, omy_joint5, omy_joint6]
+      rate_hz: 50                  # 선택 throttle(<=0 또는 생략 = source 매 메시지 passthrough)
+
+  # cameras: name=cfg_module CAMERA_CONFIGS 키(prim_path 출처), topic=RobotClient 구독 토픽(글자 그대로).
+  # ⚠️ GR00T 모달리티 cam_top = sim 내부 키 cam_head (부착 링크 cam_top_link). 매핑은 여기 데이터로만 표현.
+  # ⚠️ 접미사 비균일: cam_wrist 만 image_rect_raw, 나머지 image_raw — 카메라별 글자 그대로 매칭.
+  cameras:
+    - name: cam_wrist
+      topic: /camera/cam_wrist/color/image_rect_raw/compressed
+      encoding: compressed         # compressed | raw  (compressed = sensor_msgs/CompressedImage)
+    - name: cam_head               # GR00T cam_top
+      topic: /camera/cam_top/color/image_raw/compressed
+      encoding: compressed
+    - name: cam_belly
+      topic: /camera/cam_belly/color/image_raw/compressed
+      encoding: compressed

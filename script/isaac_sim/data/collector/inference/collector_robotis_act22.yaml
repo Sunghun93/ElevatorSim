@@ -1,0 +1,43 @@
+mode: inference
+inference:
+  spawn_anchor: panel
+randomization:
+  enabled: false
+common:
+  building: building_robotis.yaml
+  task_desc: Push elevator hall button
+  seed: 42
+  max_stop_count: 0
+  robot:
+    usd: /workspace/frontier_simulation/source/isaac_sim/robot/ffw_sg2/FFW_SG2.usd
+    robot_type: ffw_sg2_upper_body19
+    cfg_module: /workspace/frontier_simulation/source/isaac_sim/robot/ffw_sg2/ffw_sg2_cfg.py
+    cfg_symbol: FFW_SG2_CFG
+    camera_factory: build_camera_cfgs
+    cameras:
+    - cam_head
+    - cam_left_wrist
+    - cam_right_wrist
+    joints:
+    - arm_l_joint1
+    - arm_l_joint2
+    - arm_l_joint3
+    - arm_l_joint4
+    - arm_l_joint5
+    - arm_l_joint6
+    - arm_l_joint7
+    - gripper_l_joint1
+    - arm_r_joint1
+    - arm_r_joint2
+    - arm_r_joint3
+    - arm_r_joint4
+    - arm_r_joint5
+    - arm_r_joint6
+    - arm_r_joint7
+    - gripper_r_joint1
+    - head_joint1
+    - head_joint2
+    - lift_joint
+    spawn:
+      standoff: 0.5
+      lateral: 0.0

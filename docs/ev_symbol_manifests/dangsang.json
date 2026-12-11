@@ -1,0 +1,2034 @@
+{
+  "alignment_revision": "floor_vertical_center_v1",
+  "color_space": {
+    "BaseColor": "sRGB",
+    "EmissionMask": "raw/linear",
+    "FaceMask": "raw/linear",
+    "RimMask": "raw/linear",
+    "Symbol": "sRGB + straight alpha"
+  },
+  "confidence": "high",
+  "constraints": [
+    "Not automatically applied to any USD or runtime controller.",
+    "ONPreview is a flat color illustration, never a PBR input.",
+    "Metallic/roughness recommendations are starting points, not measured values.",
+    "FaceMask selects metallic face only; glyph/emission inserts are dielectric. RimMask selects chrome trim.",
+    "Square UV files: use design.aspect as the physical face width/height ratio.",
+    "No braille, baked reflections, exposure highlights or implied certification.",
+    "Dangsan floor 1 and up arrow observed; other display glyphs/down direction are derived."
+  ],
+  "entries": [
+    {
+      "design": {
+        "arrow": "chevron",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "sans",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/up/dangsang/up_dangsang.png",
+          "sha256": "37555a3d8bd8cc41995a1987859988e932dbe24a0cb14944c80d816fb3d6cb5a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/dangsang/_maps/up_dangsang_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/dangsang/_maps/up_dangsang_FaceMask.png",
+          "sha256": "8c0fd95617e3e8f84ae991fe25be95feb8146551203b42536364eb54fddf891c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/dangsang/_maps/up_dangsang_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/up/dangsang/_maps/up_dangsang_Symbol.png",
+          "sha256": "2e35280a90ac476c058eb4347728341eb748a9a137702cfce447866ff993009e",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "up",
+      "kind": "hall",
+      "on_evidence": "ON unknown"
+    },
+    {
+      "design": {
+        "arrow": "chevron",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "sans",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/down/dangsang/down_dangsang.png",
+          "sha256": "b1afe8cd57674487bda8a5b3c293243e39bd30e3f2b3c2bc802db57eafbec206",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/dangsang/_maps/down_dangsang_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/dangsang/_maps/down_dangsang_FaceMask.png",
+          "sha256": "1614e438851b40b43e0a637f208c948a33409fe22ba29d563b24fc7a6261054c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/dangsang/_maps/down_dangsang_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/down/dangsang/_maps/down_dangsang_Symbol.png",
+          "sha256": "f12344a322a320c27660051523570b8fa52ca88cabbc442502b2ad04d00bd080",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "down",
+      "kind": "hall",
+      "on_evidence": "ON unknown"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/1/dangsang/floor_1.png",
+          "sha256": "951109b2bf873ea044caacf7934d140ab7ca4c47c159b333e2596b98e94f6f4e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/dangsang/_maps/floor_1_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/dangsang/_maps/floor_1_FaceMask.png",
+          "sha256": "b68a0929d9d6b62c3b5a08c1ef7443239945fc9b7640b676cc6ab70cc21d9b51",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/dangsang/_maps/floor_1_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/1/dangsang/_maps/floor_1_Symbol.png",
+          "sha256": "aa4f36e3958a9357b0cf8487ce70e2d3219d0050ae59645bed8c82de0160fd69",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "1",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/2/dangsang/floor_2.png",
+          "sha256": "12b602c5a67288c1132073d4c4b2310d322d9a8b63c012582ef06c7a28866f39",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/dangsang/_maps/floor_2_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/dangsang/_maps/floor_2_FaceMask.png",
+          "sha256": "f9da01170d42f6348995be0c5f5ab6d8923ee491d373e694171e63f2a603b185",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/dangsang/_maps/floor_2_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/2/dangsang/_maps/floor_2_Symbol.png",
+          "sha256": "19652676e56ccc37cabcddc9cc6062cb85072c83de7b5761ebc47418c79a768b",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "2",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/3/dangsang/floor_3.png",
+          "sha256": "17ec0ec59bd00c1bc89f9a1481fc4247d4774ffa9c77c075e2d82b38be728c9d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/dangsang/_maps/floor_3_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/dangsang/_maps/floor_3_FaceMask.png",
+          "sha256": "6b2b2a0b2c0434a320ede08e27c7aef93a620edc7954ff768aded7d5a4aacfdc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/dangsang/_maps/floor_3_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/3/dangsang/_maps/floor_3_Symbol.png",
+          "sha256": "aa3f5d1927dddd053d5e4a0fdae5edc793cd73968be9be8f80b0b5bf9294a9fe",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "3",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/4/dangsang/floor_4.png",
+          "sha256": "90244242f2b9dec1d0b3df26caff23479f08f5f8cb1ff573a5f910ac87e3dd10",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/dangsang/_maps/floor_4_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/dangsang/_maps/floor_4_FaceMask.png",
+          "sha256": "742c4a4ed59fa92e576b48412af644b01f355439bce9de3e77a260521e0c7804",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/dangsang/_maps/floor_4_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/4/dangsang/_maps/floor_4_Symbol.png",
+          "sha256": "b55065852de06f2ed6f720148a1f603a42eeb16c9329f142f4927e6e3533d428",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "4",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/5/dangsang/floor_5.png",
+          "sha256": "b8ba9fe7be1740085153e740cad2bfef78cc69de87d50198861399b0834da2d8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/dangsang/_maps/floor_5_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/dangsang/_maps/floor_5_FaceMask.png",
+          "sha256": "00351de6389f266d50696911ad0cec87826747e8a353a7117cd7cd5472debc0e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/dangsang/_maps/floor_5_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/5/dangsang/_maps/floor_5_Symbol.png",
+          "sha256": "1623ee2ede4887d35074053c7833295de66f89a4290d314544660910ab4a08ee",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "5",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/6/dangsang/floor_6.png",
+          "sha256": "e59e51fd048a2f3fe3575e3b839ae854fc50bd63d06ecc2caf60b0e10a796f32",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/dangsang/_maps/floor_6_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/dangsang/_maps/floor_6_FaceMask.png",
+          "sha256": "7bad84957c620077479b80d9832cbd2089be7e583797679f8091a80bd07ba825",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/dangsang/_maps/floor_6_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/6/dangsang/_maps/floor_6_Symbol.png",
+          "sha256": "a444c0a2dbad8bba951cac3ac4e250a7cd9635f62a05512a8aa7c9914739b8c3",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "6",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/7/dangsang/floor_7.png",
+          "sha256": "fa206ee69544ae51cb5d431ddddb7980cd0cdc7a2956d361cc9614d3f77ee806",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/dangsang/_maps/floor_7_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/dangsang/_maps/floor_7_FaceMask.png",
+          "sha256": "f7303ef497a08f96e52f2d9a200edae7d7fbac149e54aba4d9e83ce81da87f39",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/7/dangsang/_maps/floor_7_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/7/dangsang/_maps/floor_7_Symbol.png",
+          "sha256": "b9c48e84d7080d539439225e8f8f876a616b301957473d45bb24b9076f6b8aa7",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "7",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/8/dangsang/floor_8.png",
+          "sha256": "648446925462e532e680fcbd01adb116c8d9ea197a7eb1f30732eb82f36b7a5d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/dangsang/_maps/floor_8_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/dangsang/_maps/floor_8_FaceMask.png",
+          "sha256": "328e71c8e9e6d855816a589d4fa06c722ca11dede0785b92097ca705cd55bf0e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/8/dangsang/_maps/floor_8_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/8/dangsang/_maps/floor_8_Symbol.png",
+          "sha256": "08c535bf0a55086d2d1cd8ad34ce2fcdcce5905e979ecd766a05adb58d3be448",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "8",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/9/dangsang/floor_9.png",
+          "sha256": "9849339c9df56e8bcbb1d1d09b79261978bb8f4b64ef5ac4f003016a0e2a4854",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/dangsang/_maps/floor_9_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/dangsang/_maps/floor_9_FaceMask.png",
+          "sha256": "cd3a909ac4fa4c7d4b4b18055cc3877c11c26cd1201dc4e4f8eea89407b01404",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/9/dangsang/_maps/floor_9_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/9/dangsang/_maps/floor_9_Symbol.png",
+          "sha256": "2348f1ed02bb0718a929f4380b5ef216a8d7ddb7ffd4f646fc6d3b9a81090bf6",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "9",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/10/dangsang/floor_10.png",
+          "sha256": "b16b4d3e2b1a442289e8f0e7a2aed8868bd17590a2c6080bd9649752a4c00f1b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/dangsang/_maps/floor_10_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/dangsang/_maps/floor_10_FaceMask.png",
+          "sha256": "313b20911559c4a76049a761e90ef58cc4ffc388359ece8b0f0933c697c7cddd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/10/dangsang/_maps/floor_10_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/10/dangsang/_maps/floor_10_Symbol.png",
+          "sha256": "46abec0297359f4060ec7d01b06e61288342e396b6bd7cc0d438980f2d129f43",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "10",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/11/dangsang/floor_11.png",
+          "sha256": "594f8149af83d4c9d46e03745905897ce76ad827c309b22bfd5e6c9e8a3982f6",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/dangsang/_maps/floor_11_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/dangsang/_maps/floor_11_FaceMask.png",
+          "sha256": "d5007c7ae5fb168022e660afbbbf540acc8d057cb2e477b4baa92868366b7f92",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/11/dangsang/_maps/floor_11_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/11/dangsang/_maps/floor_11_Symbol.png",
+          "sha256": "60911e39eb6a6d0b4dcfed1dd87e7f58161c2001173877f846145597482d0248",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "11",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/12/dangsang/floor_12.png",
+          "sha256": "a37cddb1d3a0b8083831441398f1c0d994a0d2cb28a757f1daea180ed320ac5c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/dangsang/_maps/floor_12_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/dangsang/_maps/floor_12_FaceMask.png",
+          "sha256": "410c0108ca767eecb6f6fb8f76f4433e7154053899e982871ccab517013e65e0",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/12/dangsang/_maps/floor_12_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/12/dangsang/_maps/floor_12_Symbol.png",
+          "sha256": "d336acf80c35d0e555cc9aea6031fe6a6da7a4bcc7610ea2740530f5aa1e9557",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "12",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/13/dangsang/floor_13.png",
+          "sha256": "47585a1295aea899f72471de46809b680e3847228e5ee62a95ae7cdb635a2523",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/dangsang/_maps/floor_13_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/dangsang/_maps/floor_13_FaceMask.png",
+          "sha256": "e970b8c1d525be7e00a9736555f3fa1fcd51bcfeb79031a3e3c29c4e7099becc",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/13/dangsang/_maps/floor_13_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/13/dangsang/_maps/floor_13_Symbol.png",
+          "sha256": "654c081703426ce4420daa438009d0d6c467fa48bcc470fdcf8ebdb073fe5f26",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "13",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/14/dangsang/floor_14.png",
+          "sha256": "543dc482a55c7f933c8109bef6b6605372f2b429f0fa85ce85eb4d88b134e68f",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/dangsang/_maps/floor_14_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/dangsang/_maps/floor_14_FaceMask.png",
+          "sha256": "478edf8afe08a4f0e66691059c430a0227c80e73ea0736cc4c32e3016f06d952",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/14/dangsang/_maps/floor_14_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/14/dangsang/_maps/floor_14_Symbol.png",
+          "sha256": "247742370cfb567c3eaba6dc03e07f927dc3d8892997549d49985edfe880cf15",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "14",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/15/dangsang/floor_15.png",
+          "sha256": "d293cb99dffa9adcae9537e3d28901ca6f0cb892fd77ec73af349ed89ee9a885",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/dangsang/_maps/floor_15_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/dangsang/_maps/floor_15_FaceMask.png",
+          "sha256": "a49cf19641012049b59de9250f9aa5febfcf6cf283deb30670fcced248ebb600",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/15/dangsang/_maps/floor_15_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/15/dangsang/_maps/floor_15_Symbol.png",
+          "sha256": "df457df36782b3b86523050b16da489f95fb608b12de2fad7b22d1bb838c55ba",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "15",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/dangsang/floor_B1.png",
+          "sha256": "2c0fe91104e427a629104bf4d9074c1b5f9ed0325efded223098b7902c2e70e4",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/dangsang/_maps/floor_B1_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/dangsang/_maps/floor_B1_FaceMask.png",
+          "sha256": "514af29e181f176f06e94bc6009ec23b72e70b00dd87fa7c55b5c1e5fa74e0a5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/dangsang/_maps/floor_B1_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B1/dangsang/_maps/floor_B1_Symbol.png",
+          "sha256": "5a9e7b53b831acdf97af36544bea8dc25de5566aaf924133a8303ebcadd424ab",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B1",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/dangsang/floor_B2.png",
+          "sha256": "e3b5644385d2fc06e4bf6f9d0c3b98982afbbc3b03c4416d7f60559b75a0bce9",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/dangsang/_maps/floor_B2_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/dangsang/_maps/floor_B2_FaceMask.png",
+          "sha256": "0d994b422a87ed4313cf86e984091c09e35a94432f995bc3d99031420104f090",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B2/dangsang/_maps/floor_B2_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B2/dangsang/_maps/floor_B2_Symbol.png",
+          "sha256": "2e22dfb4b142227416e1d32e2c8018c97dd76ce8c314dcfb7bec73a77e79da3f",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B2",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B3/dangsang/floor_B3.png",
+          "sha256": "4f7e5dec139fcb7f965063a3e75dbb21d27694f5ba073cf398d5726d3f72de93",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B3/dangsang/_maps/floor_B3_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B3/dangsang/_maps/floor_B3_FaceMask.png",
+          "sha256": "3a66f1837ca57e5f05963b72daa400b29b1d1008bb1bfd495c327f7aadd0d2c1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B3/dangsang/_maps/floor_B3_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B3/dangsang/_maps/floor_B3_Symbol.png",
+          "sha256": "5320d90abcdcf409e9fb37b33bb05ba1f6b6dfd63fb8646d4b342b55074b4d3a",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B3",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B4/dangsang/floor_B4.png",
+          "sha256": "a05d5dae0bbe2087341aa0772e15dcfd0bb6b2f97fe0d18595ba1c0aac388d74",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B4/dangsang/_maps/floor_B4_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B4/dangsang/_maps/floor_B4_FaceMask.png",
+          "sha256": "688e33d10d991207644b186988213a81d69fdbb757284c8faa5304fb9d61aa01",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B4/dangsang/_maps/floor_B4_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B4/dangsang/_maps/floor_B4_Symbol.png",
+          "sha256": "6c9695195125f011f8aeb8cab8d3c1d47f3ccd04f15a9726cb164083d2f8ac5f",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B4",
+      "kind": "cabin",
+      "on_evidence": "ON unknown",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/open/dangsang/open.png",
+          "sha256": "0068503b2879f8408afc823c73e714777f7ffb1b76a5013317524c3ca3801546",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/open/dangsang/_maps/open_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/open/dangsang/_maps/open_FaceMask.png",
+          "sha256": "951375144722fcf98d5787144cb737bea6302c30c356dfa8606e2df31a92e8c9",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/open/dangsang/_maps/open_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/open/dangsang/_maps/open_Symbol.png",
+          "sha256": "7fc10b06a3edb4a42d60d971db49da811ec79cd596fb9d0d87d558f29a7756b3",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "open",
+      "kind": "special",
+      "on_evidence": "ON unknown"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#252728",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/close/dangsang/close.png",
+          "sha256": "2b5aa0008bed605d5f237c9d749ef1d86b843ad7ce12b1ccf6b193444e6070de",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/close/dangsang/_maps/close_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/close/dangsang/_maps/close_FaceMask.png",
+          "sha256": "67de0dc255315d271f3edd8d558b0771281da5c5775e929c61d487aa03239670",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/close/dangsang/_maps/close_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/close/dangsang/_maps/close_Symbol.png",
+          "sha256": "cb73c683032162d05aec2b3fac8aec9c49ba185407517d1e051067e7aeb65edb",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "close",
+      "kind": "special",
+      "on_evidence": "ON unknown"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#edf0f2",
+        "font": "thin",
+        "glyph": "#ffdb00",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/emergency_bell/dangsang/emergency_bell.png",
+          "sha256": "b24a692d8b18bc3a2d6f3dc338e5f113357283ef396dd397281669f0ae84c2bf",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/emergency_bell/dangsang/_maps/emergency_bell_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/emergency_bell/dangsang/_maps/emergency_bell_FaceMask.png",
+          "sha256": "319526bcf2fff268a0529b41983a1c88faf17192c309135432c66687ba234650",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/emergency_bell/dangsang/_maps/emergency_bell_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/emergency_bell/dangsang/_maps/emergency_bell_Symbol.png",
+          "sha256": "ce58f39d327507c64126c5ea3ad0cb381b903fb1542b812d906fe99a95fce453",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "emergency_bell",
+      "kind": "special",
+      "on_evidence": "ON unknown"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#1268be",
+        "font": "sans",
+        "glyph": "#ffffff",
+        "led": null,
+        "metallic": 0,
+        "mode": "unknown",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "square"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/dangsang/accessibility.png",
+          "sha256": "dc0b312310b7c9cd90d345d2755589ae3040705aaaa4f4ba3a14cccac6cbb1d1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/dangsang/_maps/accessibility_EmissionMask.png",
+          "sha256": "5c450eda12857d37d93326aa6cfbccd2edf39844df97ffff0003419079facbec",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/dangsang/_maps/accessibility_FaceMask.png",
+          "sha256": "a442f43ac9e1ef8d0a2b843093966f4e112149be77ebe3c2c6b95b9cd740387d",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/accessibility/dangsang/_maps/accessibility_RimMask.png",
+          "sha256": "02140bf83a1ac21b030d23d5bcb52d00efde4b6b4a9d4ff9f8eed72ce31cb55a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/accessibility/dangsang/_maps/accessibility_Symbol.png",
+          "sha256": "13c77c03f18ba0f30c6f27445bf4e3ad2b348f7c8712b368aa24628590f1b6da",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "accessibility",
+      "kind": "decal",
+      "on_evidence": "ON unknown"
+    }
+  ],
+  "environment": "dangsang",
+  "extra_assets": [
+    {
+      "path": "outside_btn/up/dangsang/_maps/up_dangsang_Symbol.png",
+      "sha256": "2e35280a90ac476c058eb4347728341eb748a9a137702cfce447866ff993009e"
+    },
+    {
+      "path": "outside_btn/down/dangsang/_maps/down_dangsang_Symbol.png",
+      "sha256": "f12344a322a320c27660051523570b8fa52ca88cabbc442502b2ad04d00bd080"
+    },
+    {
+      "path": "inside_btn/1/dangsang/_maps/floor_1_Symbol.png",
+      "sha256": "aa4f36e3958a9357b0cf8487ce70e2d3219d0050ae59645bed8c82de0160fd69"
+    },
+    {
+      "path": "inside_btn/2/dangsang/_maps/floor_2_Symbol.png",
+      "sha256": "19652676e56ccc37cabcddc9cc6062cb85072c83de7b5761ebc47418c79a768b"
+    },
+    {
+      "path": "inside_btn/3/dangsang/_maps/floor_3_Symbol.png",
+      "sha256": "aa3f5d1927dddd053d5e4a0fdae5edc793cd73968be9be8f80b0b5bf9294a9fe"
+    },
+    {
+      "path": "inside_btn/4/dangsang/_maps/floor_4_Symbol.png",
+      "sha256": "b55065852de06f2ed6f720148a1f603a42eeb16c9329f142f4927e6e3533d428"
+    },
+    {
+      "path": "inside_btn/5/dangsang/_maps/floor_5_Symbol.png",
+      "sha256": "1623ee2ede4887d35074053c7833295de66f89a4290d314544660910ab4a08ee"
+    },
+    {
+      "path": "inside_btn/6/dangsang/_maps/floor_6_Symbol.png",
+      "sha256": "a444c0a2dbad8bba951cac3ac4e250a7cd9635f62a05512a8aa7c9914739b8c3"
+    },
+    {
+      "path": "inside_btn/7/dangsang/_maps/floor_7_Symbol.png",
+      "sha256": "b9c48e84d7080d539439225e8f8f876a616b301957473d45bb24b9076f6b8aa7"
+    },
+    {
+      "path": "inside_btn/8/dangsang/_maps/floor_8_Symbol.png",
+      "sha256": "08c535bf0a55086d2d1cd8ad34ce2fcdcce5905e979ecd766a05adb58d3be448"
+    },
+    {
+      "path": "inside_btn/9/dangsang/_maps/floor_9_Symbol.png",
+      "sha256": "2348f1ed02bb0718a929f4380b5ef216a8d7ddb7ffd4f646fc6d3b9a81090bf6"
+    },
+    {
+      "path": "inside_btn/10/dangsang/_maps/floor_10_Symbol.png",
+      "sha256": "46abec0297359f4060ec7d01b06e61288342e396b6bd7cc0d438980f2d129f43"
+    },
+    {
+      "path": "inside_btn/11/dangsang/_maps/floor_11_Symbol.png",
+      "sha256": "60911e39eb6a6d0b4dcfed1dd87e7f58161c2001173877f846145597482d0248"
+    },
+    {
+      "path": "inside_btn/12/dangsang/_maps/floor_12_Symbol.png",
+      "sha256": "d336acf80c35d0e555cc9aea6031fe6a6da7a4bcc7610ea2740530f5aa1e9557"
+    },
+    {
+      "path": "inside_btn/13/dangsang/_maps/floor_13_Symbol.png",
+      "sha256": "654c081703426ce4420daa438009d0d6c467fa48bcc470fdcf8ebdb073fe5f26"
+    },
+    {
+      "path": "inside_btn/14/dangsang/_maps/floor_14_Symbol.png",
+      "sha256": "247742370cfb567c3eaba6dc03e07f927dc3d8892997549d49985edfe880cf15"
+    },
+    {
+      "path": "inside_btn/15/dangsang/_maps/floor_15_Symbol.png",
+      "sha256": "df457df36782b3b86523050b16da489f95fb608b12de2fad7b22d1bb838c55ba"
+    },
+    {
+      "path": "inside_btn/B1/dangsang/_maps/floor_B1_Symbol.png",
+      "sha256": "5a9e7b53b831acdf97af36544bea8dc25de5566aaf924133a8303ebcadd424ab"
+    },
+    {
+      "path": "inside_btn/B2/dangsang/_maps/floor_B2_Symbol.png",
+      "sha256": "2e22dfb4b142227416e1d32e2c8018c97dd76ce8c314dcfb7bec73a77e79da3f"
+    },
+    {
+      "path": "inside_btn/B3/dangsang/_maps/floor_B3_Symbol.png",
+      "sha256": "5320d90abcdcf409e9fb37b33bb05ba1f6b6dfd63fb8646d4b342b55074b4d3a"
+    },
+    {
+      "path": "inside_btn/B4/dangsang/_maps/floor_B4_Symbol.png",
+      "sha256": "6c9695195125f011f8aeb8cab8d3c1d47f3ccd04f15a9726cb164083d2f8ac5f"
+    },
+    {
+      "path": "inside_btn/open/dangsang/_maps/open_Symbol.png",
+      "sha256": "7fc10b06a3edb4a42d60d971db49da811ec79cd596fb9d0d87d558f29a7756b3"
+    },
+    {
+      "path": "inside_btn/close/dangsang/_maps/close_Symbol.png",
+      "sha256": "cb73c683032162d05aec2b3fac8aec9c49ba185407517d1e051067e7aeb65edb"
+    },
+    {
+      "path": "inside_btn/emergency_bell/dangsang/_maps/emergency_bell_Symbol.png",
+      "sha256": "ce58f39d327507c64126c5ea3ad0cb381b903fb1542b812d906fe99a95fce453"
+    },
+    {
+      "path": "indicator/floor/1/floor_1_dot_white_dangsang.png",
+      "sha256": "298ba46b781fc80f0656cc5910030684df9d91d4ec8130575a897add92bbbdb9"
+    },
+    {
+      "path": "indicator/floor/2/floor_2_dot_white_dangsang.png",
+      "sha256": "b6aa226f8c7a6802749bb5c48452ab0bf70be6a7be60ee2753c2b32eeda434a3"
+    },
+    {
+      "path": "indicator/floor/3/floor_3_dot_white_dangsang.png",
+      "sha256": "e3febd0d20e7825bd342c0b53e56d6a104bf202a6d6549684da65e31a7b5ef21"
+    },
+    {
+      "path": "indicator/floor/4/floor_4_dot_white_dangsang.png",
+      "sha256": "11871989a451e5c1663e605df9c0f84013dcfdde09ff0df6c72df5fc892cf8a9"
+    },
+    {
+      "path": "indicator/floor/5/floor_5_dot_white_dangsang.png",
+      "sha256": "0762356336e9970a54f0f4122493f155fc0d694b82b8992647aaa777d5b32b3c"
+    },
+    {
+      "path": "indicator/floor/6/floor_6_dot_white_dangsang.png",
+      "sha256": "5bfd3362f6b9eb43775b023bf56c3b23c6cee058b45953678379a8c96ad8daee"
+    },
+    {
+      "path": "indicator/floor/7/floor_7_dot_white_dangsang.png",
+      "sha256": "7834027cd6dcecb5a265dc28e141655276236928a52150911703c23f497e2633"
+    },
+    {
+      "path": "indicator/floor/8/floor_8_dot_white_dangsang.png",
+      "sha256": "7287decd80f8a06be85570cc4c6640169561d495e1b44ec42616c555e77d88b0"
+    },
+    {
+      "path": "indicator/floor/9/floor_9_dot_white_dangsang.png",
+      "sha256": "7d028154101fc8fd454dd5f00f2cebcc5f113f10ec250e8fabf89e84981c62aa"
+    },
+    {
+      "path": "indicator/floor/10/floor_10_dot_white_dangsang.png",
+      "sha256": "16be75cc98d7d6824f71822740291327b3bcefa86928d56a9791db8575abe8cd"
+    },
+    {
+      "path": "indicator/floor/11/floor_11_dot_white_dangsang.png",
+      "sha256": "64619156a2be4ce46eed434a33c1771ae258c1b15b804484414ce45a0a0f12be"
+    },
+    {
+      "path": "indicator/floor/12/floor_12_dot_white_dangsang.png",
+      "sha256": "473cae58747e614759ca893667b0f7928f8cc4dac9866aa76ea95d359054c5f2"
+    },
+    {
+      "path": "indicator/floor/13/floor_13_dot_white_dangsang.png",
+      "sha256": "263f8d16302e0364c3b039748902d282ad20e1f5c0ef8896419b18ee2baf43be"
+    },
+    {
+      "path": "indicator/floor/14/floor_14_dot_white_dangsang.png",
+      "sha256": "9ccd08d93aa791321ed1f010928c19e84441b6d36a42327379a6d061bb3ebcff"
+    },
+    {
+      "path": "indicator/floor/15/floor_15_dot_white_dangsang.png",
+      "sha256": "16d984c6f94b2b67f0b067ee1486de5565e33b4268b1dd78c18c2def4bbf1a49"
+    },
+    {
+      "path": "indicator/floor/16/floor_16_dot_white_dangsang.png",
+      "sha256": "ec50b75223ab3e6d26905620319ce2c0d9d5d3828af9689bbb54c5f25d6b7284"
+    },
+    {
+      "path": "indicator/floor/17/floor_17_dot_white_dangsang.png",
+      "sha256": "368a9fe43999a07fd0d31c0c87ad467ba49a57bde301af9336932307bc560b06"
+    },
+    {
+      "path": "indicator/floor/18/floor_18_dot_white_dangsang.png",
+      "sha256": "a5b7619282c13653dd17571a043f8bc5923c02f98a869bd3d9c4f0dfb986a603"
+    },
+    {
+      "path": "indicator/floor/19/floor_19_dot_white_dangsang.png",
+      "sha256": "2ef240ecdb5844d6684d960d49391de4a5bd3233f7678bc13371c146796fdadf"
+    },
+    {
+      "path": "indicator/floor/20/floor_20_dot_white_dangsang.png",
+      "sha256": "8b89b87da9bc7d06a8ab3386e612d0641d7bc11d92493640ef4dc180081e4224"
+    },
+    {
+      "path": "indicator/floor/21/floor_21_dot_white_dangsang.png",
+      "sha256": "da1bcac7aa010aa464ae00f0963ea6aa01d636e66a196b6198dac8eb012c993f"
+    },
+    {
+      "path": "indicator/floor/22/floor_22_dot_white_dangsang.png",
+      "sha256": "66acf0980790e6a77f34e25c8e54c1c6ba0f495b666958bce86086393833518f"
+    },
+    {
+      "path": "indicator/floor/23/floor_23_dot_white_dangsang.png",
+      "sha256": "2813c7b8a98de3187f24715541d40d31a6d6c94e0a331f9aaa0b92b2e0f8c8df"
+    },
+    {
+      "path": "indicator/floor/B1/floor_B1_dot_white_dangsang.png",
+      "sha256": "f405f6d5a2c4c18d3eb60031fb02714fbe1f2e18b5bdb0921e532cb83ed78bd0"
+    },
+    {
+      "path": "indicator/floor/B2/floor_B2_dot_white_dangsang.png",
+      "sha256": "54e68a1df62db139ec0a4702171dbe7f9466bda377f77ca1953e97a0529a0ec6"
+    },
+    {
+      "path": "indicator/floor/B3/floor_B3_dot_white_dangsang.png",
+      "sha256": "f745754988b2fe6e487b1637517e5072724408b31b6cbfa6d6755064d2e0586c"
+    },
+    {
+      "path": "indicator/floor/B4/floor_B4_dot_white_dangsang.png",
+      "sha256": "47093801d7c46ad3e221fcbdd27b03f0b326cceaf97e3937069ebdaf88503381"
+    },
+    {
+      "path": "indicator/floor/B5/floor_B5_dot_white_dangsang.png",
+      "sha256": "2f89e3ec7565241ffe43005a03e986d17ab3dda0792d8b0bbaaadfba56db41fb"
+    },
+    {
+      "path": "indicator/floor/M1/floor_M1_dot_white_dangsang.png",
+      "sha256": "af6c9688cf373f76f141e62400b984c18c9b6c4f4fc507ba3a5229400cc71eec"
+    },
+    {
+      "path": "indicator/floor/P/floor_P_dot_white_dangsang.png",
+      "sha256": "23bf340806f3caabfbd8e984749c7bfe9005b4e4710b924672706b6947d523cc"
+    },
+    {
+      "path": "indicator/arrow/up/whole/whole_up_4.png",
+      "sha256": "197eb265e0ceb14d367dcb68f8d59d1c45e4f32390fdf31fb2ba042cd1f5b087"
+    },
+    {
+      "path": "indicator/arrow/down/whole/whole_down_4.png",
+      "sha256": "8da4be4c061142125e4dfe99edd597e5d2ae1b4d55892ad70cfb117493d9037f"
+    }
+  ],
+  "fonts": {
+    "bold": {
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895"
+    },
+    "italic": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
+      "sha256": "c80fa7f2ffa0e01d4d8dcd6a6d1e43eda665222d1b4db597dde1174c456006cf"
+    },
+    "sans": {
+      "path": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+      "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08"
+    },
+    "serif": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+      "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+    },
+    "thin": {
+      "path": "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+      "sha256": "37e90bba45a2a1172d9f6078e45daebaa1b4e537943205cc1309f142a254fe40"
+    }
+  },
+  "layout": "basic_sibling_environment_v1",
+  "layout_notes": [
+    "BaseColor is the sole PNG at each inside_btn/<key>/<env> or outside_btn/<key>/<env> root.",
+    "Symbol, EmissionMask, FaceMask, RimMask and ONPreview live under _maps/.",
+    "Accessibility remains a static hall decal under outside_btn/accessibility/<env>/.",
+    "Controller and generator code are unchanged; environment selection/output layout migration is deferred."
+  ],
+  "notes": "흰 사각 캡·검정 가는 산세리프·노란 벨. 검정 패널은 사용자 확인이지만 흰 캡까지 검정으로 바꾸지 않음. 녹색 홀 랜턴은 버튼 LED 아님. 모든 버튼 점등색 미확인.",
+  "photo_count": 6,
+  "photos": [
+    {
+      "file": "dangsang_CP/IMG_7083.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "c9c44d6540773152fee33a0d03c0613153aa16c88d13ff9ca41465982aaac772"
+    },
+    {
+      "file": "dangsang_CP/IMG_7084.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "bbf6b35f16862d842ba7e68d28de8b72216037e3e66d66b48d7e77524c589d62"
+    },
+    {
+      "file": "dangsang_CP/IMG_7085.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "e4f0a5e38145ab98c90c362e7d3e20e2a14671733711ff8a8a172a530383aecb"
+    },
+    {
+      "file": "dangsang_CP/IMG_7086.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "2c4e9fae950f8803eed6f535b1d00f5f8a1c75256abf48b8ddc4dbf1828ae927"
+    },
+    {
+      "file": "dangsang_CP/IMG_7087.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "68b909624ed0a5c16e11070ec5c3a0b7f75d3ac5562509fde2a15583c771c357"
+    },
+    {
+      "file": "dangsang_CP/IMG_7088.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "429ac1996069956d9dbfc58b0eb901f2e3fa6eedf15e4dde92c24ddb8db510d6"
+    }
+  ],
+  "references": [
+    {
+      "crop_xyxy_normalized": [
+        0.795,
+        0.66,
+        0.849,
+        0.75
+      ],
+      "file": "dangsang_CP/IMG_7084.jpg",
+      "role": "hall / accessibility"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.49,
+        0.17,
+        0.66,
+        0.81
+      ],
+      "file": "dangsang_CP/IMG_7088.jpg",
+      "role": "cabin"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.54,
+        0.095,
+        0.635,
+        0.165
+      ],
+      "file": "dangsang_CP/IMG_7088.jpg",
+      "role": "emergency bell"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.43,
+        0.15,
+        0.52,
+        0.24
+      ],
+      "file": "dangsang_CP/IMG_7087.jpg",
+      "role": "indicator up"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.395,
+        0.275,
+        0.57,
+        0.314
+      ],
+      "file": "dangsang_CP/IMG_7084.jpg",
+      "role": "indicator floor 1"
+    }
+  ],
+  "schema_version": 2
+}

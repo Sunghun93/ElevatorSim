@@ -1,0 +1,797 @@
+{
+  "alignment_revision": "floor_vertical_center_v1",
+  "color_space": {
+    "BaseColor": "sRGB",
+    "EmissionMask": "raw/linear",
+    "FaceMask": "raw/linear",
+    "RimMask": "raw/linear",
+    "Symbol": "sRGB + straight alpha"
+  },
+  "confidence": "high",
+  "constraints": [
+    "Not automatically applied to any USD or runtime controller.",
+    "ONPreview is a flat color illustration, never a PBR input.",
+    "Metallic/roughness recommendations are starting points, not measured values.",
+    "FaceMask selects metallic face only; glyph/emission inserts are dielectric. RimMask selects chrome trim.",
+    "Square UV files: use design.aspect as the physical face width/height ratio.",
+    "No braille, baked reflections, exposure highlights or implied certification.",
+    "Dangsan floor 1 and up arrow observed; other display glyphs/down direction are derived."
+  ],
+  "entries": [
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#e6e9e8",
+        "font": "sans",
+        "glyph": "#292d31",
+        "led": "#ffe16b",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/up/okayama_university_hospital/up_okayama_university_hospital.png",
+          "sha256": "7bb1948c8742114bad5d2747c2ce75c497cad11ae798f2b7814f89c68580c42c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/okayama_university_hospital/_maps/up_okayama_university_hospital_EmissionMask.png",
+          "sha256": "ea44dc174bc32490ab019f37011a99d7d7a0364bf6ddce0b8bb22b6e2dfdc36c",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/okayama_university_hospital/_maps/up_okayama_university_hospital_FaceMask.png",
+          "sha256": "b2c88538f0e2b94a9a5022102ead42e43c98b487fdc7ffa83518dc03ec1490f2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/up/okayama_university_hospital/_maps/up_okayama_university_hospital_ONPreview.png",
+          "sha256": "140192bb248dfbdd4cfe8ecd4c9a982f8387dd2557868338b5db8cacbd71f14a",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/up/okayama_university_hospital/_maps/up_okayama_university_hospital_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/up/okayama_university_hospital/_maps/up_okayama_university_hospital_Symbol.png",
+          "sha256": "c7be1c5bd9f42ebe84cc59f22266ff925a488315fb24d29e5e2bf0d571bde1c9",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "up",
+      "kind": "hall",
+      "on_evidence": "observed ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#e6e9e8",
+        "font": "sans",
+        "glyph": "#292d31",
+        "led": "#ffe16b",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "outside_btn/down/okayama_university_hospital/down_okayama_university_hospital.png",
+          "sha256": "611a37f5c176a3fa50f2ad3cf35db4a9fabe94c7653fdd90b39eb33b2e09b100",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/okayama_university_hospital/_maps/down_okayama_university_hospital_EmissionMask.png",
+          "sha256": "a6cd2729e98ff0813a9e48b6c337a6145f09484fee089692de72228f21e89c57",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/okayama_university_hospital/_maps/down_okayama_university_hospital_FaceMask.png",
+          "sha256": "a2efe826107fd88706be7956332abb9b5694e6041f800cfaa7d573ab690f72e8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "outside_btn/down/okayama_university_hospital/_maps/down_okayama_university_hospital_ONPreview.png",
+          "sha256": "54812f648846116275240b96363df0efbdb877a8feb142aa1a8e3d9bb99ca673",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "outside_btn/down/okayama_university_hospital/_maps/down_okayama_university_hospital_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "outside_btn/down/okayama_university_hospital/_maps/down_okayama_university_hospital_Symbol.png",
+          "sha256": "dbe968dcba311d854f85bddc4863deef3713a1cf2f9e9b6f97bfc0c269580f63",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "down",
+      "kind": "hall",
+      "on_evidence": "derived ON"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#e6e9e8",
+        "font": "italic",
+        "glyph": "#222831",
+        "led": "#ffe16b",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/okayama_university_hospital/floor_B1.png",
+          "sha256": "8c3461fcbee834831459bdcb57c81e5c38cb9a14a997da927a42eb74ec585278",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/okayama_university_hospital/_maps/floor_B1_EmissionMask.png",
+          "sha256": "e600176398b3c9bc27611afb797e17a642f57e3a971abb453d0b7257476e7bb1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/okayama_university_hospital/_maps/floor_B1_FaceMask.png",
+          "sha256": "15f8dbf017ef55ccf838436ace6b01d7ac228223f23632e64515602f4878aba9",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/okayama_university_hospital/_maps/floor_B1_ONPreview.png",
+          "sha256": "5aa95404d89756c8dc6e4e739e37d53183f6bdbb36eda11294542d38f942a0ee",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/B1/okayama_university_hospital/_maps/floor_B1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/B1/okayama_university_hospital/_maps/floor_B1_Symbol.png",
+          "sha256": "f6ece9e0b4c62bafc4f7da3e5c249814fbb71edfbf6f4dd9a1c612d7e506f2ac",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "B1",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#e6e9e8",
+        "font": "italic",
+        "glyph": "#222831",
+        "led": "#ffe16b",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/1/okayama_university_hospital/floor_1.png",
+          "sha256": "aac363945668a76230002a5dbd4ee3eed34f05e467aabcaabeb17cfa8f8b12f3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/okayama_university_hospital/_maps/floor_1_EmissionMask.png",
+          "sha256": "2a576db87f7baf7d0e68a071c5b39e68810a04a10710dee6e8247714e8cbd9e0",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/okayama_university_hospital/_maps/floor_1_FaceMask.png",
+          "sha256": "510eb4d1c709d99a9a721779e06d7582f2117fd37fe5890b7b200c6ea57225a8",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/1/okayama_university_hospital/_maps/floor_1_ONPreview.png",
+          "sha256": "5e607415d455060a6f3123601d7d00e6453d56abd1cd4545d05e9458c8218085",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/1/okayama_university_hospital/_maps/floor_1_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/1/okayama_university_hospital/_maps/floor_1_Symbol.png",
+          "sha256": "f6367771f4860d5ce0d7ef0ccc9a0ffc9707f991afead7a51f9a56aef76f2a97",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "1",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#e6e9e8",
+        "font": "italic",
+        "glyph": "#222831",
+        "led": "#ffe16b",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/2/okayama_university_hospital/floor_2.png",
+          "sha256": "9c3d098ca5ec4e4a7bb6e794367a6997bd1338ce72e41bab79334c7d08706410",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/okayama_university_hospital/_maps/floor_2_EmissionMask.png",
+          "sha256": "8da35bb193279bb30ec5edbc43374770d91c00842f33107436f6d4db720fa106",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/okayama_university_hospital/_maps/floor_2_FaceMask.png",
+          "sha256": "fe0cbb365262cd8e93383a90e45638a31812c5b246684648a3d4775f014e6fc0",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/2/okayama_university_hospital/_maps/floor_2_ONPreview.png",
+          "sha256": "82a314bf7cdffcb15374a5c61e91e4bf9fd5b16db5e68a5253608b4fe58e00f3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/2/okayama_university_hospital/_maps/floor_2_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/2/okayama_university_hospital/_maps/floor_2_Symbol.png",
+          "sha256": "16967e9a28504131425bbfc7f7f9e8105bac5a1a8e0d5aa94503bedd5b701aa1",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "2",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#e6e9e8",
+        "font": "italic",
+        "glyph": "#222831",
+        "led": "#ffe16b",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/3/okayama_university_hospital/floor_3.png",
+          "sha256": "bcd52ea072760d2d5b2e441713280ddabd4eb4af257d15a41c79464ce49d37d1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/okayama_university_hospital/_maps/floor_3_EmissionMask.png",
+          "sha256": "6d84e3e48f742ab9dc00d2bea4c2c7655c99b34c03fba1c7cf203eb931eb5ab1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/okayama_university_hospital/_maps/floor_3_FaceMask.png",
+          "sha256": "006abacd86666ff3c63148521fd08a83cac3cfae845fe1b3c8e914c26e6b703b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/3/okayama_university_hospital/_maps/floor_3_ONPreview.png",
+          "sha256": "5a3865de7a9e44d819968ad14927ff471ad679a309facd787f7f74e0d6698e64",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/3/okayama_university_hospital/_maps/floor_3_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/3/okayama_university_hospital/_maps/floor_3_Symbol.png",
+          "sha256": "c512c796f9b70969571644f79f791e1471a5fdc46bb9cfd78c81bc40996309fb",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "3",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#e6e9e8",
+        "font": "italic",
+        "glyph": "#222831",
+        "led": "#ffe16b",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/4/okayama_university_hospital/floor_4.png",
+          "sha256": "0881ae9629269881c4db86e7c1a32671fbf4fa277766227714d5f0f42bf162a0",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/okayama_university_hospital/_maps/floor_4_EmissionMask.png",
+          "sha256": "b4b88a1fbc9839963e94066d5ec189b021e87b31acd5e6f9ccf63f752bc34fb1",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/okayama_university_hospital/_maps/floor_4_FaceMask.png",
+          "sha256": "b280b5471c6861e197270d7a41bfabf16622d38eac629df061973f838bf61671",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/4/okayama_university_hospital/_maps/floor_4_ONPreview.png",
+          "sha256": "7041f745bc39d9d2b993fa909a916a6cb78bc93a7b954d825deb463829b556f5",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/4/okayama_university_hospital/_maps/floor_4_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/4/okayama_university_hospital/_maps/floor_4_Symbol.png",
+          "sha256": "96de0112693f2d3c842f0eadceeab8f12e43c3dce847ab5c4d49817523eda5c4",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "4",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#e6e9e8",
+        "font": "italic",
+        "glyph": "#222831",
+        "led": "#ffe16b",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/5/okayama_university_hospital/floor_5.png",
+          "sha256": "b5f6af8fe49af2e41725ef929ba4e303e488fbada7ba1fe06d03f7b4a7fef6e3",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/okayama_university_hospital/_maps/floor_5_EmissionMask.png",
+          "sha256": "20367b9e3bd812b16712e9ff1e3725b2e8a45452d2355f7ce0322bdbf306b290",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/okayama_university_hospital/_maps/floor_5_FaceMask.png",
+          "sha256": "39f62fd595dfab3062754ac33235a523629d567ad5effdc4939a1d43ac07ef5b",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/5/okayama_university_hospital/_maps/floor_5_ONPreview.png",
+          "sha256": "300c34122a39a087066b485397ea7eb7d8c1cd35d79fa630593a65da352c0577",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/5/okayama_university_hospital/_maps/floor_5_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/5/okayama_university_hospital/_maps/floor_5_Symbol.png",
+          "sha256": "dd48deda3afb41d3a0873435f36fb07c9044046c496748e1dd4d8c15785a189e",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "5",
+      "kind": "cabin",
+      "on_evidence": "derived ON",
+      "vertical_alignment": "center"
+    },
+    {
+      "design": {
+        "arrow": "shaft",
+        "aspect": 1.0,
+        "face": "#e6e9e8",
+        "font": "italic",
+        "glyph": "#222831",
+        "led": "#ffe16b",
+        "metallic": 0,
+        "mode": "face",
+        "rim": "#c4c8ca",
+        "roughness": 0.3,
+        "shape": "circle"
+      },
+      "files": {
+        "BaseColor": {
+          "mode": "RGB",
+          "path": "inside_btn/6/okayama_university_hospital/floor_6.png",
+          "sha256": "baebc2adb2b2a95b7db3f19268896245d230d5299f323d3d3e7a857ce62fe40e",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "EmissionMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/okayama_university_hospital/_maps/floor_6_EmissionMask.png",
+          "sha256": "36ee49d428e903a908a4fd1b36d53b7f63c5c63166cfeed969ae58e886dcc134",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "FaceMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/okayama_university_hospital/_maps/floor_6_FaceMask.png",
+          "sha256": "0c426073d35260ddb46e35d43606696b810c6ffd240621ae38d4a7f282d101be",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "ONPreview": {
+          "mode": "RGB",
+          "path": "inside_btn/6/okayama_university_hospital/_maps/floor_6_ONPreview.png",
+          "sha256": "ce6817b14320a665e110387903ff4a3ce8f16558bf74b61ce3f5826fa0c7e7cd",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "RimMask": {
+          "mode": "RGB",
+          "path": "inside_btn/6/okayama_university_hospital/_maps/floor_6_RimMask.png",
+          "sha256": "f09d05fdc55a0b847a161e1ed4dd5eb9070dcecb53beeda72e78a3377eb806e2",
+          "size": [
+            128,
+            128
+          ]
+        },
+        "Symbol": {
+          "mode": "RGBA",
+          "path": "inside_btn/6/okayama_university_hospital/_maps/floor_6_Symbol.png",
+          "sha256": "0ea1e00369462f10327190751a4acb6c1b9db6c116e98afb32885c759baa8170",
+          "size": [
+            128,
+            128
+          ]
+        }
+      },
+      "geometry_evidence": "observed family; approximate glyph/font; see references",
+      "key": "6",
+      "kind": "cabin",
+      "on_evidence": "observed ON",
+      "vertical_alignment": "center"
+    }
+  ],
+  "environment": "okayama_university_hospital",
+  "extra_assets": [],
+  "fonts": {
+    "bold": {
+      "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+      "sha256": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895"
+    },
+    "italic": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
+      "sha256": "c80fa7f2ffa0e01d4d8dcd6a6d1e43eda665222d1b4db597dde1174c456006cf"
+    },
+    "sans": {
+      "path": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+      "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08"
+    },
+    "serif": {
+      "path": "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf",
+      "sha256": "705903ae1382f0150f115d6f10a30f5b2f3d6ade649c474afe6366c39174fb65"
+    },
+    "thin": {
+      "path": "/usr/share/fonts/truetype/ubuntu/UbuntuSans[wdth,wght].ttf",
+      "sha256": "37e90bba45a2a1172d9f6078e45daebaa1b4e537943205cc1309f142a254fe40"
+    }
+  },
+  "layout": "basic_sibling_environment_v1",
+  "layout_notes": [
+    "BaseColor is the sole PNG at each inside_btn/<key>/<env> or outside_btn/<key>/<env> root.",
+    "Symbol, EmissionMask, FaceMask, RimMask and ONPreview live under _maps/.",
+    "Accessibility remains a static hall decal under outside_btn/accessibility/<env>/.",
+    "Controller and generator code are unchanged; environment selection/output layout migration is deferred."
+  ],
+  "notes": "흰 원형 플라스틱·검정 굵은 기울임 숫자. 선택 시 버튼 바탕이 황백색으로 발광하며 검정 문자는 비발광. B1/1의 가는 윤곽은 노출 영향 가능. 특수 버튼은 판독 부족.",
+  "photo_count": 5,
+  "photos": [
+    {
+      "file": "okayama_university_hospital_CP/2025_03_11_15_34_43_1.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "9fa77d7710fd1838d2e3fc8d31d1d72647df31994de30c2dbcf11a27890e66b4"
+    },
+    {
+      "file": "okayama_university_hospital_CP/2025_03_11_15_45_58_69.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "2722a333023dab6214a91fd24da9518e5ea94c16640577de04ba21d08cdf300f"
+    },
+    {
+      "file": "okayama_university_hospital_CP/2025_03_11_15_46_43_107.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "03f2854444af6f11ae8c1f1042f142799320f0fe957ac986630caa067ae3b29f"
+    },
+    {
+      "file": "okayama_university_hospital_CP/gaemi-0-g30-0052_2025-06-23-18-19-03-970.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "359975d5a7af48477ba5f3c5b94615c1d11027ed3aa250046696f611f2278dc1"
+    },
+    {
+      "file": "okayama_university_hospital_CP/gaemi-0-g30-0052_2025-06-23-18-27-03-790.jpg",
+      "review": "surveyed; close-up evidence is identified in references",
+      "sha256": "878a3add3a30d42c02d7ad0f2c15474bb3bbc57d24a51f3e026205ead4856c70"
+    }
+  ],
+  "references": [
+    {
+      "crop_xyxy_normalized": [
+        0.4,
+        0.065,
+        0.76,
+        0.49
+      ],
+      "file": "okayama_university_hospital_CP/gaemi-0-g30-0052_2025-06-23-18-19-03-970.jpg",
+      "role": "hall up selected / down idle"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0.2,
+        0.08,
+        0.87,
+        0.5
+      ],
+      "file": "okayama_university_hospital_CP/gaemi-0-g30-0052_2025-06-23-18-27-03-790.jpg",
+      "role": "cabin italic / B1+1 selected"
+    },
+    {
+      "crop_xyxy_normalized": [
+        0,
+        0,
+        1,
+        0.5
+      ],
+      "file": "okayama_university_hospital_CP/2025_03_11_15_46_43_107.jpg",
+      "role": "cabin 6 selected"
+    }
+  ],
+  "schema_version": 2
+}
