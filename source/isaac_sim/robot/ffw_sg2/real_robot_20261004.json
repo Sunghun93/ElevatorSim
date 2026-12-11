@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "profile": "real_robot_20261004",
+  "robot": "ffw-SNPR48A1048",
+  "source": "Read-only live ROS CameraInfo, tf_static, robot_state_publisher URDF and JointState. Original transferred via user USB and SHA-256 verified.",
+  "initial_positions": {
+    "arm_l_joint1": 0.12424045959383158,
+    "arm_l_joint2": 0.06441520886629157,
+    "arm_l_joint3": -0.5399612373357456,
+    "arm_l_joint4": -0.32672592359473623,
+    "arm_l_joint5": 0.6626557319167863,
+    "arm_l_joint6": -0.09882191856957029,
+    "arm_l_joint7": 0.09351861983130505,
+    "gripper_l_joint1": 0.0015339807878856412,
+    "arm_r_joint1": 0.12117249801806029,
+    "arm_r_joint2": -0.20554144135177055,
+    "arm_r_joint3": 0.6350440777348447,
+    "arm_r_joint4": -0.28225246497095796,
+    "arm_r_joint5": -0.7255729126699083,
+    "arm_r_joint6": -0.02520282497596487,
+    "arm_r_joint7": -0.09048821111524971,
+    "gripper_r_joint1": 0.0015339807878856412,
+    "head_joint1": 0.6381360077602198,
+    "head_joint2": -0.05829126993986122,
+    "lift_joint": 0.0
+  },
+  "joint_limits": {
+    "arm_l_joint1": {
+      "lower": -3.14,
+      "upper": 3.14,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_l_joint2": {
+      "lower": 0,
+      "upper": 3.14,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_l_joint3": {
+      "lower": -3.14,
+      "upper": 3.14,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_l_joint4": {
+      "lower": -2.9361,
+      "upper": 1.0786,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_l_joint5": {
+      "lower": -3.14,
+      "upper": 3.14,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_l_joint6": {
+      "lower": -1.57,
+      "upper": 1.57,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_l_joint7": {
+      "lower": -1.5804,
+      "upper": 1.8201,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "gripper_l_joint1": {
+      "lower": 0,
+      "upper": 1.1,
+      "velocity": 6.5,
+      "effort": 1000.0
+    },
+    "arm_r_joint1": {
+      "lower": -3.14,
+      "upper": 3.14,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_r_joint2": {
+      "lower": -3.14,
+      "upper": 0,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_r_joint3": {
+      "lower": -3.14,
+      "upper": 3.14,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_r_joint4": {
+      "lower": -2.9361,
+      "upper": 1.0786,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_r_joint5": {
+      "lower": -3.14,
+      "upper": 3.14,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_r_joint6": {
+      "lower": -1.57,
+      "upper": 1.57,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "arm_r_joint7": {
+      "lower": -1.8201,
+      "upper": 1.5804,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "gripper_r_joint1": {
+      "lower": 0,
+      "upper": 1.1,
+      "velocity": 6.5,
+      "effort": 1000.0
+    },
+    "head_joint1": {
+      "lower": -0.2317,
+      "upper": 0.6951,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "head_joint2": {
+      "lower": -0.35,
+      "upper": 0.35,
+      "velocity": 4.8,
+      "effort": 1000.0
+    },
+    "lift_joint": {
+      "lower": -0.5,
+      "upper": 0,
+      "velocity": 4.8,
+      "effort": 1000.0
+    }
+  },
+  "cameras": {
+    "cam_head": {
+      "width": 672,
+      "height": 376,
+      "K": [
+        363.4471130371094,
+        0,
+        332.9254455566406,
+        0,
+        363.4471130371094,
+        189.45265197753906,
+        0,
+        0,
+        1
+      ],
+      "D": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rotation_deg": 0,
+      "parent_link": "ffw_sg2_follower/head_link2",
+      "xyz": [
+        0.0238122,
+        0.02498203,
+        -0.0109594
+      ],
+      "xyzw": [
+        -0.5,
+        0.49999999999755174,
+        -0.5,
+        0.5000000000024483
+      ]
+    },
+    "cam_left_wrist": {
+      "width": 424,
+      "height": 240,
+      "K": [
+        217.66619873046875,
+        0,
+        211.07797241210938,
+        0,
+        217.41558837890625,
+        119.34746551513672,
+        0,
+        0,
+        1
+      ],
+      "D": [
+        -0.05220289155840874,
+        0.06311927735805511,
+        0.00021920850849710405,
+        0.00037500998587347567,
+        -0.021889105439186096
+      ],
+      "rotation_deg": 270,
+      "parent_link": "ffw_sg2_follower/arm_l_link7/camera_l_bottom_screw_frame/camera_l_link",
+      "xyz": [
+        -9.102709736907855e-05,
+        -2.3051641619531438e-05,
+        3.339414888614556e-06
+      ],
+      "color_xyzw": [
+        0.0007488842820748686,
+        0.00025955247110687196,
+        0.0010492427973076701,
+        0.9999991059303284
+      ]
+    },
+    "cam_right_wrist": {
+      "width": 424,
+      "height": 240,
+      "K": [
+        217.2005615234375,
+        0,
+        213.0221710205078,
+        0,
+        216.97476196289062,
+        120.85619354248047,
+        0,
+        0,
+        1
+      ],
+      "D": [
+        -0.05165192112326622,
+        0.06596341729164124,
+        -0.0007359691080637276,
+        5.4577598348259926e-05,
+        -0.02303202822804451
+      ],
+      "rotation_deg": 270,
+      "parent_link": "ffw_sg2_follower/arm_r_link7/camera_r_bottom_screw_frame/camera_r_link",
+      "xyz": [
+        -6.920560554135591e-05,
+        -3.938582267437596e-06,
+        -2.4972496248665266e-06
+      ],
+      "color_xyzw": [
+        0.002714600646868348,
+        0.0007383596966974437,
+        -5.612631866824813e-06,
+        0.9999960064888
+      ]
+    }
+  },
+  "notes": [
+    "No robot configuration modified.",
+    "CameraInfo supplies plumb_bob color distortion; original robot image pipeline must be confirmed against this metadata before new production collection.",
+    "Collected simulation images use robot model-input orientation. Existing 90-degree transport rotation reconstructs robot raw orientation; robot policy applies 270 degrees.",
+    "Default home uses latest USB snapshot; earlier_image_capture_positions retained only for paired camera comparison, as the robot pose changed between captures.",
+    "Head near clip 0.05m excludes the simplified USD head shell in front of measured optical origin; camera position is unchanged. Objects closer than 5cm are not rendered."
+  ],
+  "source_artifact": {
+    "path": "/home/frontier01/frontier_ws/src/elevatorsim_experiments/diagnostics/deployment_20261004/robot_original/robot_calibration_20261004.json",
+    "sha256": "2293307934ae1d10659c04fe0463885b10493f0a535a8c9213e50d638722f21d",
+    "urdf_sha256": "68b3fc1c27bba1c1354e2737ca76c624b865a0c5fafc3f68c646ee4dc87732cd",
+    "sample_counts": {
+      "arm_l_joint1": 803,
+      "arm_l_joint2": 803,
+      "arm_l_joint3": 803,
+      "arm_l_joint4": 803,
+      "arm_l_joint5": 803,
+      "arm_l_joint6": 803,
+      "arm_l_joint7": 803,
+      "arm_r_joint1": 803,
+      "arm_r_joint2": 803,
+      "arm_r_joint3": 803,
+      "arm_r_joint4": 803,
+      "arm_r_joint5": 803,
+      "arm_r_joint6": 803,
+      "arm_r_joint7": 803,
+      "gripper_l_joint1": 803,
+      "gripper_r_joint1": 803,
+      "head_joint1": 803,
+      "head_joint2": 803,
+      "lift_joint": 803
+    },
+    "max_initial_position_delta_to_source": 0.0
+  },
+  "earlier_image_capture_positions": {
+    "arm_l_joint1": 0.04809269454519592,
+    "arm_l_joint2": 0.09505887194928833,
+    "arm_l_joint3": -0.5228357799459912,
+    "arm_l_joint4": -0.30505844496585155,
+    "arm_l_joint5": 0.4959911161579924,
+    "arm_l_joint6": -0.12312592667763342,
+    "arm_l_joint7": 0.020675041035476533,
+    "gripper_l_joint1": 0.08743690490948154,
+    "arm_r_joint1": 0.027204190535159416,
+    "arm_r_joint2": -0.08579506609744769,
+    "arm_r_joint3": 0.09114003040523673,
+    "arm_r_joint4": -0.28938307878964514,
+    "arm_r_joint5": 0.1013865426993166,
+    "arm_r_joint6": 0.18579143870774292,
+    "arm_r_joint7": 0.016858587737782264,
+    "gripper_r_joint1": 0.2868544073346149,
+    "head_joint1": 0.5691068723053658,
+    "head_joint2": -0.10124273200065925,
+    "lift_joint": -0.00126
+  },
+  "earlier_image_pose_max_delta_to_latest": 0.8269594553692249
+}

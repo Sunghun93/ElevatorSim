@@ -1,0 +1,65 @@
+# robot_interface.yaml — FFW SG2 Isaac Sim ↔ Cyclo Intelligence ROS2 I/O 계약
+#
+# mode_inference가 이 파일을 자동 로드한다. 상태/행동 순서는 Cyclo의
+# ffw_sg2_upper_body19_sim 프로필 및 ACT 학습 데이터의 19축 순서와 같아야 한다.
+
+articulation:
+  prim_path: /World/Robot
+
+transport:
+  domain_id: 30
+  middleware: zenoh
+
+# Cyclo가 네 개의 JointTrajectory 토픽에 나누어 발행한 19축 action을 relay가 병합한다.
+# command_topic은 relay가 만든 단일 JointState를 Isaac이 구독하는 토픽이다.
+action:
+  command_in_topics:
+    - /leader/joint_trajectory_command_broadcaster_left/joint_trajectory
+    - /leader/joint_trajectory_command_broadcaster_right/joint_trajectory
+    - /leader/joystick_controller_left/joint_trajectory
+    - /leader/joystick_controller_right/joint_trajectory
+  command_topic: /isaac/joint_command
+
+observation:
+  # Isaac은 articulation 전체 DOF를 source에 발행하고 splitter가 아래 19축만 이름으로
+  # 선택·재정렬하여 Cyclo의 단일 upper_body state 토픽으로 전달한다.
+  joint_states_source: /isaac/joint_states
+  joint_states:
+    - topic: /joint_states
+      joints:
+        - arm_l_joint1
+        - arm_l_joint2
+        - arm_l_joint3
+        - arm_l_joint4
+        - arm_l_joint5
+        - arm_l_joint6
+        - arm_l_joint7
+        - gripper_l_joint1
+        - arm_r_joint1
+        - arm_r_joint2
+        - arm_r_joint3
+        - arm_r_joint4
+        - arm_r_joint5
+        - arm_r_joint6
+        - arm_r_joint7
+        - gripper_r_joint1
+        - head_joint1
+        - head_joint2
+        - lift_joint
+      # 0 = source의 60 Hz 메시지를 전부 통과. 동일 60 Hz throttle의 경계 오차로 30 Hz가 되는 것을 방지.
+      rate_hz: 0
+
+  # name은 Isaac CAMERA_CONFIGS 키, topic은 Cyclo 프로필이 구독하는 이름이다.
+  # image_republisher가 각 raw sim 영상을 JPEG CompressedImage로 변환한다.
+  cameras:
+    - name: cam_head
+      topic: /zed/zed_node/left/image_rect_color/compressed
+      encoding: compressed
+    - name: cam_left_wrist
+      topic: /camera_left/camera_left/color/image_rect_raw/compressed
+      encoding: compressed
+      transport_rotation_deg: 90
+    - name: cam_right_wrist
+      topic: /camera_right/camera_right/color/image_rect_raw/compressed
+      encoding: compressed
+      transport_rotation_deg: 90
