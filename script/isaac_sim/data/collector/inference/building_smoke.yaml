@@ -1,0 +1,6 @@
+lib_dir: /workspace/frontier_simulation/source/isaac_sim/assets/elevator/coex_sevenluck
+env_dir: /workspace/frontier_simulation/source/isaac_sim/assets/elevator/robotis
+exteriors:
+  common: hall_exterior
+environments:
+  common: common_lobby

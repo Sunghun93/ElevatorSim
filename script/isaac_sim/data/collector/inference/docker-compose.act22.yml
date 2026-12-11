@@ -1,0 +1,12 @@
+# Connection-only override; preserves all policy execution defaults.
+services:
+  cyclo_intelligence:
+    environment:
+      ROS_DOMAIN_ID: '31'
+    volumes:
+    - /home/frontier01/frontier_ws/src/frontier_simulation/script/isaac_sim/data/collector/inference/cyclo_intelligence.bashrc:/root/.bashrc:ro
+  lerobot:
+    environment:
+      ROS_DOMAIN_ID: '31'
+    volumes:
+    - /home/frontier01/frontier_ws/src/frontier_simulation/script/isaac_sim/data/collector/inference/lerobot.bashrc:/root/.bashrc:ro
