@@ -16,7 +16,6 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-import omni.graph.core as og
 from pxr import Gf, Sdf, UsdPhysics
 
 from isaaclab.assets import Articulation as RobotArticulation
@@ -24,6 +23,12 @@ from isaaclab.sensors import Camera
 
 from capture_timing import advance_cameras_and_check_due
 from episode_recorder import EpisodeRecorder                # (utils dir = sys.path)
+
+
+# Action and observation graphs share builders in the inference directory.
+_INFERENCE_DIR = str(Path(__file__).resolve().parents[3] / "inference")
+if _INFERENCE_DIR not in sys.path:
+    sys.path.insert(0, _INFERENCE_DIR)
 
 
 ROBOT_PRIM = "/World/Robot"
@@ -178,34 +183,10 @@ def build_ros2_arm_bridge(stage, graph_prim, robot_prim, command_topic, domain_i
     → IsaacArticulationController(robot_prim). 메시지의 jointNames(팔 관절) 만 구동하므로
     베이스/헤드 등 그 외 관절은 영향 없음(robot-agnostic). rmw_zenoh dlopen 위해 LD_LIBRARY_PATH 필요."""
     from isaacsim.core.utils.extensions import enable_extension
-    from isaacsim.core.utils.prims import set_targets
-    enable_extension("isaacsim.ros2.bridge")   # ROS2* 노드 생성 전에 활성화
-    og.Controller.edit(
-        {"graph_path": graph_prim, "evaluator_name": "execution"},
-        {
-            og.Controller.Keys.CREATE_NODES: [
-                ("OnTick", "omni.graph.action.OnPlaybackTick"),
-                ("Context", "isaacsim.ros2.bridge.ROS2Context"),
-                ("SubscribeJointState", "isaacsim.ros2.bridge.ROS2SubscribeJointState"),
-                ("ArticulationController", "isaacsim.core.nodes.IsaacArticulationController"),
-            ],
-            og.Controller.Keys.SET_VALUES: [
-                ("Context.inputs:domain_id", domain_id),
-                ("SubscribeJointState.inputs:topicName", command_topic),
-            ],
-            og.Controller.Keys.CONNECT: [
-                ("OnTick.outputs:tick", "SubscribeJointState.inputs:execIn"),
-                ("OnTick.outputs:tick", "ArticulationController.inputs:execIn"),
-                ("Context.outputs:context", "SubscribeJointState.inputs:context"),
-                ("SubscribeJointState.outputs:jointNames",
-                 "ArticulationController.inputs:jointNames"),
-                ("SubscribeJointState.outputs:positionCommand",
-                 "ArticulationController.inputs:positionCommand"),
-            ],
-        },
-    )
-    set_targets(prim=stage.GetPrimAtPath(f"{graph_prim}/ArticulationController"),
-                attribute="inputs:targetPrim", target_prim_paths=[robot_prim])
+    enable_extension("isaacsim.ros2.bridge")
+    from isaac_ros2_graph import build_action_subscribe_graph
+
+    build_action_subscribe_graph(graph_prim, stage, robot_prim, command_topic, domain_id)
 
 
 class RobotSession:

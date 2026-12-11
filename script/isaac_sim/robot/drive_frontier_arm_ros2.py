@@ -38,6 +38,8 @@ parser.add_argument("--spawn-z", type=float, default=0.0,
                     help="로봇 초기 높이(m). 바닥 관통/튐 시 보정")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
+# Register the ROS graph schemas before Kit opens its first stage.
+args_cli.kit_args = f"{args_cli.kit_args} --enable isaacsim.ros2.bridge".strip()
 
 app_launcher = AppLauncher(args_cli)
 simulation_app = app_launcher.app
@@ -45,21 +47,18 @@ simulation_app = app_launcher.app
 import sys                                              # noqa: E402
 from pathlib import Path                                # noqa: E402
 
-import omni.graph.core as og                            # noqa: E402
 import omni.timeline                                    # noqa: E402
 import isaaclab.sim as sim_utils                         # noqa: E402
 from isaaclab.assets import Articulation                 # noqa: E402
 from isaaclab.sim import SimulationContext               # noqa: E402
-from isaacsim.core.utils.extensions import enable_extension  # noqa: E402
-from isaacsim.core.utils.prims import set_targets        # noqa: E402
 from isaacsim.core.utils.stage import get_current_stage   # noqa: E402
 
-# The ROS 2 bridge must be enabled before any ROS2* OmniGraph node is created.
-enable_extension("isaacsim.ros2.bridge")
-
-ROBOT_DIR = Path("/workspace/frontier_simulation/source/isaac_sim/robot/frontier")
-if str(ROBOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROBOT_DIR))
+ISAAC_SCRIPT_DIR = Path(__file__).resolve().parents[1]
+ROBOT_DIR = ISAAC_SCRIPT_DIR.parents[1] / "source/isaac_sim/robot/frontier"
+for directory in (ROBOT_DIR, ISAAC_SCRIPT_DIR / "inference"):
+    if str(directory) not in sys.path:
+        sys.path.insert(0, str(directory))
+from isaac_ros2_graph import build_action_subscribe_graph  # noqa: E402
 from frontier_cfg import FRONTIER_CFG, JOINT_GROUPS       # noqa: E402
 
 ROBOT_PRIM = "/World/Robot"
@@ -69,45 +68,9 @@ SIM_DT = 1.0 / 60.0
 
 def build_ros2_bridge_graph():
     """OmniGraph: OnPlaybackTick → ROS2 Subscribe JointState → Articulation Controller."""
-    (graph_handle, _, _, _) = og.Controller.edit(
-        {"graph_path": GRAPH_PRIM, "evaluator_name": "execution"},
-        {
-            og.Controller.Keys.CREATE_NODES: [
-                ("OnTick", "omni.graph.action.OnPlaybackTick"),
-                ("Context", "isaacsim.ros2.bridge.ROS2Context"),
-                ("SubscribeJointState", "isaacsim.ros2.bridge.ROS2SubscribeJointState"),
-                ("ArticulationController", "isaacsim.core.nodes.IsaacArticulationController"),
-            ],
-            og.Controller.Keys.SET_VALUES: [
-                ("Context.inputs:domain_id", args_cli.domain_id),
-                ("SubscribeJointState.inputs:topicName", args_cli.command_topic),
-            ],
-            og.Controller.Keys.CONNECT: [
-                # tick drives both the subscriber and the controller each frame
-                ("OnTick.outputs:tick", "SubscribeJointState.inputs:execIn"),
-                ("OnTick.outputs:tick", "ArticulationController.inputs:execIn"),
-                # ROS 2 context (carries domain/RMW) into the subscriber
-                ("Context.outputs:context", "SubscribeJointState.inputs:context"),
-                # message → controller: drive ONLY the joints named in the message
-                # (omy_joint1~6); other DOFs keep their current targets (home).
-                ("SubscribeJointState.outputs:jointNames",
-                 "ArticulationController.inputs:jointNames"),
-                ("SubscribeJointState.outputs:positionCommand",
-                 "ArticulationController.inputs:positionCommand"),
-            ],
-        },
+    return build_action_subscribe_graph(
+        GRAPH_PRIM, get_current_stage(), ROBOT_PRIM, args_cli.command_topic, args_cli.domain_id
     )
-
-    # Articulation Controller target = the robot articulation root. Set as a USD
-    # relationship (5.x dropped the old `inputs:robotPath` string input). The og
-    # Node is not a USD prim, so fetch the prim from the stage by path.
-    stage = get_current_stage()
-    set_targets(
-        prim=stage.GetPrimAtPath(f"{GRAPH_PRIM}/ArticulationController"),
-        attribute="inputs:targetPrim",
-        target_prim_paths=[ROBOT_PRIM],
-    )
-    return graph_handle
 
 
 def main():

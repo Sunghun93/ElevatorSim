@@ -32,6 +32,29 @@ from isaaclab.sensors import CameraCfg, ImuCfg
 FRONTIER_USD_PATH = "/workspace/frontier_simulation/source/isaac_sim/robot/frontier/frontier_prototype.usd"
 
 
+# arm home = arm_home.yaml(frontier_robot_bringup, 실측) 단일출처와 일치(init_state 와 동일값).
+ARM_HOME = {
+    "omy_joint1": -0.001798, "omy_joint2": -1.577268, "omy_joint3": 2.632287,
+    "omy_joint4": -1.178097, "omy_joint5": 1.688433, "omy_joint6": 0.062965,
+}
+
+
+# ============================================================
+# 관절 그룹
+# ============================================================
+JOINT_GROUPS = {
+    "steering": [
+        "steering_front_left_joint", "steering_front_right_joint",
+        "steering_rear_left_joint", "steering_rear_right_joint",
+    ],
+    "wheels": [
+        "wheel_front_left_joint", "wheel_front_right_joint",
+        "wheel_rear_left_joint", "wheel_rear_right_joint",
+    ],
+    "head": ["neck_link_joint", "head_link_joint"],
+    "arm": list(ARM_HOME),
+}
+
 # ============================================================
 # Articulation Configuration
 # ============================================================
@@ -63,29 +86,9 @@ FRONTIER_CFG = ArticulationCfg(
         pos=(0.0, 0.0, 0.0),
         rot=(1.0, 0.0, 0.0, 0.0),
         joint_pos={
-            "steering_front_left_joint": 0.0,
-            "steering_front_right_joint": 0.0,
-            "steering_rear_left_joint": 0.0,
-            "steering_rear_right_joint": 0.0,
-            "wheel_front_left_joint": 0.0,
-            "wheel_front_right_joint": 0.0,
-            "wheel_rear_left_joint": 0.0,
-            "wheel_rear_right_joint": 0.0,
-            "neck_link_joint": 0.0,
-            "head_link_joint": 0.0,
-            # 🔴 arm home = robot 측 arm_home.yaml(frontier_robot_bringup, 실측 bag 유래) 유래값.
-            #   이 값들이 default_joint_pos(init/warmup 자세)가 된다. 단일출처=arm_home.yaml.
-            #   ※ 이력: 구 auto(frontier MoveIt) 백엔드에선 _home_reached() 가 이 default 와 관절
-            #     비교(home_tol_rad)를 해서 반올림값 금지가 필수였다. 현 auto 는 cyclo MoveL 백엔드로
-            #     바뀌어 home 판정이 **EE pose 기반**(mode_auto._home_reached / MotionSpec.home_pos_tol)
-            #     이라 관절 정밀일치 요구는 해소. (frontier 는 현재 collector 기본 로봇 아님 — FFW_SG2
-            #     로 교체. PLAN_ffw_sg2_cyclo_movel.md 참조.)
-            "omy_joint1": -0.001798,
-            "omy_joint2": -1.577268,
-            "omy_joint3": 2.632287,
-            "omy_joint4": -1.178097,
-            "omy_joint5": 1.688433,
-            "omy_joint6": 0.062965,
+            joint: ARM_HOME.get(joint, 0.0)
+            for group in JOINT_GROUPS.values()
+            for joint in group
         },
         joint_vel={".*": 0.0},
     ),
@@ -153,32 +156,6 @@ SELF_COLLISION_FILTER_GROUPS = [
         "wheel_rear_left_link", "wheel_rear_right_link",
     ],
 ]
-
-
-# ============================================================
-# 관절 그룹
-# ============================================================
-JOINT_GROUPS = {
-    "steering": [
-        "steering_front_left_joint", "steering_front_right_joint",
-        "steering_rear_left_joint", "steering_rear_right_joint",
-    ],
-    "wheels": [
-        "wheel_front_left_joint", "wheel_front_right_joint",
-        "wheel_rear_left_joint", "wheel_rear_right_joint",
-    ],
-    "head": ["neck_link_joint", "head_link_joint"],
-    "arm": [
-        "omy_joint1", "omy_joint2", "omy_joint3",
-        "omy_joint4", "omy_joint5", "omy_joint6",
-    ],
-}
-
-# arm home = arm_home.yaml(frontier_robot_bringup, 실측) 단일출처와 일치(init_state 와 동일값).
-ARM_HOME = {
-    "omy_joint1": -0.001798, "omy_joint2": -1.577268, "omy_joint3": 2.632287,
-    "omy_joint4": -1.178097, "omy_joint5": 1.688433, "omy_joint6": 0.062965,
-}
 
 
 # ============================================================

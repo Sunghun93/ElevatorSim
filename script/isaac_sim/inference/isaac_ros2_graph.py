@@ -38,7 +38,7 @@ def build_action_subscribe_graph(graph_prim, stage, articulation_root, command_t
     """OnPlaybackTick → ROS2SubscribeJointState(command_topic) → IsaacArticulationController.
 
     메시지 jointNames 만 구동(나머지 DOF 는 현재 타겟 유지). teleop·추론 공유 액션 경로."""
-    og.Controller.edit(
+    graph, _, _, _ = og.Controller.edit(
         {"graph_path": graph_prim, "evaluator_name": "execution"},
         {
             og.Controller.Keys.CREATE_NODES: [
@@ -63,6 +63,7 @@ def build_action_subscribe_graph(graph_prim, stage, articulation_root, command_t
     )
     set_targets(prim=stage.GetPrimAtPath(f"{graph_prim}/ArticulationController"),
                 attribute="inputs:targetPrim", target_prim_paths=[articulation_root])
+    return graph
 
 
 def build_jointstate_publish_graph(graph_prim, stage, articulation_root, topic, domain_id):
