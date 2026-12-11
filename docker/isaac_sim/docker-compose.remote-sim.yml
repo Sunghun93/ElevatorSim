@@ -1,0 +1,6 @@
+# Auto-launches Isaac Sim in headless mode with WebRTC streaming.
+# Combine with: docker-compose.yml + docker-compose.remote.yml + this file.
+services:
+  isaac-sim:
+    entrypoint: /isaac-sim/runheadless.sh
+    command: --enable isaacsim.code_editor.vscode

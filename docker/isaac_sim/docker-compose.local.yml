@@ -1,0 +1,23 @@
+# Local environment override: X11 / XWayland on the host workstation.
+# Provides display access; entrypoint stays idle so users can launch isaac-sim
+# or isaac-lab scripts manually from inside the container.
+# Prerequisite (host): xhost +local:root
+services:
+  isaac-sim:
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      # Container runs as uid 1000 (see base compose) → can't read /root/...
+      # Put XAUTHORITY in /tmp where uid 1000 has access.
+      - XAUTHORITY=/tmp/.Xauthority
+      - QT_X11_NO_MITSHM=1
+      - __NV_PRIME_RENDER_OFFLOAD=1
+      - __GLX_VENDOR_LIBRARY_NAME=nvidia
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY:-$HOME/.Xauthority}:/tmp/.Xauthority:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu, graphics, display]

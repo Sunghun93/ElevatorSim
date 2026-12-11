@@ -1,0 +1,18 @@
+# Remote environment override: prepares WebRTC streaming on a headless server.
+# Entrypoint stays idle so users can launch isaac-sim or isaac-lab scripts
+# manually; LIVESTREAM is pre-set so any sim started inside will stream.
+services:
+  isaac-sim:
+    environment:
+      - LIVESTREAM=2
+      - ISAACSIM_HOST=0.0.0.0
+      # Override on multi-GPU servers if needed (e.g. NVIDIA_VISIBLE_DEVICES=6)
+      - NVIDIA_VISIBLE_DEVICES=all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    # Pin to specific cores on multi-socket servers (uncomment as needed)
+    # cpuset: "64-127"
