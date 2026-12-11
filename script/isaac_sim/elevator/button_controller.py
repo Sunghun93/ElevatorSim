@@ -126,15 +126,6 @@ class ButtonController:
 
     # ─── Path resolution ───
 
-    def _resolve_prim(self, role: str, key: str) -> Optional[str]:
-        if role == self.ROLE_HALL_UP:
-            return self._hall_buttons.get((key, "up"))
-        if role == self.ROLE_HALL_DOWN:
-            return self._hall_buttons.get((key, "down"))
-        if role == self.ROLE_CABIN:
-            return self._cabin_buttons.get(key)
-        return None
-
     def symbol_target_path(self, btn_prim_path: str) -> Optional[str]:
         """LED 기호 머티리얼을 바인딩할 대상 경로.
         우선순위: body 윗면 GeomSubset(<body>/symbol, A2) → 구 symbol_decal(fallback)
@@ -145,48 +136,37 @@ class ButtonController:
             if self.stage.GetPrimAtPath(subset).IsValid():
                 return subset
         # 구 자산: symbol_decal
-        legacy = self.decal_path(btn_prim_path)
-        return legacy
+        return self.decal_path(btn_prim_path)
+
+    def _find_button_child(self, button_path, names, fallback=None) -> Optional[str]:
+        """Prefer a direct child, then search inside older nested asset wrappers."""
+        from pxr import Usd
+
+        button = self.stage.GetPrimAtPath(button_path)
+        if not button.IsValid():
+            return None
+        for child in button.GetChildren():
+            if child.GetName() in names:
+                return str(child.GetPath())
+        for descendant in Usd.PrimRange(button):
+            if descendant != button and descendant.GetName() in names:
+                return str(descendant.GetPath())
+        return fallback
 
     def decal_path(self, btn_prim_path: str) -> Optional[str]:
-        """버튼 prim 아래에서 decal 자식 찾기. snake_case + 옛 PascalCase 호환."""
-        from pxr import Usd
-        btn_prim = self.stage.GetPrimAtPath(btn_prim_path)
-        if not btn_prim.IsValid():
-            return None
-        # 1) 직속 자식: symbol_decal 또는 옛 SymbolDecal
-        for child in btn_prim.GetChildren():
-            if child.GetName() in ("symbol_decal", "SymbolDecal"):
-                return str(child.GetPath())
-        # 2) 재귀 자손: 동일 이름 찾기
-        for descendant in Usd.PrimRange(btn_prim):
-            if descendant == btn_prim:
-                continue
-            if descendant.GetName() in ("symbol_decal", "SymbolDecal"):
-                return str(descendant.GetPath())
-        # 3) fallback: 버튼 prim 자체 (Mesh 자손 전체에 바인딩될 수 있도록)
-        return btn_prim_path
-
-    # ─── Press body resolution (B1) ───
+        """Locate a current or legacy decal, falling back to the button for material binding."""
+        return self._find_button_child(btn_prim_path, ("symbol_decal", "SymbolDecal"), btn_prim_path)
 
     def body_path(self, btn_prim_path: str) -> Optional[str]:
-        """버튼 prim 아래에서 눌리는 'body' 자식 mesh 경로. decal_path 와 동일한 탐색 전략.
-        make_*_button.py 가 `<button>/body` 로 생성. 조립 시 Xform wrapper 가 끼어도 재귀로 탐색."""
-        from pxr import Usd
-        btn_prim = self.stage.GetPrimAtPath(btn_prim_path)
-        if not btn_prim.IsValid():
-            return None
-        # 1) 직속 자식 'body'
-        for child in btn_prim.GetChildren():
-            if child.GetName() == "body":
-                return str(child.GetPath())
-        # 2) 재귀 자손에서 'body'
-        for descendant in Usd.PrimRange(btn_prim):
-            if descendant == btn_prim:
-                continue
-            if descendant.GetName() == "body":
-                return str(descendant.GetPath())
-        return None
+        """Locate the moving body mesh of a registered button."""
+        return self._find_button_child(btn_prim_path, ("body",))
+
+    def _registered_buttons(self):
+        for (floor, direction), prim_path in self._hall_buttons.items():
+            role = self.ROLE_HALL_UP if direction == "up" else self.ROLE_HALL_DOWN
+            yield f"{role}:{floor}", prim_path
+        for key, prim_path in self._cabin_buttons.items():
+            yield f"{self.ROLE_CABIN}:{key}", prim_path
 
     def _index_button(self, button_key: str, prim_path: str):
         """단일 버튼의 body prim 을 찾아 캐시(없으면 건너뜀). 등록 시점에 증분 호출됨."""
@@ -201,11 +181,8 @@ class ButtonController:
         캐시를 강제로 다시 만들 때 호출. Returns: 캐시된 body 개수.
         """
         self._body_paths.clear()
-        for (floor, direction), prim_path in self._hall_buttons.items():
-            role = self.ROLE_HALL_UP if direction == "up" else self.ROLE_HALL_DOWN
-            self._index_button(f"{role}:{floor}", prim_path)
-        for key, prim_path in self._cabin_buttons.items():
-            self._index_button(f"{self.ROLE_CABIN}:{key}", prim_path)
+        for button_key, prim_path in self._registered_buttons():
+            self._index_button(button_key, prim_path)
         return len(self._body_paths)
 
     def body_path_for(self, role: str, key: str) -> Optional[str]:
@@ -582,12 +559,7 @@ class ButtonController:
         import os
         preserve = getattr(self.cfg, 'preserve_source_appearance', False)
         self._prepare_hall_led_styles()
-        targets = []
-        for (floor, direction), prim_path in self._hall_buttons.items():
-            role = self.ROLE_HALL_UP if direction == "up" else self.ROLE_HALL_DOWN
-            targets.append((f"{role}:{floor}", prim_path))
-        for key, prim_path in self._cabin_buttons.items():
-            targets.append((f"{self.ROLE_CABIN}:{key}", prim_path))
+        targets = list(self._registered_buttons())
 
         bound = 0
         for button_key, prim_path in targets:

@@ -2,7 +2,7 @@
 import math
 from pathlib import Path
 from pxr import Gf, Sdf, Usd, UsdGeom, UsdShade
-from material_factory import make_button_led_material
+from material_factory import make_button_led_material, make_uv_texture
 
 
 def _rounded_rectangle(coords, x0, x1, z0, z1):
@@ -107,16 +107,11 @@ class ButtonAppearance:
         # This adapter owns its base/emission pair. The factory also provides a
         # separate BaseTex for generic LEDs, which must not replace this base.
         shader.GetInput('diffuseColor').ConnectToSource(self.base.ConnectableAPI(), 'rgb')
-        self.emission = UsdShade.Shader.Define(stage, material_path+'/Emission')
-        self.emission.CreateIdAttr('UsdUVTexture')
-        for name in ('wrapS','wrapT'):
-            self.emission.CreateInput(name, Sdf.ValueTypeNames.Token).Set('clamp')
+        self.emission = make_uv_texture(stage, material_path+'/Emission')
         uv = UsdShade.Shader.Get(stage, material_path+'/UVXform')
         self.emission.CreateInput('st', Sdf.ValueTypeNames.Float2).ConnectToSource(uv.ConnectableAPI(),'result')
-        self.emission.CreateInput('file', Sdf.ValueTypeNames.Asset)
         self.emission.CreateInput('sourceColorSpace', Sdf.ValueTypeNames.Token).Set('raw')
         self.emission.CreateInput('scale', Sdf.ValueTypeNames.Float4).Set(Gf.Vec4f(0))
-        self.emission.CreateOutput('rgb', Sdf.ValueTypeNames.Float3)
         shader.GetInput('emissiveColor').ConnectToSource(self.emission.ConnectableAPI(),'rgb')
         self.metallic = shader.CreateInput('metallic', Sdf.ValueTypeNames.Float)
         self.roughness = shader.CreateInput('roughness', Sdf.ValueTypeNames.Float)
