@@ -1,0 +1,25 @@
+# Dimensions in metres. Brightness is a renderer setting, NOT measured lux.
+lighting:
+  intensity: 5000.0       # Total normalized intensity per fixture; split across emitters
+  exposure: 0.0
+  color: [1.0, 1.0, 1.0]
+  enable_color_temperature: true
+  color_temperature: 4000.0
+  emissive_intensity: 5000.0 # Visible diffuser; separate from UsdLux intensity
+fixtures:
+  round_downlight:
+    width: 0.16
+    length: 0.16
+    depth: 0.035
+  square_panel:
+    width: 0.60
+    length: 0.60
+    depth: 0.025
+  linear_bar:
+    width: 1.20
+    length: 0.06
+    depth: 0.04
+  twin_tube:
+    width: 1.20
+    length: 0.18
+    depth: 0.06

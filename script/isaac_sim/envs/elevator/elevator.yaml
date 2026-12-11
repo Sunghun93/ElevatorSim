@@ -1,0 +1,696 @@
+# ============================================================
+# Elevator spec
+#
+# This is the active spec consumed by build_elevator.py.
+#   - `output_root` : 이 elevator 한 set이 들어갈 출력 디렉토리 자체 (끝 폴더까지 지정)
+#   - `name`        : 최상위 USD 파일 이름 (확장자 제외) → <name>.usda
+# 결과: <output_root>/<name>.usda + 컴포넌트 USD 서브디렉토리 + <name>_spec.yaml
+#
+# To build a different site, either edit `name:` + `output_root:` + selection in
+# place, or point build_elevator.py at an alternate yaml via `--spec PATH`.
+#
+# Variant catalog: see envs/elevator/COMPONENT_VARIANTS.md.
+# ============================================================
+
+# ─── Output settings ───
+# 이 elevator의 출력 디렉토리 (절대경로, 컨테이너 내부 경로). 끝 폴더까지 지정.
+output_root: /workspace/frontier_simulation/source/isaac_sim/assets/elevator/yangcheongu_office
+# 최상위 USD 파일 이름 (확장자 제외). <name>.usda 로 생성됨
+name: yangcheongu_office
+
+# ─── Building / scene settings (자주 바꾸는 값) ───
+building:
+  # 이 건물의 전체 층 목록 (아래→위 순서). control_panel COP 버튼 라벨의 단일 출처.
+  # 영문 층은 대문자(P, B1), 숫자 층은 따옴표로 문자열화 권장.
+  floors: ['B1', '1', '2', '3', '4', '5', '6', '7']
+  # 이 자산이 표현(빌드)할 층 — instance prim 이름에 삽입 (예: floor_1_up_btn).
+  # int 또는 string; 영어 층은 대문자(P, B1).
+  build_floor: 1
+  # ─ 높이 모델 (cabin 이동·인디케이터 위치 동기; 균일 spacing) ─
+  # height(f) = base_z + floor_spacing * (idx(f) - idx(ref_floor))
+  # 런타임 컨트롤러가 USD 옆 _spec.yaml 에서 읽음 (asset_registry 경유).
+  floor_spacing: 4   # 층간 높이(m, 균일)
+  base_z: 0.0          # ref_floor 의 Z(m)
+  ref_floor: '1'       # base_z 기준 층 (floors 안에 존재해야 함)
+
+# ============================================================
+# User-facing variant selection
+# 구조/컴포넌트 선택은 `~`(yaml null) 또는 `none`으로 skip 가능.
+# 예외: panel.call_panel은 모양만 선택하며 별도 skip은 지원하지 않음.
+# Sanity rule: `wall`과 `cabin` 둘 다 skip이면 빌드 실패.
+# Auto-derived: panel.call_panel은 wall 존재 시, panel.control_panel은 cabin 존재 시.
+# ============================================================
+selection:
+  wall: basic
+  door: center
+  cabin: center
+  panel:
+    # 외부 호출 패널의 판 모양. 버튼 모양(selection.button.hall)과 별개.
+    # rectangle(기본) | circle. 생략 시 구형 shape 호환 입력 또는 rectangle.
+    call_panel: rectangle
+  button:
+    hall: circle
+    cabin:
+      # cabin 버튼의 기본 shape. key별 예외는 overrides에서만 지정.
+      default: circle
+      # Haneda Royal Park COP: 4·5층만 가로형 rectangle, 나머지는 square.
+      # overrides:
+      #   open: square
+      #   close: square
+
+  indicator:
+    hall: {type: horizontal, screen: [number, direction] }
+    cabin:
+      - { type: horizontal, screen: number}
+      - { type: vertical, screen: [number, direction] }
+  hall_lantern:
+    # shape: rectangle | circle
+    # shape: rectangle
+    # layout: integrated | surface | single
+    # layout: surface
+    # integrated/surface는 both, single은 up 또는 down
+    # direction: both
+  # hall_lantern_color: { up: green, down: red }
+  cabin_components:
+    - { type: handrail, variant: back }
+    - { type: handrail, variant: side_left }
+    - { type: handrail, variant: side_right }
+    - { type: mirror,   variant: main }
+    # - { type: info_board, variant: default }
+    - { type: inside_rect_light, variant: ceiling_main }
+
+# 구조 치수 schema. wall/door/cabin/hall 배치가 아래 geometry를 단일 출처로 사용한다.
+schema_version: 2
+
+# ─── Shared structural geometry ───
+geometry:
+  wall:
+    width: 6.0
+    height: 4.0
+    thickness: 0.35
+  doorway:
+    # wall opening, selected door panel span, cabin opening의 공통 유효 치수
+    width: 1.4
+    height: 2.5
+  hall_floor:
+    width: 2.0
+    depth: 3.0
+    thickness: 0.1
+  cabin:
+    width: 2.0
+    depth: 2.5
+    height: 3
+    wall_thickness: 0.01
+    front_offset: 0.06
+    # 닫힌 층 문 뒤끝과 캐빈 천장/문 앞끝 사이 운행 여유(m).
+    shaft_clearance: 0.005
+
+# ============================================================
+# ▼ Absorbed component parameters (config.yaml + extracted constants)
+# ============================================================
+
+# ─── BUTTON ───
+button:
+  # 모든 버튼 variant 공통 파라미터
+  common:
+    # 패널 벽면과 bezel 뒷면 사이 간격 (m). button 내부 geometry 상수 — 변경 비권장
+    wall_gap: 0.005
+    # 버튼을 panel hole 안쪽으로 추가로 밀어넣는 깊이 (m).
+    # 0 = bezel 뒷면이 panel 앞면과 정확히 같은 평면 (flush, 기본).
+    # 값을 키우면 모든 variant가 동일하게 hole 안쪽으로 들어감 — 단일 knob.
+    # 예: 0.003 (3mm 더 들어감), 0.005 (5mm). panel_depth(0.025)보다 작아야 안전.
+    panel_recess: 0.003
+
+    # ─ [예약/미구현] 버튼 누름 물리 (VLA force readout 용) ─
+    # 버튼 body 를 PrismaticJoint+DriveAPI 로 물리화할 때 사용(make_*_button.py → apply_press_physics).
+    #   press_depth     = 버튼 최대 눌림 이동량(스토퍼, m)
+    #   press_stiffness = 복원 스프링 강성(N/m) → 변위×강성 = 버튼이 받는 힘(N)
+    # LED on(=press 인식)은 변위가 press_depth×press_threshold_ratio(0.7) 일 때 → 그 시점 힘 =
+    # press_stiffness × press_depth × 0.7 = 4000 × 0.002 × 0.7 ≈ 5.6 N (실측 push-pull gauge 5~6 N 일치).
+    press_depth: 0.002
+    press_stiffness: 4000.0
+
+  # 원형 본체 + 사각 bezel + 원형 hole
+  circle:
+    # 출력 USD 파일명
+    filename: circle_btn.usda
+    # USD 내부 defaultPrim 이름
+    prim_name: circle_btn
+    # bezel: 사각 외곽 + 원형 hole
+    bezel:
+      # 사각 외곽 가로 (m)
+      outer_w: 0.050
+      # 사각 외곽 세로 (m)
+      outer_h: 0.050
+      # 안쪽 원형 구멍 반지름 (m). outer_w/h의 절반보다 작아야 함
+      inner_r: 0.0205
+      # bezel 자체 두께 (m, Y 방향)
+      depth: 0.003
+      # 사각 외곽의 모서리 둥글기 반지름 (m, 0이면 직각)
+      corner_r: 0.0
+    # body: bezel hole을 관통하는 본체
+    body:
+      # 원기둥 반지름 (m). bezel.inner_r보다 작아야 함
+      radius: 0.02
+      # 원기둥 두께 (m, Y 방향)
+      height: 0.01
+
+  # 타원 본체 + 사각 bezel + 타원 hole (데칼 없음)
+  ellipse:
+    filename: ellipse_btn.usda
+    prim_name: ellipse_btn
+    body:
+      # 타원 가로 (m, 단직경)
+      width: 0.025
+      # 타원 세로 (m, 장직경)
+      height_z: 0.04
+      # 본체 두께 (m)
+      depth: 0.01
+    bezel:
+      # 사각 외곽 가로 (m)
+      outer_w: 0.031
+      # 사각 외곽 세로 (m)
+      outer_h: 0.046
+      # 안쪽 타원 구멍 가로 (m, body.width + 약간의 여유)
+      inner_w: 0.026
+      # 안쪽 타원 구멍 세로 (m, body.height_z + 약간의 여유)
+      inner_h: 0.041
+      # bezel 두께 (m)
+      depth: 0.003
+
+  # 직사각 본체 + 사각 bezel + 직사각 hole
+  rectangle:
+    filename: rectangle_btn.usda
+    prim_name: rectangle_btn
+    body:
+      # Haneda 4·5층: square 외곽(50mm)의 약 3배 폭. 사진 비율 기반 provisional 값.
+      width: 0.07
+      # square body와 같은 높이
+      height: 0.04
+      # square와 동일한 돌출/깊은 보어 계약
+      depth: 0.013
+      # 본체 모서리 둥글기 반지름 (m)
+      corner_r: 0.004
+    bezel:
+      # 직사각 외곽 X/Z (m). 기존 outer_size 단일값도 builder가 legacy 지원.
+      outer_w: 0.075
+      outer_h: 0.05
+      # 안쪽 직사각 구멍 가로 (m, body.width보다 약간 큼)
+      inner_w: 0.0705
+      # 안쪽 직사각 구멍 세로 (m, body.height보다 약간 큼)
+      inner_h: 0.0405
+      # square와 동일한 깊은 보어 — off-center 누름 회전 억제
+      depth: 0.009
+      # bezel 외곽 모서리 둥글기 (m, 0이면 직각)
+      corner_r: 0.0
+
+  # 정사각 본체 + 사각 bezel + 정사각 hole
+  square:
+    filename: square_btn.usda
+    prim_name: square_btn
+    body:
+      # 본체 한 변 길이 (m, 정사각)
+      size: 0.04
+      # 본체 두께 (m, Y). 0.013 으로 늘려 bezel(9mm 보어)에 깊이 물리고도 앞으로 ~2mm 돌출 유지
+      # (누를 면 확보). 돌출 = (body.depth − bezel.depth)/2.
+      depth: 0.013
+      # 본체 모서리 둥글기 반지름 (m)
+      corner_r: 0.0
+    bezel:
+      # 사각 외곽 한 변 (m, 정사각). inner_size보다 커야 함
+      outer_size: 0.050
+      # 안쪽 정사각 구멍 한 변 (m, body.size=0.04 보다 약간 큼).
+      # 로봇 누름 회전 억제: 0.041(0.5mm/측)→0.0405(0.25mm/측)로 좁혀 틸트/스핀 각도↓.
+      # friction=0 이라 좁혀도 −Y 슬라이드는 자유(측벽 법선⊥슬라이드, 마찰 0).
+      inner_size: 0.0405
+      # bezel 두께 (m, Y = 보어 길이). 얕으면(3mm) body(13mm)와 짧은 보어라 틸트 ~19° 허용 →
+      # 로봇 누름 시 "휘리릭". 9mm 로 깊여 긴 보어(피스톤-인-실린더)로 틸트를 기하 봉쇄(~3°).
+      # 누름(−Y)은 보어 관통 슬라이드라 무영향; 이동량은 press_joint 한계(2mm)가 정함.
+      depth: 0.009
+      # bezel 외곽 모서리 둥글기 (m, 0이면 직각)
+      corner_r: 0.0
+
+# ─── DOOR ───
+door:
+  # 모든 도어 variant 공통 (단, two_side가 일부 키를 override 가능)
+  common:
+    # 도어 패널 두께 (m)
+    thickness: 0.05
+
+  # 중앙개폐: 좌·우 패널이 동시에 양 옆으로 열림
+  center:
+    filename: center_opening_door.usda
+    prim_name: center_opening_door
+
+  # 편측개폐: 단일 패널이 한쪽으로 열림
+  single_side:
+    filename: side_opening_door.usda
+    prim_name: side_opening_door
+
+  # 텔레스코픽 2단: 앞/뒤 패널이 같이 열림 (화물용)
+  two_side:
+    filename: two_speed_side_door.usda
+    prim_name: two_speed_side_door
+    # 본 variant 전용 패널 두께 override (m, common.thickness=0.05보다 얇음)
+    thickness: 0.04
+    # doorway 폭을 front/rear panel로 나누는 비율(합=1)
+    panel_width_ratios: {front: 0.5, rear: 0.5}
+    # 앞/뒤 패널 사이 Y 방향 간격 (m)
+    panel_gap: 0.01
+
+# ─── WALL ───
+wall:
+  # 기본 hall 외벽: 표준 1층 높이 + 도어 개구부
+  basic:
+    filename: exterior_wall.usda
+    prim_name: exterior_wall
+
+# ─── CABIN ───
+cabin:
+  # 중앙개폐 도어용 캐빈
+  center:
+    filename: center_opening_cabin.usda
+    prim_name: center_opening_cabin
+
+  # 편측개폐 도어용 캐빈
+  side:
+    filename: side_opening_cabin.usda
+    prim_name: side_opening_cabin
+
+  # 텔레스코픽 2단 도어용 캐빈 (화물/병원용 대형)
+  two_speed:
+    filename: two_speed_cabin.usda
+    prim_name: two_speed_cabin
+
+  # 캐빈 내부 면(바닥/벽/천장) 머티리얼
+  materials:
+    # 바닥 머티리얼
+    floor:
+      # 베이스 컬러 RGB (각 0~1)
+      diffuse: [0.25, 0.25, 0.25]
+      # 표면 거칠기 (0=거울처럼 매끄러움, 1=완전 무광)
+      roughness: 0.7
+      # 금속성 (0=비금속, 1=금속)
+      metallic: 0.0
+    # 벽 머티리얼
+    wall:
+      diffuse: [0.7, 0.7, 0.7]
+      roughness: 0.3
+      metallic: 0.8
+    # 천장 머티리얼
+    ceiling:
+      diffuse: [0.9, 0.9, 0.9]
+      roughness: 0.5
+      metallic: 0.0
+
+# ─── CABIN_COMPONENT (variants registry pattern, multi-instance) ───
+# defaults: 모든 variants에 자동 상속 / variants: 인스턴스별 override
+cabin_component:
+  # 손잡이
+  handrail:
+    defaults:
+      # 손잡이 바 직경 (m)
+      bar_w: 0.035
+      # 벽면 ~ 바 중심 거리 (m)
+      standoff: 0.05
+      # 브래킷(받침) 직경 (m)
+      bracket_w: 0.020
+      # 바 끝에서 가장 가까운 브래킷까지 거리 (m)
+      bracket_inset: 0.05
+      # 손잡이 머티리얼 (금속 광택)
+      material:
+        diffuse: [0.75, 0.75, 0.75]
+        roughness: 0.2
+        metallic: 1.0
+    variants:
+      # 뒷벽 부착용 (긴 형태, 브래킷 3개)
+      back:
+        filename: handrail_back.usda
+        prim_name: handrail_back
+        # 바 전체 길이 (m)
+        length: 1.5
+        # 브래킷 개수
+        bracket_count: 3
+      # 좌측벽 부착용 (짧은 형태, 브래킷 2개)
+      side_left:
+        filename: handrail_side_left.usda
+        prim_name: handrail_side_left
+        length: 1.0
+        bracket_count: 2
+      # 우측벽 부착용
+      side_right:
+        filename: handrail_side_right.usda
+        prim_name: handrail_side_right
+        length: 1.0
+        bracket_count: 2
+
+  # 거울
+  mirror:
+    defaults:
+      # 거울 두께 (m)
+      thickness: 0.005
+      # 거울 머티리얼 (반사도 높음)
+      material:
+        diffuse: [0.95, 0.95, 0.95]
+        roughness: 0.02
+        metallic: 1.0
+    variants:
+      # 메인 거울 (뒷벽 중앙)
+      main:
+        filename: mirror_main.usda
+        prim_name: mirror_main
+        # 거울 가로 (m)
+        width: 1.6
+        # 거울 세로 (m)
+        height: 1.05
+
+  # 안내판 (층 안내, 안전 표지 등)
+  info_board:
+    defaults:
+      # 안내판 두께 (m)
+      thickness: 0.003
+      # 안내판 머티리얼 (어두운 무광)
+      material:
+        diffuse: [0.1, 0.1, 0.12]
+        roughness: 0.8
+        metallic: 0.0
+    variants:
+      default:
+        filename: info_board.usda
+        prim_name: info_board
+        # 안내판 가로 (m)
+        width: 0.3
+        # 안내판 세로 (m)
+        height: 0.2
+
+  # 직사각 천장 조명
+  inside_rect_light:
+    defaults:
+      # 천장 매립 깊이 (m)
+      depth: 0.002
+      # 빛 색상 RGB (따뜻한 백색)
+      color: [1.0, 0.95, 0.9]
+      # 광원 강도 (cd/m²)
+      intensity: 5000
+      # 노출 보정 (intensity × 2^exposure)
+      exposure: 5.0
+      # 그림자 생성 여부
+      enable_shadow: true
+    variants:
+      # 천장 메인 조명
+      ceiling_main:
+        filename: inside_long_light.usda
+        prim_name: inside_rect_light
+        # 패널 폭 (m)
+        width: 0.3
+        # 패널 길이  (m)
+        length: 0.3
+
+  # 원형 천장 조명
+  inside_circle_light:
+    defaults:
+      depth: 0.002
+      # 원형 분할 segments 수 (큰 값 = 부드러움, 작은 값 = 다각형)
+      segments: 32
+      color: [1.0, 0.95, 0.9]
+      intensity: 5000
+      exposure: 0.0
+      enable_shadow: true
+    variants:
+      # 천장 보조 조명
+      ceiling_small:
+        filename: inside_circle_light.usda
+        prim_name: inside_circle_light
+        # 원형 조명 반지름 (m)
+        radius: 0.1
+
+# ─── HALL_LANTERN ───
+hall_lantern:
+  # 모든 hall_lantern variant 공통
+  common:
+    # 뒷판 두께 (m, 벽 부착면)
+    backplate_thickness: 0.003
+    # selection.hall_lantern_color가 없을 때 사용할 Up 색상 키
+    default_up_color: green
+    # selection.hall_lantern_color가 없을 때 사용할 Down 색상 키
+    default_down_color: red
+
+  # 통합 프레임 (Up/Down 렌즈 세로 일체형)
+  integrated:
+    filename: integrated_lantern.usda
+    # 프레임 외곽 가로 (m)
+    frame_w: 0.10
+    # 프레임 외곽 세로 (m)
+    frame_h: 0.40
+    # 프레임 돌출 깊이 (m, 벽에서 튀어나오는 거리)
+    frame_depth: 0.05
+    # 렌즈 폭 (m, ADA 최소 64mm 권장)
+    lens_w: 0.07
+    # Up + Down 합한 렌즈 영역 총 높이 (m)
+    lens_total_h: 0.34
+    # Up/Down 사이 구분선 두께 (m)
+    lens_divider: 0.006
+
+  # 돌출형 (프레임 없이 BackPlate 위로 렌즈만 돌출)
+  surface:
+    filename: surface_lantern.usda
+    # 부착판 폭 (m)
+    backplate_w: 0.10
+    # 부착판 세로 (m)
+    backplate_h: 0.40
+    # 렌즈 폭 (m)
+    lens_w: 0.07
+    # 단일 렌즈 높이 (m, Up과 Down 각각)
+    lens_h: 0.17
+    # 렌즈 돌출 깊이 (m)
+    lens_depth: 0.05
+    # Up과 Down 사이 간격 (m)
+    lens_gap: 0.01
+
+  # 사각 단독 (Up 또는 Down 1개만)
+  rect_single:
+    filename: rect_single_lantern.usda
+    frame_w: 0.10
+    # 외곽 세로 (m, 단일 렌즈용 짧은 프레임)
+    frame_h: 0.12
+    frame_depth: 0.05
+    lens_w: 0.07
+    # 단일 렌즈 높이 (m)
+    lens_h: 0.08
+
+  # 정사각 프레임 + 원형 렌즈
+  circle_single:
+    filename: circle_single_lantern.usda
+    frame_w: 0.10
+    # 외곽 세로 (m, 정사각이라 frame_w와 동일 권장)
+    frame_h: 0.10
+    frame_depth: 0.05
+    # 원형 렌즈 반지름 (m)
+    lens_radius: 0.035
+    # 원형 분할 segments 수
+    lens_segments: 32
+
+  # 통합 프레임 + Up/Down 원형 렌즈
+  circle_integrated:
+    filename: circle_integrated_lantern.usda
+    frame_w: 0.10
+    frame_h: 0.20
+    frame_depth: 0.05
+    lens_radius: 0.035
+    # 두 렌즈 외곽 사이 간격 (m)
+    lens_gap: 0.02
+    lens_segments: 32
+
+  # 프레임 없이 BackPlate 위로 Up/Down 원형 렌즈만 돌출
+  circle_surface:
+    filename: circle_surface_lantern.usda
+    backplate_w: 0.10
+    backplate_h: 0.20
+    lens_radius: 0.035
+    lens_depth: 0.05
+    # 두 렌즈 외곽 사이 간격 (m)
+    lens_gap: 0.02
+    lens_segments: 32
+
+  # 색상 옵션 카탈로그 (selection.hall_lantern_color.up/down이 이 키 중 하나를 가리킴)
+  color_options:
+    # 표준 Up 색상
+    green:  [0.0, 0.8, 0.0]
+    # 표준 Down 색상
+    red:    [0.8, 0.0, 0.0]
+    # 모던 디자인용
+    white:  [1.0, 1.0, 1.0]
+    # 앰버 통합
+    orange: [1.0, 0.55, 0.0]
+    # 가시성 강조
+    yellow: [1.0, 0.85, 0.0]
+    # 비표준/디자인 변종
+    blue:   [0.0, 0.3, 1.0]
+
+  # 자주 쓰는 Up/Down 색상 조합 카탈로그 (참고용; 빌더는 selection 값만 사용)
+  color_combinations:
+    - { up: green,  down: red }
+    - { up: white,  down: white }
+    - { up: white,  down: red }
+    - { up: orange, down: orange }
+    - { up: yellow, down: red }
+    - { up: blue,   down: blue }
+    - { up: red,    down: red }
+
+# ─── INDICATOR ───
+indicator:
+  # 본 섹션 모든 치수의 단위 (mm). 빌더가 내부에서 m로 변환
+  units: mm
+
+  # 도어 위 가로형 인디케이터
+  horizontal:
+    description: "문 위 가로형 인디케이터"
+    # 프레임 외곽 가로 (mm)
+    frame_width: 700
+    # 프레임 외곽 세로 (mm)
+    frame_height: 100
+    # 프레임 돌출 깊이 (mm, 벽에서 튀어나오는 거리)
+    frame_depth: 15
+    # 프레임 테두리 두께 (mm)
+    frame_thickness: 5
+    # 프레임 안쪽에서 스크린까지 여백 (mm)
+    screen_margin: 3
+    # 스크린이 프레임 표면보다 들어간 깊이 (mm)
+    screen_recess: 1
+    # USD 파일명 (이 variant는 'output_file' 키 사용, 다른 컴포넌트의 'filename'과 동일 의미)
+    output_file: horizontal_indicator.usda
+    prim_name: horizontal_indicator
+
+  # 외부 패널 통합 세로형
+  vertical:
+    description: "외부 패널 통합 세로형 인디케이터"
+    frame_width: 100
+    frame_height: 200
+    frame_depth: 15
+    frame_thickness: 5
+    screen_margin: 3
+    screen_recess: 1
+    output_file: vertical_indicator.usda
+    prim_name: vertical_indicator
+
+  # 내부 패널 위 사각형
+  square:
+    description: "내부 패널 위 사각형 인디케이터"
+    frame_width: 150
+    frame_height: 150
+    frame_depth: 15
+    frame_thickness: 5
+    screen_margin: 3
+    screen_recess: 1
+    output_file: square_indicator.usda
+    prim_name: square_indicator
+
+  # 대형 LCD 멀티미디어
+  lcd_large:
+    description: "대형 LCD 멀티미디어 디스플레이"
+    frame_width: 400
+    frame_height: 300
+    frame_depth: 20
+    frame_thickness: 8
+    screen_margin: 5
+    screen_recess: 2
+    output_file: lcd_large_indicator.usda
+    prim_name: lcd_large_indicator
+
+# ─── PANEL ───
+panel:
+  # hall 콜 패널 (외부, 상행/하행 버튼)
+  call_panel:
+    filename: call_panel.usda
+    prim_name: call_panel
+    # 외곽 형상은 selection.panel.call_panel에서 선택한다 (여기에 shape를 중복 작성하지 않음).
+    # circle은 현재 hall circle 버튼 또는 버튼 skip 조합 지원.
+    # 예: selection.panel.call_panel: circle, width: 0.24, height: 0.24, depth: 0.015,
+    #     hole.margin_top: 0.08, hole.spacing: 0.08 → 위/아래 ±0.04 m.
+    # circle에서는 width == height == 지름. depth는 높이(Z)가 아닌 두께(Y).
+    # 이 YAML의 현재 출력 대상은 양천구청. IBK만 변경할 때는 --spec으로 IBK spec 지정.
+    # 패널 폭 (m)
+    width: 0.15
+    # 패널 세로 (m)
+    height: 0.3
+    # 패널 두께 (m, Y 방향)
+    depth: 0.025
+    # 버튼 구멍 사양
+    hole:
+      # 구멍 폭 (m)
+      width: 0.05
+      # 구멍 세로 (m)
+      height: 0.05
+      # 패널 상단에서 첫 구멍 중심까지 거리 (m)
+      margin_top: 0.045
+      # 두 구멍 중심 사이 세로 간격 (m)
+      spacing: 0.08
+
+  # 캐빈 내부 제어 패널 (COP, 층수/open/close/emergency)
+  control_panel:
+    filename: control_panel.usda
+    prim_name: control_panel
+    # 패널 두께 (m, Y 방향)
+    panel_depth: 0.025
+    # 좌우 여백 (m)
+    margin_side: 0.01
+    # 상단 여백 (m)
+    margin_top: 0.03
+    # 하단 여백 (m)
+    margin_bottom: 0.03
+    # 뒷판 두께 (m)
+    backplate_t: 0.002
+    # cabin 전면 우측 부착 구간 양끝에서 확보할 여유 (m)
+    cabin_mount_clearance: 0.01
+    # 버튼 구멍 한 변 (m, 정사각)
+    hole_size: 0.05
+    # 가로 방향 구멍 간격 (m, 중심~중심)
+    hole_spacing_x: 0.06
+    # 세로 방향 구멍 간격 (m, 중심~중심)
+    hole_spacing_z: 0.06
+    # open/close 행과 floors 행 사이 추가 세로 간격 (m)
+    gap_bottom: 0.07
+    # floors 행과 emergency 행 사이 추가 세로 간격 (m)
+    gap_top: 0.05
+    # 층수 버튼 열 수 (1~4). floors 만 이 값으로 행 분할되고 bottom/top 버튼은 항상 단일 행.
+    # 패널 폭 = margin_side×2 + (columns−1)×hole_spacing_x + hole_size 이며, cabin 우측 전면 벽
+    # 허용폭 (cabin.width − doorway.width)/2 − cabin_mount_clearance×2 를 넘으면 빌드 실패.
+    # 현재 치수 기준: 2열 0.16 m, 3열 0.23 m, 4열 0.30 m (허용폭 0.31 m).
+    columns: 2
+    # 층수 라벨 리스트는 building.floors 에서 주입됨 (단일 출처 — 위쪽 building 섹션)
+    # 층수 행 아래에 배치할 고정 버튼 (좌→우)
+    bottom_buttons: [open, close]
+    # 층수 행 위에 배치할 고정 버튼 (좌→우)
+    top_buttons: [emergency]
+    # grid가 계산한 중심에서 특정 key만 이동. 4·5층 rectangle의 왼쪽 변을
+    # square와 맞춤: (outer_w 0.15 - square outer_size 0.05) / 2 = +0.05m.
+    # slot_overrides:
+    #   '4': { x_offset: -0.05 }
+    #   '5': { x_offset: -0.05 }
+    # 패널 머티리얼 (메탈)
+    material:
+      diffuse: [0.6, 0.6, 0.6]
+      roughness: 0.3
+      metallic: 1.0
+
+# ─── EXTERIOR LAYOUT (absorbed from assemble_exterior.py) ───
+# top assembly가 hall-side 부품을 벽에 배치할 때 사용하는 상수들
+exterior:
+  # 랜덤 시드 (panel_x/panel_z 등 위치 샘플링용; 같은 seed = 같은 결과)
+  seed: 42
+  # KS(한국 산업 표준) 안전기준
+  ks_compliance:
+    # hall 버튼의 최저 Z (m, 바닥에서)
+    button_z_min: 0.80
+    # hall 버튼의 최고 Z (m)
+    button_z_max: 1.20
+    # 도어 모서리에서 패널까지 최소 X 거리 (m)
+    door_edge_gap_min: 0.20
+    # 도어 모서리에서 패널 바깥쪽까지 허용할 최대 X 거리 (m)
+    door_edge_gap_max: 0.50
+  # hall-side stack에서 패널/인디케이터/랜턴 사이 수직 간격 (m)
+  vertical_gap: 0.05
+  # door head 위에 hall lantern을 둘 때의 최소 간격 (m)
+  hall_lantern_above_door_gap: 0.05
+  # indicator/lantern 외곽과 wall top 사이 최소 간격 (m)
+  wall_top_margin: 0.02
