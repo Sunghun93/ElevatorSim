@@ -41,21 +41,19 @@ services:
       # config is portable across machines.
       - HOME=/home/isaac
       - XDG_CACHE_HOME=/home/isaac/.cache
-      # ROS 2 / Zenoh — match frontier_robot's graph so the Isaac ROS2 bridge
-      # (system-ROS2 mode) joins it. Effective only when a ROS 2 process runs
+      # Share the ROS 2 domain and Zenoh middleware with the FFW_SG2 controllers
+      # through the Isaac ROS2 bridge. Effective only when a ROS 2 process runs
       # with /opt/ros/jazzy sourced; harmless otherwise. rmw_zenoh needs a router
       # (`ros2 run rmw_zenoh_cpp rmw_zenohd`) on the host for discovery even on a
       # single host — docker.sh `ensure_zenoh_router` now auto-starts it inside
       # this container on `start`; ZENOH_ROUTER_CHECK_ATTEMPTS=-1 makes the bridge
       # wait for it.
-      # See PLAN_ros2_controller_bridge.md §2.3/§6 + 결정 11.
       - RMW_IMPLEMENTATION=rmw_zenoh_cpp
       - ROS_DOMAIN_ID=30
       - ZENOH_ROUTER_CHECK_ATTEMPTS=-1
     volumes:
       # Source
       - ../..:/workspace/frontier_simulation
-      - ../../../frontier_description:/workspace/frontier_description
       # Collected HDF5 lives on the data disk; identical host/container path.
       - type: bind
         source: /mnt/data/elevator/HDF5

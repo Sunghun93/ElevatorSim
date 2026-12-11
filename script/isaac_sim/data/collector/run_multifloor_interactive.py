@@ -14,26 +14,19 @@ HDF5 로 수집한다.
   teleop은 건물 전체 층을 조립하고 선택한 층들을 순차 운행한 뒤 다음 호출을 받는다.
   auto/inference는 기존 에피소드 정차층만 조립하는 경로를 유지한다.
 
-⚠️ 단일 reset 모델(안정). 다중 에피소드는 키 1(리셋)로 in-place 재시작.
+기본 teleop은 FFW_SG2의 상체와 모바일 베이스를 함께 구동한다. ROS 어댑터가 리더 입력을
+collector.yaml의 teleop.leader.command_topic으로 보내고 Isaac의 LeaderRuntime이 적용한다.
+auto와 inference는 JointState 명령을 수신한다. 로봇 USD, 구성 모듈과 수집 대상은
+collector.yaml의 common.robot에서 선택한다.
 
-이 파일은 **공통 코어**(씬 조립·엘리베이터 FSM·landing·film cam·키보드 트리거)이며, 모드별 로직
-(로봇 스폰·ROS2 팔 브리지·카메라·캡처/저장/리셋)은 모드 클래스(TeleopMode/AutoMode/InferenceMode)에
-위임한다. 세 모드는 공통 기계부 `mode_utils.RobotSession` 을 **보유(합성)** 한다
-(PLAN_auto_collection §7 B1: 공통 코어 + mode 모듈, 상속→합성. 모드 구조 = utils/MODES.md).
+teleop에서는 1로 녹화를 시작하고 2로 저장하거나 3으로 폐기한다. 저장과 폐기는
+다음 녹화를 위해 씬을 리셋한다. 파일은 output_dir/<run_tag>/episode_%04d.hdf5에 생성된다.
 
-로봇 팔은 **leader teleop**(예: L100, Zenoh)로 구동된다 — L3 브리지(robot/drive_frontier_arm_ros2.py)와
-동일한 OmniGraph 를 이 씬에 붙여 `/isaac/joint_command`(JointState) 를 구독한다.
-로봇 정의(cfg_module)·USD·수집 카메라·조인트·배치는 모두 collector.yaml 의 `robot` 블록에서 선택한다
-(robot-agnostic — frontier 는 기본값, 다른 로봇은 자기 cfg_module 지정).
-데이터 수집(T5): `output_dir` 설정 시 운행을 HDF5 로 저장(수집 on/off 단일 스위치) — teleop 키
-`1`=녹화 시작 `2`=저장(+자동 리셋) `3`=폐기(+자동 리셋). 숫자키는 Isaac 뷰포트 단축키(P=Parent 등)와
-충돌 회피용. `output_dir/<building>_seed<seed>_<timestamp>/episode_%04d.hdf5`. (PLAN_data_collection.md)
-
-컨테이너 실행 (4개 터미널 중 Isaac 항):
-    # 전제: (1) host `rmw_zenohd` 라우터 (2) leader bringup (3) L3a 릴레이 가동 중.
-    # C++ ROS2 브리지가 rmw_zenoh 를 dlopen 하도록 LD_LIBRARY_PATH 필수.
-    LD_LIBRARY_PATH=/opt/ros/jazzy/lib:$LD_LIBRARY_PATH \\
-      ./isaaclab.sh -p data/collector/run_multifloor_interactive.py -- --start 1 --target 5
+실행 예시 (script/isaac_sim 기준, Zenoh 라우터와 ROS 도메인 공유):
+    # Isaac 컨테이너
+    bash data/collector/run_leader_teleop.sh sim --start 1 --target 5
+    # 실제 리더 입력 사용 시 ROS 2 환경에서 실행
+    bash data/collector/run_leader_teleop.sh bridge
 """
 import argparse
 import random
@@ -57,11 +50,11 @@ parser.add_argument("--robot-lateral", type=float, default=None,
                     help="robot.spawn.lateral override(m). 버튼 향하는 방향 기준 오른쪽 +, 왼쪽 -")
 parser.add_argument("--robot-yaw", type=float, default=None,
                     help="robot.spawn.yaw override(deg). 생략 시 config(없으면 hall 버튼 향함)")
-# ── 로봇 teleop ROS2 브리지 (L3) ──
+# ── ROS 2 관절 명령 및 통신 도메인 ──
 parser.add_argument("--command-topic", default="/isaac/joint_command",
-                    help="팔 명령 JointState 토픽 (L3a 릴레이 출력)")
+                    help="JointState 명령 토픽 (auto, inference 또는 leader 비활성 teleop)")
 parser.add_argument("--domain-id", type=int, default=30,
-                    help="ROS_DOMAIN_ID (로봇 ROS 스택과 일치; frontier_robot 기본 30)")
+                    help="ROS 2 통신 도메인 (FFW_SG2 기본 프로필: 30)")
 parser.add_argument("--no-arm-bridge", action="store_true",
                     help="ROS2 팔 브리지 비활성(팔 home 고정) — 디버그용")
 # ── 런타임 ──
@@ -303,7 +296,7 @@ def main():
         hall_geo = panel_spawn_geometry(stage, ev.buttons, start_floor)
         print(f"[panel_spawn] center={hall_geo[0]} normal={hall_geo[1]}")
 
-    # ── 모드 선택(run.mode): auto=무인 루프(ee_target/MoveIt) | teleop=leader teleop | inference=VLA 정책 추론 ──
+    # ── 모드 선택(run.mode): auto=무인 루프(Cyclo MoveL) | teleop=leader teleop | inference=VLA 정책 추론 ──
     # 세 모드는 동일 hook 인터페이스(spawn/bind_scene/after_reset/.../handle_step) — 코어는 mode 비의존.
     mode_class = {
         "auto": AutoMode,
@@ -396,8 +389,7 @@ def main():
         cabin_z_before_step = ev.cabin.current_z()
         update_film_cabin_cam(cabin_z_before_step)
 
-        # 2) 물리 step + FSM 진행. 팔은 ROS2 브리지(OmniGraph)가 구동 → 루프에서 hold 안 함
-        #    (타겟 경합 방지). --no-arm-bridge(디버그)일 때만 teleop.pre_step 이 home 고정.
+        # 2) 현재 모드의 로봇 명령을 적용하고 물리와 엘리베이터 FSM을 한 스텝 진행한다.
         teleop.pre_step()
         sim.step(render=(step % args_cli.render_every == 0))
         step += 1

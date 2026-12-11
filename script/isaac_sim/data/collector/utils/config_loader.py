@@ -73,7 +73,7 @@ class RobotSpawn:
 class MotionSpec:
     """auto.motion — cyclo_control AI-Worker MoveL 연동(런별 조정 param; auto 전용).
 
-    frontier MoveIt(ee_pose_executor) 백엔드를 **대체**. cyclo movel 컨트롤러는 QP Cartesian 서보라
+    Cyclo MoveL 컨트롤러는 QP Cartesian 서보라
     plan/execute 완료 status가 없다. Isaac은 live base pose로 world goal을 base goal로 변환하고
     ``session/request/phase/base pose/duration``을 하나의 Float64MultiArray로 보낸다.
     relay는 같은 atomic payload에서 robotis_interfaces/MoveL을 발행하고 dispatch status를
@@ -82,8 +82,7 @@ class MotionSpec:
     ``(ee_offset, ee_rotation_offset_wxyz)`` 고정변환을 합성한다(cyclo 는 도착 신호 없음).
     press 깊이는 여기 없음 — 샘플러(auto.press_sampling)가 ee_target 에 굽는다(이중화 금지).
 
-    robot-identity 필드(arm_side/goal_frame/ee_link_prim/ee_offset/movel_topic)는 _parse_motion 이
-    yaml 필수화한다(frontier 특정 기본값 silent fallback 금지 — robot-agnostic)."""
+    _parse_motion은 YAML에 arm_side, goal_frame, ee_link_prim, ee_offset, movel_topic을 요구한다."""
     # ── 접근 기하 (EE 프레임 축; 기하 기본값 — collector.yaml override) ──
     approach_axis: tuple = (0.0, 0.0, -1.0)  # EE 프레임 누름축(정면). end_effector_*_link 기준
     up_axis: tuple = (0.0, 1.0, 0.0)         # roll 고정 기준축(누름축과 ⟂). 샘플러가 버튼 수직축에 정렬
@@ -222,7 +221,7 @@ class RobotSpec:
     동적 로드한다 — mode_teleop/mode_auto 가 `cfg_symbol`(ArticulationCfg)을 복제해 usd/pos/yaw 만
     덮어쓰고, `camera_factory(prim_path)->{name:CameraCfg}` 로 카메라를 만든다. 다른 로봇은 같은 계약을
     따르는 자기 `*_cfg.py` 를 가리키면 됨(이 collector 코드는 특정 로봇 비의존).
-    cfg_module/cfg_symbol 은 **필수**(frontier 기본값 제거 — silent frontier 로드 방지).
+    cfg_module과 cfg_symbol은 필수다.
     cameras/joints 는 cfg_module 이 *정의*한 것 중 **이름으로 선택한 부분집합**(빈 목록이면 미수집)."""
     usd: str
     robot_type: str                       # converter embodiment 키(예: ffw_sg2)
@@ -325,7 +324,7 @@ class JointStatePublish:
     (5.1 노드가 subset 미지원). splitter(leader 컨테이너)가 source 에서 `joints` 를 **이름으로
     select + reorder** 해 `topic` 에 발행한다. leader 컨테이너는 cfg_module(isaaclab 의존) import 불가라
     그룹 키 참조 대신 **명시적 joint 이름 목록**을 둔다(robot_interface.yaml self-contained).
-    순서는 학습 state modality 순서(예: omy_joint1..6)와 일치해야 함."""
+    관절 순서는 정책에서 기대하는 상태 벡터 순서와 일치해야 한다."""
     topic: str                          # splitter 발행 토픽 (예: /arm/joint_states; RobotClient 구독)
     joints: list                        # source 에서 뽑을 joint 이름(순서 = 학습 순서)
     rate_hz: float = 0.0                # 선택 throttle(<=0 = source 매 메시지 passthrough)
@@ -393,7 +392,7 @@ def _parse_name_list(value) -> list:
     - block 목록(`- name` 여러 줄) → 이름 목록 그대로
     - 단일 스칼라 문자열 → [그 이름]
     - `~`/null/`none`/빈값 → [] (미수집)
-    그룹 단축(arm 등) 미지원 — 명시적 이름만 (호출측이 frontier_cfg 로 검증)."""
+    관절과 카메라는 실행 시 로봇 구성에서 사용하는 이름으로 지정한다."""
     if value is None:
         return []
     if isinstance(value, str):
@@ -442,9 +441,7 @@ def _parse_spawn_axis(value, default: Optional["SpawnAxis"]) -> Optional["SpawnA
 
 
 def _parse_robot(robot_data) -> Optional["RobotSpec"]:
-    """`robot` 블록 → RobotSpec. 블록 부재 또는 usd 없으면 None(수집 거부). cfg_module/cfg_symbol 은
-    **필수**(frontier 기본값 제거 — robot-agnostic, silent frontier 로드 방지). legacy 평면
-    `robot_usd` 키 fallback 은 폐지."""
+    """common.robot에서 RobotSpec을 읽는다. 블록 또는 USD 설정이 없으면 None을 반환한다."""
     if not robot_data:
         return None
     usd = robot_data.get("usd")
@@ -452,7 +449,7 @@ def _parse_robot(robot_data) -> Optional["RobotSpec"]:
         return None
     for required_key in ("robot_type", "cfg_module", "cfg_symbol"):
         if not str(robot_data.get(required_key, "")).strip():
-            raise ValueError(f"common.robot.{required_key} 필수(robot-agnostic — frontier 기본값 없음)")
+            raise ValueError(f"common.robot.{required_key} 필수")
     spawn_data = robot_data.get("spawn") or {}
     cameras = _parse_name_list(robot_data.get("cameras"))
     joints = _parse_name_list(robot_data.get("joints"))
@@ -525,8 +522,7 @@ def _parse_float_tuple(value, length: int, default: tuple) -> tuple:
 
 def _parse_motion(motion_data) -> Optional["MotionSpec"]:
     """`auto.motion` 블록 → MotionSpec(cyclo MoveL 연동). 블록 부재 시 None(teleop 불필요).
-    robot-identity 키(arm_side/goal_frame/ee_link_prim/ee_offset/movel_topic)는 **필수** —
-    없으면 fail-fast(frontier 기본값 silent fallback 방지). 나머지는 부분 지정 시 기본값."""
+    arm_side, goal_frame, ee_link_prim, ee_offset, movel_topic은 필수다."""
     if not motion_data:
         return None
     defaults = MotionSpec()
@@ -1161,7 +1157,7 @@ def _parse_press_sampling(ps_data) -> PressSampling:
 
 def _parse_auto(auto_data) -> Optional[AutoSpec]:
     """`auto` 블록 → AutoSpec. 블록 부재 시 None(mode!=auto 면 미사용). timeouts 는 중첩 dict.
-    `motion`(MoveIt executor 연동)도 여기서 파싱한다(auto 전용; 부재 시 None → mode_auto 가 거부)."""
+    `motion`(Cyclo MoveL 연동)도 여기서 파싱한다(auto 전용; 부재 시 None → mode_auto 가 거부)."""
     if not auto_data:
         return None
     defaults = AutoSpec()

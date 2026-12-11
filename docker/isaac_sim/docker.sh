@@ -84,7 +84,7 @@ create_data_dirs() {
     # cache, and Kit user-data dir respectively. Pre-creating them on the host
     # ensures they're owned by the host user (uid 1000) so the uid-1000
     # container can write into them.
-    SUBDIRS=(urdf_generated output home cache/kit cache/data)
+    SUBDIRS=(output home cache/kit cache/data)
     for dir in "${SUBDIRS[@]}"; do
         mkdir -p "${DATA_DIR}/${dir}"
     done
@@ -121,11 +121,8 @@ prepare_local_x11() {
     fi
 }
 
-# rmw_zenoh needs exactly ONE router on the host for discovery. Historically it
-# was started inside frontier_robot's leader container; running it here instead
-# (the isaac-sim container is network_mode: host, so the router serves the whole
-# host graph) means frontier_robot no longer has to be up just to host the router
-# — e.g. inference / pure-sim work then needs no frontier_robot at all.
+# The container uses host networking, so its Zenoh router also serves the
+# external controller when connected.
 # Idempotent: skips if a router is already running in the container.
 ensure_zenoh_router() {
     echo "  -> Ensuring Zenoh router (rmw_zenohd) inside ${CONTAINER_NAME}..."
@@ -153,7 +150,7 @@ ensure_zenoh_router() {
             >/tmp/rmw_zenohd.log 2>&1
     '
     echo "  -> Zenoh router started (log: docker exec ${CONTAINER_NAME} cat /tmp/rmw_zenohd.log)."
-    echo "     NOTE: keep the router in ONE place — do NOT also run rmw_zenohd in frontier_leader_sim."
+    echo "     Use a single Zenoh router for the simulator and external controllers."
 }
 
 cmd_start() {
@@ -204,8 +201,6 @@ cmd_start() {
     fi
     echo "  Stop:   $0 stop"
 
-    # Auto-start the Zenoh router in the container (replaces the manual
-    # `ros2 run rmw_zenoh_cpp rmw_zenohd` that used to run in frontier_leader_sim).
     ensure_zenoh_router
 }
 

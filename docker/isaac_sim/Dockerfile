@@ -9,10 +9,10 @@ RUN apt-get update -qq \
     && rm -rf /var/lib/apt/lists/*
 
 # System ROS 2 Jazzy + rmw_zenoh: Isaac's bundled bridge ships only DDS RMWs, so a
-# system ROS 2 lets the C++ bridge speak Zenoh and join frontier_robot's graph
+# system ROS 2 lets the C++ bridge join the FFW_SG2 controllers' Zenoh graph
 # (rmw_zenoh_cpp, ROS_DOMAIN_ID=30). The C++ bridge only dlopens the RMW .so; the
 # standalone rclpy adapters (relay, joint_state_splitter, image_republisher) run under
-# /usr/bin/python3.12 (Jazzy's rclpy). See PLAN_ros2_controller_bridge.md §6.
+# /usr/bin/python3.12 (Jazzy's rclpy).
 RUN apt-get update -qq \
     && apt-get install -y -qq --no-install-recommends curl ca-certificates gnupg \
     && curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
@@ -36,7 +36,7 @@ ENV LD_LIBRARY_PATH=${LD_LIBRARY_PATH}:/opt/ros/jazzy/lib
 # so Isaac's Python 3.11 env stays clean. Zenoh env comes from docker-compose.
 RUN printf '%s\n' \
         '' \
-        '# Frontier: ROS 2 Jazzy for interactive shells (see Dockerfile).' \
+        '# ROS 2 Jazzy for interactive shells (see Dockerfile).' \
         'if [ -n "$PS1" ] && [ -f /opt/ros/jazzy/setup.bash ]; then' \
         '    source /opt/ros/jazzy/setup.bash' \
         'fi' \
@@ -50,12 +50,6 @@ RUN /isaac-sim/python.sh -m pip install --no-cache-dir \
     "xatlas==0.0.9" \
     "opencv-python==4.10.0.84" \
     "h5py==3.16.0"
-
-# Make the RTX LiDAR config dir writable so uid 1000 can install custom profiles
-# at runtime. extscache is baked into the image, so this must happen at build time.
-RUN d=$(ls -d /isaac-sim/extscache/omni.sensors.nv.common-*/data/lidar 2>/dev/null | head -1) \
-    && if [ -n "$d" ]; then chmod 0777 "$d"; echo "lidar config dir opened: $d"; \
-       else echo "[WARN] lidar config dir not found at build time"; fi
 
 # Make `python`/`pip` resolve to Isaac's bundled Python via /usr/local/bin (ahead of
 # /usr/bin on PATH). Exec wrappers, NOT symlinks: python.sh resolves its env script

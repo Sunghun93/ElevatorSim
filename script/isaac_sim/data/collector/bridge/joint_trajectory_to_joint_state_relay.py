@@ -5,37 +5,19 @@ Isaac Sim 의 native OmniGraph ROS2 브리지는 *JointState* subscriber 만 있
 subscriber 가 없다. 이 노드는 하나 이상의 `trajectory_msgs/JointTrajectory` 토픽의 **최신 점**을
 모아 **단일 `sensor_msgs/JointState`** 로 합쳐 `/isaac/joint_command` 에 발행한다(이름 passthrough).
 
-세 사용 경로:
-  1. teleop(leader) — 단일 입력: OMY-L100 leader 의 `arm_controller/joint_trajectory`(omy_joint1~6)
-     → JointState. `command_in_topic`(단일) 만 지정.
-  2. auto(cyclo MoveL) — 다중 입력: cyclo ai_worker_movel_controller 가 좌/우 팔을 **두 토픽**
-     (`/leader/joint_trajectory_command_broadcaster_{right,left}/joint_trajectory`)에 100Hz 로
-     연발행하고 head observation relay가 표준 head trajectory 토픽을 발행한다. 이를 각각
-     인스턴스로 relay 하면 Isaac 60Hz tick 이 tick 당 **마지막 메시지만** 소비해
-     한쪽 팔(먼저 발행되는 왼팔)이 계통적으로 굶는다. → 여기서 **좌+우 최신 점을 14관절 단일
-     상태로 유지하면서 head 2축도 같은 JointState에 병합** 발행한다. → 어느 tick 이든 양팔과
-     head 명령이 모두 실린다. `command_in_topics`(목록) 로 세 토픽 지정.
-  3. ACT inference — Cyclo의 좌·우 팔, head, lift 네 action 토픽을 병합한다.
-     `interface_path`에 FFW SG2 `robot_interface.yaml`을 주면 입력과 출력 토픽을 같은
-     와이어 계약에서 읽으므로 런북과 relay 설정이 어긋나지 않는다.
+기본 설정은 FFW_SG2 robot_interface.yaml의 좌·우 팔, head, lift 입력 네 개를 사용한다.
+각 입력의 첫 메시지를 받은 뒤 최신 목표를 하나의 JointState로 발행한다. auto 수집에서
+Cyclo MoveL을 사용할 때는 실제 발행되는 세 입력(좌·우 팔과 head)을 지정한다.
+실제 리더를 사용하는 FFW_SG2 teleop은 leader_teleop_adapter.py가 담당한다.
 
-WHERE THIS RUNS: ROS2(rclpy) + 해당 transport(zenoh) 가 있는 컨테이너.
-  - teleop: leader 컨테이너(frontier-robot-leader-sim).
-  - auto:   ai_worker 컨테이너(robotis/ai-worker) — cyclo movel 과 동일 graph(zenoh/domain 30).
-Isaac Sim 번들 파이썬엔 rclpy 가 없어 이 relay 는 Isaac 밖에서 돈다(ABI 분리).
-
-Run (예 — auto 병합):
+ROS 2 Python 환경에서 Isaac과 같은 Zenoh 라우터와 ROS 도메인을 사용한다.
+ACT inference (FFW_SG2 기본 프로필):
+    python3 joint_trajectory_to_joint_state_relay.py
+auto 수집 (Cyclo MoveL):
     python3 joint_trajectory_to_joint_state_relay.py --ros-args \
-        -p command_in_topics:="[/leader/joint_trajectory_command_broadcaster_right/joint_trajectory,\
-/leader/joint_trajectory_command_broadcaster_left/joint_trajectory,\
-/leader/joystick_controller_left/joint_trajectory]" \
-        -p command_out_topic:=/isaac/joint_command
-Run (예 — teleop 단일, 하위호환):
-    python3 joint_trajectory_to_joint_state_relay.py --ros-args \
-        -p command_in_topic:=/arm/arm_controller/joint_trajectory
-Run (예 — ACT inference, interface 계약 사용):
-    python3 joint_trajectory_to_joint_state_relay.py --ros-args \
-        -p interface_path:=/workspace/frontier_simulation/source/isaac_sim/robot/ffw_sg2/robot_interface.yaml
+        -p command_in_topics:="[/leader/joint_trajectory_command_broadcaster_right/joint_trajectory, \
+/leader/joint_trajectory_command_broadcaster_left/joint_trajectory, \
+/leader/joystick_controller_left/joint_trajectory]"
 """
 
 from __future__ import annotations
@@ -44,6 +26,9 @@ import math
 from pathlib import Path
 
 import yaml
+
+_DEFAULT_INTERFACE = (Path(__file__).resolve().parents[5] / "source/isaac_sim/robot"
+                      / "ffw_sg2/robot_interface.yaml")
 
 # 토픽 계약 로더는 ROS가 없는 호스트 단위 테스트에서도 import 가능해야 한다.
 try:
@@ -114,21 +99,21 @@ class JointTrajectoryToJointStateRelay(Node):
             "command_in_topics", [], ParameterDescriptor(dynamic_typing=True)
         ).get_parameter_value().string_array_value
         single_topic = self.declare_parameter(
-            "command_in_topic", "/arm/arm_controller/joint_trajectory"
-        ).get_parameter_value().string_value
-        command_out_topic = self.declare_parameter(
-            "command_out_topic", "/isaac/joint_command"
+            "command_in_topic", ""
         ).get_parameter_value().string_value.strip()
 
-        if interface_path:
-            self.input_topics, self.command_out_topic = load_interface_topics(interface_path)
-            self.get_logger().info(f"relay topic 계약 로드: {Path(interface_path).resolve()}")
+        if interface_path or not (input_topics or single_topic):
+            path = Path(interface_path) if interface_path else _DEFAULT_INTERFACE
+            self.input_topics, default_output = load_interface_topics(path)
+            self.get_logger().info(f"relay topic 계약 로드: {path.resolve()}")
         else:
-            self.input_topics = [
-                str(topic).strip()
-                for topic in (list(input_topics) if input_topics else [single_topic])
-            ]
-            self.command_out_topic = command_out_topic
+            self.input_topics = [topic.strip() for topic in (input_topics or [single_topic])]
+            default_output = "/isaac/joint_command"
+
+        command_out_topic = self.declare_parameter(
+            "command_out_topic", default_output
+        ).get_parameter_value().string_value.strip()
+        self.command_out_topic = default_output if interface_path else command_out_topic
 
         if not self.input_topics or any(not topic for topic in self.input_topics):
             raise ValueError("command_in_topics/command_in_topic은 비어 있지 않은 토픽이어야 합니다")

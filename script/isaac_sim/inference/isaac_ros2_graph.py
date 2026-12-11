@@ -24,7 +24,7 @@ def isaac_raw_topic(camera_name: str) -> str:
 def find_articulation_root(stage, container_path: str) -> str:
     """container_path 아래에서 ArticulationRootAPI 가진 prim 을 찾는다(없으면 container 그대로).
 
-    USD 를 prim_path 에 reference 하면 root 가 자식에 올 수 있다(frontier=`/World/Robot/base_link`).
+    USD 를 prim_path 에 reference 하면 root 가 자식에 올 수 있다.
     ROS2Publish/Subscribe 노드의 targetPrim 은 정확한 root 를 요구한다."""
     container_prim = stage.GetPrimAtPath(container_path)
     if container_prim and container_prim.IsValid():

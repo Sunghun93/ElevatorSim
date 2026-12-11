@@ -1,12 +1,23 @@
-# Connection-only override; preserves all policy execution defaults.
+# Apply after Cyclo's base Compose files from the ElevatorSim checkout root.
+# When running elsewhere, set SIM_REPO to the absolute ElevatorSim checkout path.
 services:
   cyclo_intelligence:
     environment:
       ROS_DOMAIN_ID: '31'
     volumes:
-    - /home/frontier01/frontier_ws/src/frontier_simulation/script/isaac_sim/data/collector/inference/cyclo_intelligence.bashrc:/root/.bashrc:ro
+      - type: bind
+        source: "${SIM_REPO:-${PWD}}/script/isaac_sim/data/collector/inference/cyclo_intelligence.bashrc"
+        target: /root/.bashrc
+        read_only: true
+        bind:
+          create_host_path: false
   lerobot:
     environment:
       ROS_DOMAIN_ID: '31'
     volumes:
-    - /home/frontier01/frontier_ws/src/frontier_simulation/script/isaac_sim/data/collector/inference/lerobot.bashrc:/root/.bashrc:ro
+      - type: bind
+        source: "${SIM_REPO:-${PWD}}/script/isaac_sim/data/collector/inference/lerobot.bashrc"
+        target: /root/.bashrc
+        read_only: true
+        bind:
+          create_host_path: false

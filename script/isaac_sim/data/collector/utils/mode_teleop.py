@@ -1,15 +1,9 @@
 """mode_teleop.py — collector teleop(robot) 모드 모듈.
 
-공통 코어(run_multifloor_interactive: 씬 조립·엘리베이터 FSM·landing·리셋·film cam)가
-소유한 씬 위에서, 로봇 팔을 **leader teleop**(예: L100, Zenoh/ROS2)로 구동하고 그 데모를
-T5 HDF5 로 수집한다. L3 브리지(robot/drive_frontier_arm_ros2.py)와 동일한 OmniGraph 를
-이 씬에 붙여 `/isaac/joint_command`(JointState) 를 구독 → 팔이 hall/cabin 버튼을 물리적으로
-눌러 엘리베이터를 구동(InteractiveElevator FSM 이 접촉 감지). 로봇은 cfg_module 로 교체 가능
-(robot-agnostic, §load_robot_cfg) — frontier 는 기본값일 뿐 이 코드는 특정 로봇 비의존.
-
-계획(PLAN_auto_collection §7 B1): 공통 코어 + mode 모듈(mode_teleop / mode_auto) 분리.
-이 파일이 mode_teleop — 로봇 스폰·ROS2 팔 브리지·카메라·레코더·per-step 캡처/키 처리 담당.
-auto 모드는 mode_auto 로 별도 추가(같은 코어 소비, strategy).
+기본 FFW_SG2 프로필에서 LeaderRuntime이 리더 어댑터의 상체 및 주행 명령을 적용한다.
+로봇 USD와 관절·카메라는 collector.yaml의 common.robot에서 선택한다. leader.enabled가
+꺼진 프로필에서는 command_topic의 JointState 명령으로 관절을 구동할 수 있다.
+키보드로 녹화 시작·저장·폐기를 제어하며 EpisodeRecorder가 HDF5 파일을 작성한다.
 
 ⚠️ AppLauncher 기동 후에만 import (isaaclab/pxr/isaacsim/omni 의존).
 """
@@ -78,8 +72,7 @@ class TeleopMode:
             omni.timeline.get_timeline_interface().play()
 
     def pre_step(self):
-        """팔은 ROS2 브리지(OmniGraph)가 구동하므로 루프에서 hold 하지 않는다(타겟 경합 방지).
-        --no-arm-bridge(디버그)일 때만 home 고정."""
+        """리더 명령을 적용한다. 브리지를 끈 디버그 실행에서는 home 자세를 유지한다."""
         if self.leader is not None:
             self.leader.step()
         elif self.args.no_arm_bridge:

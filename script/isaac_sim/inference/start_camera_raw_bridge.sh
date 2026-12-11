@@ -2,7 +2,7 @@
 # start_camera_raw_bridge.sh — sim 추론용 카메라 미리보기 보정 (manager Web UI).
 #
 # WHY: manager 의 카메라뷰는 web_video_server(:8085)에서 mjpeg 를 받는데, 그 mjpeg
-#   스트리머는 RAW base 토픽(예: /camera/cam_top/color/image_raw)을 구독한다. 실제 로봇은
+#   스트리머는 RAW base 토픽(예: /zed/zed_node/left/image_rect_color)을 구독한다. 실제 로봇은
 #   realsense 가 RAW 를 직접 내지만, sim 은 image_republisher 가 CompressedImage 만 낸다
 #   → RAW 가 없어 카메라 미리보기가 빈 화면. (추론 자체는 GR00T 가 compressed 를 직접 받아 정상.)
 # WHAT: robot_interface.yaml 의 compressed 카메라마다 compressed→raw image_transport
@@ -20,7 +20,7 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
 
 # 컨테이너 / interface 는 env 로 덮어쓰기 가능 (config over flags).
 CONTAINER="${CONTAINER:-physical_ai_server}"
-INTERFACE="${INTERFACE:-${REPO_ROOT}/source/isaac_sim/robot/frontier/robot_interface.yaml}"
+INTERFACE="${INTERFACE:-${REPO_ROOT}/source/isaac_sim/robot/ffw_sg2/robot_interface.yaml}"
 NODE_PREFIX="rp_"
 REPUBLISH_MATCH="image_transport republish"   # pkill -f 매칭 (image_republisher.py 와 안 겹침)
 

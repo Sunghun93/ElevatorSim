@@ -14,8 +14,8 @@ V3(닫힌 루프): 액션 경로(정책 → 팔 구동)와 관측 경로 V1(join
     · image_republisher  : /isaac/<name>/image_raw → /camera/.../compressed(jpeg)
   관측-only 검증이 필요하면 --no-action 으로 액션 구독을 끈다(기존 동작).
 
-**robot-agnostic**: 발행 대상(joints/cameras)은 robot_interface.yaml(사용자 선택), 로봇 정의는
-cfg_module. frontier 는 기본값 — 다른 로봇은 --interface/--robot-cfg-module 만 교체.
+기본 FFW_SG2의 관절·카메라 토픽은 robot_interface.yaml에 정의된다. 다른 로봇도
+--interface, --robot-cfg-module, --cfg-symbol로 인터페이스와 로봇 정의를 지정할 수 있다.
 
 ⚠️ 물리 device=cpu (joint publish GPU 버그 회피; 카메라 렌더는 GPU 유지).
 전제: 호스트 `ros2 run rmw_zenoh_cpp rmw_zenohd` 라우터.
@@ -29,15 +29,13 @@ from pathlib import Path
 
 from isaaclab.app import AppLauncher
 
-_FRONTIER_DIR = "/workspace/frontier_simulation/source/isaac_sim/robot/frontier"
-_COLLECTOR_UTILS = "/workspace/frontier_simulation/script/isaac_sim/data/collector/utils"
-_ELEVATOR_DIR = "/workspace/frontier_simulation/script/isaac_sim/elevator"
-_INFERENCE_DIR = "/workspace/frontier_simulation/script/isaac_sim/inference"
+_ISAAC_SCRIPT_DIR = Path(__file__).resolve().parents[1]
+_ROBOT_DIR = _ISAAC_SCRIPT_DIR.parents[1] / "source/isaac_sim/robot/ffw_sg2"
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--interface", type=str, default=f"{_FRONTIER_DIR}/robot_interface.yaml")
-parser.add_argument("--robot-cfg-module", type=str, default=f"{_FRONTIER_DIR}/frontier_cfg.py")
-parser.add_argument("--cfg-symbol", type=str, default="FRONTIER_CFG")
+parser.add_argument("--interface", default=str(_ROBOT_DIR / "robot_interface.yaml"))
+parser.add_argument("--robot-cfg-module", default=str(_ROBOT_DIR / "ffw_sg2_cfg.py"))
+parser.add_argument("--cfg-symbol", default="FFW_SG2_CFG")
 parser.add_argument("--camera-factory", type=str, default="build_camera_cfgs")
 parser.add_argument("--domain-id", type=int, default=-1, help="-1 이면 robot_interface.yaml 값")
 parser.add_argument("--physics-device", type=str, default="cpu",
@@ -49,43 +47,32 @@ AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
 
 args_cli.enable_cameras = True   # 카메라 render product 필수
+args_cli.kit_args = (args_cli.kit_args + " --enable isaacsim.ros2.bridge").strip()
 
 app_launcher = AppLauncher(args_cli)
 simulation_app = app_launcher.app
 
-import omni.replicator.core as rep                         # noqa: E402
 import omni.timeline                                       # noqa: E402
 import isaaclab.sim as sim_utils                            # noqa: E402
 from isaaclab.assets import Articulation                    # noqa: E402
 from isaaclab.sim import SimulationContext                  # noqa: E402
-from isaacsim.core.utils.extensions import enable_extension    # noqa: E402
+from isaaclab.sensors import Camera                          # noqa: E402
 from isaacsim.core.utils.stage import get_current_stage       # noqa: E402
 
-for _path in (_ELEVATOR_DIR, _COLLECTOR_UTILS, _INFERENCE_DIR):
-    if _path not in sys.path:
-        sys.path.insert(0, _path)
+for directory in (_ISAAC_SCRIPT_DIR / "elevator", _ISAAC_SCRIPT_DIR / "data/collector/utils"):
+    if str(directory) not in sys.path:
+        sys.path.insert(0, str(directory))
 from config_loader import load_robot_interface              # noqa: E402
-
-# ROS2* 노드 생성 + robot spawn 전에 활성화(검증 순서). 이후 isaac_ros2_graph import 가능.
-enable_extension("isaacsim.ros2.bridge")
+from mode_utils import apply_self_collision_filters, load_robot_cfg, reset_robot_to_initial  # noqa: E402
+from multifloor_runtime import run_and_close                # noqa: E402
+from fixed_base_guard import validate_fixed_root            # noqa: E402
 import isaac_ros2_graph as ros2_graph                       # noqa: E402
 
 ACTION_GRAPH_PRIM = "/World/ROS2ActionBridge"
 JOINT_GRAPH_PRIM = "/World/ROS2JointStateBridge"
 CAMERA_GRAPH_PRIM = "/World/ROS2CameraBridge"
+ODOMETRY_GRAPH_PRIM = "/World/ROS2OdometryBridge"
 SIM_DT = 1.0 / 60.0
-
-
-def load_robot_cfg_and_cameras(cfg_module_path, cfg_symbol, camera_factory_name):
-    """cfg_module(.py)에서 ArticulationCfg + camera_factory 동적 로드(로봇 비의존)."""
-    module_dir = str(Path(cfg_module_path).parent)
-    if module_dir not in sys.path:
-        sys.path.insert(0, module_dir)
-    module = __import__(Path(cfg_module_path).stem)
-    for symbol in (cfg_symbol, camera_factory_name):
-        if not hasattr(module, symbol):
-            raise SystemExit(f"{cfg_module_path} 에 '{symbol}' 없음")
-    return getattr(module, cfg_symbol), getattr(module, camera_factory_name)
 
 
 def main():
@@ -101,46 +88,53 @@ def main():
     light_cfg = sim_utils.DomeLightCfg(intensity=2500.0)
     light_cfg.func("/World/Light", light_cfg)
 
-    robot_cfg, camera_factory = load_robot_cfg_and_cameras(
+    robot_cfg, camera_factory, collision_filters = load_robot_cfg(
         args_cli.robot_cfg_module, args_cli.cfg_symbol, args_cli.camera_factory)
     robot_cfg = robot_cfg.replace(prim_path=robot_prim)
     robot_cfg.init_state.pos = (0.0, 0.0, float(args_cli.spawn_z))
     robot = Articulation(robot_cfg)
 
-    # 카메라 prim 스폰(robot_interface 가 고른 것만) + render product.
-    all_camera_cfgs = camera_factory(robot_prim)
-    camera_specs = []
+    stage = get_current_stage()
+    apply_self_collision_filters(stage, robot_prim, collision_filters)
+    all_camera_cfgs = camera_factory(robot_prim) if camera_factory else {}
+    cameras = {}
     for camera in interface.cameras:
         if camera.name not in all_camera_cfgs:
-            raise SystemExit(f"camera '{camera.name}' 가 camera_factory 정의에 없음 "
-                             f"(가능: {sorted(all_camera_cfgs)})")
-        camera_cfg = all_camera_cfgs[camera.name]
-        camera_cfg.spawn.func(camera_cfg.prim_path, camera_cfg.spawn)
-        render_product = rep.create.render_product(
-            camera_cfg.prim_path, (camera_cfg.width, camera_cfg.height))
-        camera_specs.append((camera.name, render_product.path, ros2_graph.isaac_raw_topic(camera.name)))
+            raise ValueError(f"Camera {camera.name!r} missing from cfg; available: {sorted(all_camera_cfgs)}")
+        # Camera applies the calibrated translation and optical-frame orientation.
+        cameras[camera.name] = Camera(cfg=all_camera_cfgs[camera.name].replace(data_types=["rgb"]))
 
-    # articulation_root 는 spawn 직후 USD 에서 확정(ArticulationRootAPI 는 reset 전 존재).
-    # 액션 그래프(reset 전)와 joint publish 그래프(reset 후)가 같은 root 를 공유.
-    stage = get_current_stage()
+    robot_module = getattr(camera_factory, "_collector_robot_module", None)
+    configure_scene = getattr(robot_module, "configure_scene", None)
+    if configure_scene is not None:
+        configure_scene(stage, robot_prim)
     articulation_root = ros2_graph.find_articulation_root(stage, robot_prim)
 
-    # 액션 구독 그래프는 reset **전**(teleop mode_teleop/drive 검증 순서 — ArticulationController 는
-    # articulation 을 검색해 바인딩하므로 reset 전 빌드 가능). /isaac/joint_command → 팔 구동.
+    # Bind the action subscriber to the spawned articulation before physics starts.
     if not args_cli.no_action:
         ros2_graph.build_action_subscribe_graph(
             ACTION_GRAPH_PRIM, stage, articulation_root, interface.command_topic, domain_id)
 
-    # 카메라 그래프도 reset **전**(V2a 검증 순서 — 카메라는 articulation physx 뷰와 무관).
+    sim.reset()
+    reset_robot_to_initial(robot)
+    camera_specs = [
+        (name, sensor.render_product_paths[0], ros2_graph.isaac_raw_topic(name))
+        for name, sensor in cameras.items()
+    ]
     if camera_specs:
         ros2_graph.build_camera_publish_graph(CAMERA_GRAPH_PRIM, camera_specs, domain_id)
-
-    sim.reset()   # articulation physx 뷰 생성 → joint 발행 노드 바인딩 가능
 
     # joint 발행 그래프는 reset **후**(V1 검증 순서 — 전에 만들면 "not an articulation" 실패).
     if interface.joint_states_source:
         ros2_graph.build_jointstate_publish_graph(
             JOINT_GRAPH_PRIM, stage, articulation_root, interface.joint_states_source, domain_id)
+
+    reference_pose = None
+    if interface.odometry is not None:
+        if not robot.is_fixed_base:
+            raise RuntimeError("fixed_base odometry requires a physically fixed articulation")
+        reference_pose = robot.data.root_state_w[0, :7].tolist()
+        ros2_graph.build_fixed_odometry_graph(ODOMETRY_GRAPH_PRIM, interface.odometry, domain_id)
 
     omni.timeline.get_timeline_interface().play()
 
@@ -160,11 +154,12 @@ def main():
     print("               data/collector/bridge/joint_trajectory_to_joint_state_relay.py (Ctrl+C 종료)\n")
 
     while simulation_app.is_running():
+        if reference_pose is not None:
+            pose = validate_fixed_root(robot.data.root_state_w[0].tolist(), reference_pose)
+            ros2_graph.update_fixed_odometry_pose(ODOMETRY_GRAPH_PRIM, pose)
         sim.step()
         robot.update(SIM_DT)
 
-    simulation_app.close()
-
 
 if __name__ == "__main__":
-    main()
+    run_and_close(main, simulation_app, clear_context=args_cli.headless)

@@ -2735,7 +2735,7 @@ class AutoMode:
 
     # ── 로봇 하위에서 이름으로 링크 prim 찾기 ──
     def _find_link_prim(self, link_name: str):
-        """ROBOT_PRIM 하위에서 이름이 link_name 인 prim 경로 반환(planning frame = omy_link0)."""
+        """ROBOT_PRIM 하위에서 이름이 link_name 인 prim 경로 반환(planning frame은 auto.motion.goal_frame)."""
         robot_root = self.stage.GetPrimAtPath(ROBOT_PRIM)
         if not robot_root or not robot_root.IsValid():
             return None

@@ -46,7 +46,7 @@ def ensure_ee_target_prim(stage, prim_path: str = EE_TARGET_PRIM):
 
 def set_ee_target_pose(stage, position, quaternion_wxyz, prim_path: str = EE_TARGET_PRIM):
     """ee_target prim 의 **world pose** 설정(매 에피소드 호출). position=(x,y,z), quaternion=(w,x,y,z).
-    TF 노드가 omy_link0 기준 상대변환을 계산하므로 여기엔 world 좌표(샘플러 출력)를 그대로 쓴다."""
+    TF 노드가 설정된 planning frame 기준 상대변환을 계산하므로 여기엔 world 좌표(샘플러 출력)를 그대로 쓴다."""
     xformable = UsdGeom.Xformable(stage.GetPrimAtPath(prim_path))
     ops = {op.GetOpType(): op for op in xformable.GetOrderedXformOps()}
     translate_op = ops.get(UsdGeom.XformOp.TypeTranslate)
