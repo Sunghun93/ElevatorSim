@@ -92,7 +92,7 @@ if args_cli.mode is not None:
 if run.robot is None:
     raise SystemExit("teleop 수집은 collector.yaml 의 robot 블록(usd) 이 필수입니다 "
                      "(pusher fallback 제거됨).")
-if run.mode == 'teleop' and run.leader.enabled:
+if run.mode in ('auto', 'inference') or run.leader.enabled or not args_cli.no_arm_bridge:
     # Register graph schemas before the first USD stage, including headless runs.
     args_cli.kit_args = (getattr(args_cli, 'kit_args', '') +
                          ' --enable isaacsim.ros2.bridge').strip()
@@ -116,8 +116,8 @@ from pxr import Usd, UsdGeom, Gf                          # noqa: E402
 from elevator_config import ElevatorConfig               # noqa: E402
 from elevator_controller import ElevatorController        # noqa: E402
 from asset_registry import get_asset_spec_from_dir        # noqa: E402
-from scene_assembler import (assemble_cabin, assemble_floors,  # noqa: E402
-                             preflight_scene_geometry)
+from scene_assembler import assemble_cabin
+from multifloor_runtime import add_default_lights, assemble_floor_slots, prepare_building, run_and_close
 from episode_director import sample_episode               # noqa: E402
 from interactive_elevator import InteractiveElevator      # noqa: E402
 from landing_door_controller import LandingDoorController # noqa: E402
@@ -177,22 +177,12 @@ def main():
           f"seed={run.seed} actor={Path(run.robot.usd).name}")
 
     spec = get_asset_spec_from_dir(lib_dir)
-    from source_asset import is_source_assembly, configure_source_appearance
-    checked_facades = preflight_scene_geometry(library, spec)
-    geometry = spec.geometry
-    print(
-        f"  [geometry] spec={spec.spec_path} doorway="
-        f"{geometry.doorway_width:.3f}x{geometry.doorway_height:.3f}m "
-        f"wall_t={geometry.wall_thickness:.3f}m "
-        f"door_t={geometry.selected_door_thickness:.3f}m "
-        f"cabin_y={geometry.cabin_root_y:.3f}m "
-        f"facades_checked={len(checked_facades)}")
     cfg = ElevatorConfig(env_prefix=ENV_PREFIX)
-    configure_source_appearance(library, cfg)
     # 중간 정차는 아래에서 sample_episode(max_stops=run.max_stop_count)로 미리 뽑아 압축 슬롯으로
     # 조립하고, FSM 에는 set_planned_stops 로 그 슬롯을 그대로 주입한다(단일 출처). cfg.travel_stop_max
     # (FSM 자체 추첨)는 이 경로에서 쓰지 않는다 — 주입이 우선이라 기본값으로 둔다.
     cfg.slot_spacing = spec.floor_spacing
+    prepare_building(library, spec, cfg)
     label_pool = floor_order or spec.floor_order
     if len(label_pool) < 2:
         raise SystemExit(f"서로 다른 층이 최소 2개 필요합니다: {label_pool}")
@@ -213,9 +203,7 @@ def main():
         dt=SIM_DT, device="cpu", render=sim_utils.RenderCfg(rendering_mode=args_cli.render_mode)))
     # +y(로비/facade 정면)에서 보기 — hall 버튼 누름이 보이도록(start=slot0, z=0 근방)
     sim.set_camera_view(eye=[2.0, 5.0, 1.8], target=[0.0, 0.3, 1.2])
-    if not is_source_assembly(library):
-        sim_utils.DomeLightCfg(intensity=800.0).func("/World/dome", sim_utils.DomeLightCfg(intensity=800.0))
-        sim_utils.DistantLightCfg(intensity=2000.0).func("/World/light", sim_utils.DistantLightCfg(intensity=2000.0))
+    add_default_lights(library)
     stage = omni.usd.get_context().get_stage()
 
     # ── 에피소드 결정: start/target + 중간 정차(run.max_stop_count). 압축 FloorModel(=halt 슬롯). ──
@@ -252,18 +240,9 @@ def main():
 
     # ── 조립: cabin(1회) + 슬롯별 facade(+env) ──
     assemble_cabin(stage, ENV_PREFIX, library, start_z=0.0, asset_spec=spec)
-    assembled = assemble_floors(
-        stage,
-        ENV_PREFIX,
-        floors,
-        assembly_plan,
-        library,
-        random_gen=random_gen,
-        env_dock_y=cfg.env_dock_y,
-    )
+    assembled, sills = assemble_floor_slots(stage, ENV_PREFIX, floors, assembly_plan, library,
+                                           cfg=cfg, spec=spec, random_gen=random_gen)
     print(f"  [assets] building={Path(run.building_path).resolve()}")
-    from scene_assembler import assemble_landing_sills
-    sills = assemble_landing_sills(stage, ENV_PREFIX, floors, asset_spec=spec)
     print(f"  [assets] landing sills: {len(sills)} (car clearance 5 mm)")
     print(f"  [assets] lib_dir={Path(lib_dir).resolve()} cabin={library.cabin_usd}")
     for label, sources in assembled.items():
@@ -439,14 +418,4 @@ def main():
         teleop.handle_step(step, _oneshot)
 
 if __name__ == "__main__":
-    try:
-        main()
-    except BaseException:
-        # Kit shutdown can terminate before Python prints the pending exception.
-        import traceback
-        traceback.print_exc()
-        sys.stdout.flush()
-        sys.stderr.flush()
-        raise
-    finally:
-        simulation_app.close()
+    run_and_close(main, simulation_app)
