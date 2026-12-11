@@ -1,0 +1,323 @@
+# 런별 파라미터 (T1). building.yaml 을 참조. 세 모드(teleop/auto/inference) 공용 단일 config.
+# mode 가 활성 모드를 고른다. 블록 = 소비 스코프:
+#   common = 모드 공통 · teleop = teleop 전용 · auto = auto 전용 · schedule = run_multifloor.py(trip 검증) 전용.
+#   inference = 전용 블록 없음(common/robot 만 사용; InferenceMode 가 기록 없이 관측만 발행 → output_dir 무시).
+mode: auto                  # teleop | auto | inference
+
+# 에피소드 경계에서 외관을 한 번 선택. original 채널은 수동 원본을 유지한다.
+randomization:
+  enabled: true
+  modes: [auto, teleop]
+  warmup_frames: 8           # 변경 후 세 카메라 각각의 새 RGB 프레임 수
+  timeout_seconds: 30.0
+  button_led:                 # 디자인과 독립적으로 버튼마다 추첨; 에피소드 안에서는 고정
+    mode: random
+    hsv:
+      h: [0, 360]
+      s: [0.5, 1.0]
+      v: [0.8, 1.0]
+  indicator:
+    mode: random
+    floor_styles: auto
+    arrow_variants: auto
+  hall_buttons:
+    mode: random
+    families: [basic, reference_profiles]
+    basic_styles: auto
+  cabin_buttons:
+    mode: random
+    floor_families: [basic, serif, bold, gothic, reference_profiles]
+    special_families: [basic, reference_profiles]
+    original_keys: [emergency] # 자산은 bell/phone으로 구분됨; generic emergency 의미를 추측하지 않음
+  lights:
+    mode: random
+    targets:
+      - "/World/Env/floor_*/facade" # 홀
+      - "/World/Env/floor_*/env"    # 공용 로비
+      - "/World/Env/cabin"          # 캐빈
+    sampling: location             # 공통 범위에서 장소/층마다 독립 추첨. fixture: 등기구마다 독립
+    brightness: [0.7, 1.3]          # 각 광원의 최초 intensity 대비 배율 (누적하지 않음)
+    rgb_range:                     # 색상은 일반 흰색으로 고정 (linear RGB)
+      r: [1.0, 1.0]
+      g: [1.0, 1.0]
+      b: [1.0, 1.0]
+    # 밝기만 장소별로 독립 추첨. 없는 장소/조명은 건너뛰고 존재하는 조명만 적용.
+
+# ── 두 모드 공통 ───────────────────────────────────────────────────────────
+common:
+  building: building.yaml     # 경로(상대=이 파일 기준 | 절대)
+  task_desc: Press the elevator hall call button
+  seed: 0
+  # 층 간격: building.yaml의 lib_dir 내 *_spec.yaml → building.floor_spacing 사용.
+  # 운행 중 끼울 중간 정차 상한(0..N 추첨, 0=직통). interactive 수집(teleop 전구간 운행)·run_multifloor 공용.
+  # 미리 뽑은 정차층을 압축 슬롯으로 조립 후 FSM 에 주입(단일 출처). ⚠️ auto 는 hall 누름 1회로 끝나 미실현.
+  max_stop_count: 2
+
+  # ── 로봇 (T4) ──
+  # robot 블록 설정 시: 로봇 스폰(홀 버튼 앞) + 수집. robot 블록/usd 없으면 실행 거부.
+  # robot-agnostic: 로봇 ArticulationCfg·카메라 정의는 아래 cfg_module 에서 동적 로드한다
+  #   (mode_teleop/mode_auto 가 cfg_symbol 을 복제해 usd/pos/yaw 만 덮어쓰고 camera_factory 로 카메라 생성).
+  #   다른 로봇은 같은 계약을 따르는 자기 *_cfg.py 를 cfg_module 로 가리키면 됨(이 수집 코드는 frontier 비의존).
+  # cameras·joints 는 cfg_module 이 정의한 것 중 **이름으로 선택**한 부분집합. ~ 면 해당 항목 미수집.
+  robot:
+    # 로봇 정의 모듈 (ArticulationCfg + 카메라 팩토리). cfg_module/cfg_symbol 필수(frontier 기본값 폐지).
+    usd: /workspace/frontier_simulation/source/isaac_sim/robot/ffw_sg2/FFW_SG2.usd
+    # 엘리베이터 태스크는 모바일 베이스를 제어하지 않으므로 canonical 상반신 19축만 수집한다.
+    robot_type: ffw_sg2_upper_body19
+    cfg_module: /workspace/frontier_simulation/source/isaac_sim/robot/ffw_sg2/ffw_sg2_cfg.py
+    cfg_symbol: FFW_SG2_CFG               # 모듈 내 ArticulationCfg 심볼명
+    camera_factory: build_camera_cfgs     # 모듈 내 (prim_path)->{name:CameraCfg} 함수명 (없으면 빈값)
+    # 수집/표시할 카메라 (cfg_module 카메라 정의 키).
+    # FFW_SG2: cam_head(ZED), cam_left_wrist/cam_right_wrist(D405).
+    cameras:
+      - cam_head
+      - cam_left_wrist
+      - cam_right_wrist
+    # 기록/관찰할 upper-body 조인트 (Cyclo canonical 19축 순서).
+    joints:
+      - arm_l_joint1
+      - arm_l_joint2
+      - arm_l_joint3
+      - arm_l_joint4
+      - arm_l_joint5
+      - arm_l_joint6
+      - arm_l_joint7
+      - gripper_l_joint1
+      - arm_r_joint1
+      - arm_r_joint2
+      - arm_r_joint3
+      - arm_r_joint4
+      - arm_r_joint5
+      - arm_r_joint6
+      - arm_r_joint7
+      - gripper_r_joint1
+      - head_joint1
+      - head_joint2
+      - lift_joint
+    # hall 버튼 앞 배치 (이전 --robot-standoff / --robot-yaw)
+    # 각 축: 스칼라=고정 | [low, high] 또는 [low, high, step]=에피소드마다 랜덤(키 1 리셋 시 재샘플).
+    #   step>0 → 범위를 step 격자에 양자화, step 생략/0 → 연속 uniform. seed 로 재현 가능.
+    #   CLI override(--robot-standoff/-lateral/-yaw) 지정 시 해당 축은 고정(랜덤 안 함).
+    # FFW는 upstream USD의 baked FixedJoint를 사용하며 비영점 init pose 적용이 검증됐다.
+    # auto는 첫 시작만 아래 left_observation.reference_spawn의 검증된 고정 pose에서
+    # button→camera 기준을 계측하고, 실제 수집 episode부터 이 범위를 샘플한다.
+    # yaw는 현재 auto-face를 유지한다. 절대 world yaw 랜덤은 별도 작업공간 실측 뒤 단계적으로 연다.
+    spawn:
+      standoff: [0.45, 0.55, 0.01]   # 법선 방향 거리(m) — ±5cm 범위, 1cm 격자
+      lateral: [-0.05, 0.05, 0.01]   # 좌우(m): 버튼 향하는 방향 기준 오른쪽 +, 왼쪽 -
+      # standoff: 0.50
+      # lateral: 0.0
+      yaw: ~                          # null=버튼 자동 정면. 특정 각 필요시 deg 지정
+
+  # ── 데이터 수집 (T5) ──
+  # output_dir 아래 <building>_seed<seed>_<timestamp>/episode_%04d.hdf5 로 저장.
+  # ★ 수집 on/off 단일 스위치: output_dir 설정=on, null=off. 상대경로는 이 yaml 기준.
+  output_dir: /workspace/frontier_simulation/docker-data/isaac_sim/real_robot_20261004/HDF5
+  record:                     # 수집 옵션(활성 여부는 output_dir 로 결정 — enabled 플래그 없음)
+    depth: false              # depth 채널 저장 여부(용량 — 기본 off)
+    hz: 15                    # 캡처 주기(Hz). 카메라 update_period(1/15s)·Cyclo inference 15Hz와 정합
+
+# ── teleop 모드 전용 ───────────────────────────────────────────────────────
+# 실제 LG2 리더기 수신 설정. 키 1=녹화, 2=저장·리셋, 3=폐기·리셋.
+teleop:
+  leader:
+    enabled: true             # --mode teleop: 실제 LG2 + leader_teleop_adapter.py
+    mobile: true              # teleop에서만 floating base + 스워브 주행
+    command_topic: /isaac/leader/command
+    session_topic: /isaac/leader/session
+    state_topic: /isaac/joint_states
+    timeout: 0.5              # 실제 수신 경과시간; 단절 시 바퀴 정지
+    linear_limit: 0.3         # 몸체 기준 평면 속도 크기(m/s)
+    angular_limit: 0.6        # rad/s
+    joint_speed: 0.6          # 상체 초기 연결/추종 속도 상한(rad/s)
+    lift_speed: 0.1           # m/s
+
+# ── auto 모드 전용 (무인 루프 + 팔 구동 메커니즘) ──────────────────────────
+auto:
+  episodes: 50                 # 수집할 성공 에피소드 수
+  post_press_delay_sec: 1.0     # retreat+result framing 뒤 양팔 home 시작 전 지연(sim s); head 관측시간 아님
+  # ── head camera 관측: 한 시점에 실제 물리 목표 하나만 선택 ──
+  # press 전에는 실제 목표 버튼, 접수 후에는 indicator 우선/없으면 hall lantern을 지속 관측한다.
+  # indicator와 hall lantern을 합성하지 않으며, 성공 종료 때 head를 home으로 돌리지 않는다.
+  head_observation:
+    enabled: false              # 모바일 관측 위치 조정 전: 초기 머리 자세 유지, 시선 추종/관측 각도 검사 비활성
+    camera_name: cam_head
+    head1_body_name: head_link1
+    head2_body_name: head_link2
+    joint_names: [head_joint1, head_joint2]
+    home_positions: [0.6381360077602198, -0.05829126993986122]
+    joint_limits:
+      - [-0.2317, 0.6951]
+      - [-0.35, 0.35]
+    target: auto                # press 접수 후 결과 목표(auto|indicator|hall_lantern)
+    auto_priority: [indicator, hall_lantern]
+    command_topic: /movel/head_observation/command  # Float64MultiArray: session/id/kind/joints/duration
+    status_topic: /movel/head_observation/status
+    trajectory_topic: /leader/joystick_controller_left/joint_trajectory
+    duration_sec: 1.0
+    dispatch_timeout_sec: 1.0  # relay dispatch ACK 대기; joint 수렴 timeout과 분리
+    align_timeout_sec: 4.0
+    settle_sec: 0.3
+    joint_tolerance_rad: 0.02
+    optical_angle_tolerance_deg: 6.0
+    image_margin_ratio: 0.10
+    required_when_present: true
+  # 실제 로봇 2026-10-04 정지 관측 기준 canonical 19축. 이전 수집과 별도 세대.
+  upper_body_home:
+    joint_names:
+      - arm_l_joint1
+      - arm_l_joint2
+      - arm_l_joint3
+      - arm_l_joint4
+      - arm_l_joint5
+      - arm_l_joint6
+      - arm_l_joint7
+      - gripper_l_joint1
+      - arm_r_joint1
+      - arm_r_joint2
+      - arm_r_joint3
+      - arm_r_joint4
+      - arm_r_joint5
+      - arm_r_joint6
+      - arm_r_joint7
+      - gripper_r_joint1
+      - head_joint1
+      - head_joint2
+      - lift_joint
+    joint_positions:
+      - 0.12424045959383158
+      - 0.06441520886629157
+      - -0.5399612373357456
+      - -0.32672592359473623
+      - 0.6626557319167863
+      - -0.09882191856957029
+      - 0.09351861983130505
+      - 0.0015339807878856412
+      - 0.12117249801806029
+      - -0.20554144135177055
+      - 0.6350440777348447
+      - -0.28225246497095796
+      - -0.7255729126699083
+      - -0.02520282497596487
+      - -0.09048821111524971
+      - 0.0015339807878856412
+      - 0.6381360077602198
+      - -0.05829126993986122
+      - 0.0
+    tolerance_rad: 0.05
+  # ── 모션 백엔드 = cyclo_control AI-Worker MoveL 연동 (auto 전용) ──
+  # Isaac 이 world EE goal을 live base pose로 변환해 session/id/phase/base pose/duration을
+  # 한 atomic 배열로 발행한다. relay는 같은 payload에서 MoveL을 만들고 dispatch ACK를 돌려준다.
+  # home은 기존 별도 Int32 request로 양팔 14축 MoveJ를 발행한다.
+  # press 깊이는 여기 없음 — press_sampling 이 ee_target 에 굽는다. (PLAN_ffw_sg2_cyclo_movel §5)
+  motion:
+    arm_side: right             # right|left → movel_topic·EE 링크 좌우 (누름 팔=오른팔)
+    # ⚠️ 아래 축/roll은 물리 그리퍼 TCP(end_effector_r_link) 프레임 기준 — tf2_echo 로 검증(§7-c).
+    approach_axis: [0, 0, 1]    # 실제 gripper base 로컬 +Z 방향의 TCP 누름축.
+    up_axis: [0, 1, 0]          # roll 고정 기준축(누름축과 ⟂). 샘플러가 버튼 수직축에 정렬해 손목 roll 잠금.
+    roll_offset_deg: 90         # inward 접근축 기준 오른손 법칙 추가 roll(+90°).
+    standoff_dist: 0.05         # approach(pre-contact) goal 을 press 위치서 접근방향 반대로 후퇴시킬 거리(m)
+    ee_target_frame: ee_target  # Isaac→relay goal TF child (parent=goal_frame)
+    goal_frame: base_link       # ee_target TF parent = cyclo URDF base frame (world 와 identity-일치)
+    # PhysX articulation은 fixed gripper base를 arm_r_link7 body에 병합한다. 실시간 body tensor는
+    # arm_r_link7을 읽고 아래 고정 변환을 합성하면 물리 TCP(end_effector_r_link)와 동일해진다.
+    ee_link_prim: arm_r_link7
+    ee_offset: [0.0, 0.0, -0.215]
+    ee_rotation_offset_wxyz: [0.0, 1.0, 0.0, 0.0]   # gripper mount rpy=(0,π,π) = arm local X축 180°.
+    movel_topic: /r_goal_move   # cyclo ai_worker_movel_controller 오른팔 골 토픽
+    command_protocol: atomic_v1
+    right_command_topic: /movel/right/command  # Float64MultiArray atomic command
+    right_status_topic: /movel/right/status    # Float64MultiArray dispatch status
+    dispatch_timeout_sec: 1.0                  # relay dispatch ACK 대기
+    home_signal_topic: /movel/go_home        # Int32 request-id (relay → bimanual home MoveJ)
+    home_joint_goal_topic: /ai_worker_movel_controller/bimanual_joint_goal
+    # runtime home 단일 명령. ffw_sg2_cfg.py::BIMANUAL_HOME_JOINT_POS와 테스트로 동기화한다.
+    home_joint_names:
+      - arm_l_joint1
+      - arm_l_joint2
+      - arm_l_joint3
+      - arm_l_joint4
+      - arm_l_joint5
+      - arm_l_joint6
+      - arm_l_joint7
+      - arm_r_joint1
+      - arm_r_joint2
+      - arm_r_joint3
+      - arm_r_joint4
+      - arm_r_joint5
+      - arm_r_joint6
+      - arm_r_joint7
+    home_joint_positions:
+      - 0.12424045959383158
+      - 0.06441520886629157
+      - -0.5399612373357456
+      - -0.32672592359473623
+      - 0.6626557319167863
+      - -0.09882191856957029
+      - 0.09351861983130505
+      - 0.12117249801806029
+      - -0.20554144135177055
+      - 0.6350440777348447
+      - -0.28225246497095796
+      - -0.7255729126699083
+      - -0.02520282497596487
+      - -0.09048821111524971
+    approach_duration_sec: 2.5  # atomic payload의 MoveL time_from_start
+    press_duration_sec: 1.0
+    home_duration_sec: 3.0      # 양팔 MoveJ cubic reference duration
+    reach_pos_tol: 0.01         # approach/press EE 도달 판정(m) — Isaac FK 기반
+    reach_ori_tol_deg: 5.0
+    home_pos_tol: 0.02          # home 복귀 EE 도달 판정(m)
+    home_ori_tol_deg: 8.0
+  # 랜덤 base 스폰 뒤 왼손목 카메라를 현재 검증 구도로 재정렬하고 QP 내부에서 다시 잠근다.
+  # 첫 시작은 reference_spawn에서 button→camera 변환을 live PhysX로 자동 계측하며 녹화하지 않는다.
+  left_observation:
+    enabled: false  # 실제 정지 자세 유지; 과거 관측 pose로 자동 이동하지 않음
+    camera_name: cam_left_wrist
+    body_name: arm_l_link7
+    # arm_l_link7 → cam_left_wrist world-convention optical frame (wxyz).
+    camera_offset: [0.105905168, 0.0, 0.007142259]
+    camera_rotation_wxyz: [0.475435129, 0.475435129, 0.523413258, -0.523413258]
+    # PhysX tensor의 병합 body frame → Cyclo URDF controlled arm_l_link7 frame.
+    # gripper fixed chain(-0.078m + TCP 0.137m, local X 180°)의 역변환이며
+    # 이 SE(3)는 self-inverse라 기존 오른팔 TCP 보정과 수치가 같다.
+    body_to_controlled_link_offset: [0.0, 0.0, -0.215]
+    body_to_controlled_link_rotation_wxyz: [0.0, 1.0, 0.0, 0.0]
+    # 양팔 home spawn 뒤 왼팔이 calibration 전에 도달할 검증 pose(base_link 기준).
+    reference_controlled_link_pose:
+      position: [0.358846, 0.203033, 1.078668]
+      orientation_wxyz: [0.387166, 0.671054, -0.385949, 0.500832]
+    reference_spawn:
+      standoff: 0.50
+      lateral: 0.0
+      yaw: ~                    # 현재 검증 pose와 동일하게 버튼 자동 정면
+    ee_target_frame: left_observation_target
+    movel_topic: /l_goal_move
+    align_signal_topic: /movel/left_observation_align
+    lock_signal_topic: /movel/left_observation_lock
+    align_status_topic: /movel/left_observation_align_status
+    lock_status_topic: /movel/left_observation_lock_status
+    lock_service: /ai_worker_movel_controller/set_left_arm_lock
+    duration_sec: 2.5
+    max_target_age: 0.5
+    align_timeout_sec: 6.0
+    lock_timeout_sec: 2.0
+    reach_pos_tol: 0.01
+    reach_ori_tol_deg: 5.0       # PhysX body/controlled-link 자세 수렴 허용각
+    camera_angle_tol_deg: 6.0    # 카메라 광학축→버튼 허용각(reference 실측 5.128°)
+    distance_tol: 0.02
+    center_fraction: 0.50       # 영상 중앙 50% 영역 안에 목표 버튼 중심이 있어야 함
+    lock_settle_sec: 0.3
+    max_joint_drift_rad: 0.05
+    home_joint_tol_rad: 0.05   # 명시적 nominal 값 대비 양팔 home 최대 관절 오차
+  press_sampling:
+    approach_cone_deg: 15       # 법선 ±θ 접근 콘
+    face_margin: 0.6            # 버튼 면 대비 사용 비율(가장자리 여유)
+    depth_ratio: [0.3, 0.6]     # 검출임계(1.4mm)~press_ceiling 사이 비율 (샘플러가 깊이를 ee_target 에 굽는다)
+    press_ceiling: 0.0017       # 🔴 샘플 깊이 상한(m) < 버튼 하드 스토퍼(2mm) — compliant 유지(스파이크/R11 오염 방지)
+  timeouts: { approach_sec: 8.0, press_sec: 2.0, home_sec: 10.0 }
+  save_failures: false         # 실패 에피소드도 저장(디버그)
+
+# ── run_multifloor.py(스케줄 trip 검증) 전용 — 데이터 수집 아님 ────────────
+schedule:
+  episodes: 3                  # trip 횟수 (auto.episodes 와 무관; 로봇 없는 메커니즘 검증)

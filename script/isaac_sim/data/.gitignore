@@ -1,0 +1,12 @@
+# dev venv (converter 개발/테스트용 — 커밋 금지)
+.venv/
+
+# python 캐시
+__pycache__/
+*.pyc
+
+# 변환 산출물 / 수집 데이터 (런타임 생성물)
+*.hdf5
+*.h5
+out/
+datasets/
