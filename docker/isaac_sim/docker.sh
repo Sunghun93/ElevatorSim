@@ -25,7 +25,7 @@ print_help() {
 Usage: $0 <command> [options]
 
 Commands:
-  setup                Check prerequisites, create dirs, and pull Docker image (build fallback)
+  setup                Check prerequisites, create directories, and build the Docker image
   start <mode>         Start container in one of four modes (mode is required):
       --local          Local X11 environment, idle entrypoint (run sim/lab manually inside)
       --local-sim      Local X11 environment + auto-launch Isaac Sim GUI
@@ -34,7 +34,7 @@ Commands:
   enter                Open interactive shell in running container
   stop                 Stop and remove container
   logs                 Follow container logs
-  remove               Remove container, image, and named volumes
+  remove               Remove container, image, and local caches
 
 EOF
 }
@@ -160,10 +160,7 @@ cmd_start() {
     local mode=""
     for arg in "$@"; do
         case "$arg" in
-            --local)      mode="local"      ;;
-            --local-sim)  mode="local-sim"  ;;
-            --remote)     mode="remote"     ;;
-            --remote-sim) mode="remote-sim" ;;
+            --local|--local-sim|--remote|--remote-sim) mode="${arg#--}" ;;
             *) echo "[ERROR] Unknown option: $arg"; print_help; exit 1 ;;
         esac
     done
@@ -179,65 +176,33 @@ cmd_start() {
 
     cd "${COMPOSE_DIR}"
 
-    case "${mode}" in
-        local)
-            echo "=== Starting container: local X11 environment (idle) ==="
-            prepare_local_x11
-            docker compose \
-                -f docker-compose.yml -f docker-compose.local.yml \
-                -p "${PROJECT_NAME}" up -d
-            echo ""
-            echo "=== Container ready (local, no sim) ==="
-            echo "  DISPLAY: ${DISPLAY}"
-            echo "  Enter:  $0 enter"
-            echo "  Inside: /isaac-sim/python.sh <your_isaaclab_script>.py    # GUI window will appear"
-            echo "  Stop:   $0 stop"
-            ;;
-        local-sim)
-            echo "=== Starting Isaac Sim: local X11 GUI ==="
-            prepare_local_x11
-            docker compose \
-                -f docker-compose.yml -f docker-compose.local.yml -f docker-compose.local-sim.yml \
-                -p "${PROJECT_NAME}" up -d
-            echo ""
-            echo "=== Isaac Sim is starting (local GUI) ==="
-            echo "  DISPLAY: ${DISPLAY}"
-            echo "  Logs:   $0 logs"
-            echo "  Stop:   $0 stop"
-            echo ""
-            echo "  NOTE: First launch may take several minutes (shader compilation)."
-            ;;
-        remote)
-            echo "=== Starting container: remote WebRTC environment (idle) ==="
-            docker compose \
-                -f docker-compose.yml -f docker-compose.remote.yml \
-                -p "${PROJECT_NAME}" up -d
-            SERVER_IP=$(hostname -I 2>/dev/null | awk '{print $1}')
-            SERVER_IP=${SERVER_IP:-localhost}
-            echo ""
-            echo "=== Container ready (remote, no sim) ==="
-            echo "  Server IP: ${SERVER_IP}"
-            echo "  Enter:  $0 enter"
-            echo "  Inside: /isaac-sim/python.sh <your_isaaclab_script>.py    # WebRTC client connects to ${SERVER_IP}"
-            echo "  Stop:   $0 stop"
-            ;;
-        remote-sim)
-            echo "=== Starting Isaac Sim: WebRTC streaming ==="
-            docker compose \
-                -f docker-compose.yml -f docker-compose.remote.yml -f docker-compose.remote-sim.yml \
-                -p "${PROJECT_NAME}" up -d
-            SERVER_IP=$(hostname -I 2>/dev/null | awk '{print $1}')
-            SERVER_IP=${SERVER_IP:-localhost}
-            echo ""
-            echo "=== Isaac Sim is starting (streaming) ==="
-            echo "  Server IP: ${SERVER_IP}"
-            echo "  Connect via WebRTC Streaming Client → enter server IP above"
-            echo "  Logs:   $0 logs"
-            echo "  Stop:   $0 stop"
-            echo ""
-            echo "  NOTE: First launch may take several minutes (shader compilation)."
-            ;;
-    esac
+    local platform="${mode%-sim}"
+    local compose_files=(-f docker-compose.yml -f "docker-compose.${platform}.yml")
+    if [[ "${mode}" == *-sim ]]; then
+        compose_files+=(-f "docker-compose.${mode}.yml")
+    fi
+    if [[ "${platform}" == local ]]; then
+        prepare_local_x11
+    fi
+
+    echo "=== Starting Isaac Sim container (${mode}) ==="
+    docker compose "${compose_files[@]}" -p "${PROJECT_NAME}" up -d
+    if [[ "${platform}" == local ]]; then
+        echo "  DISPLAY: ${DISPLAY}"
+    else
+        local server_ip
+        server_ip=$(hostname -I 2>/dev/null | awk '{print $1}')
+        echo "  Server IP: ${server_ip:-localhost}"
+        echo "  Connect via WebRTC Streaming Client once Isaac Sim is running."
+    fi
+    if [[ "${mode}" == *-sim ]]; then
+        echo "  Logs:   $0 logs"
+        echo "  NOTE: First launch may take several minutes (shader compilation)."
+    else
+        echo "  Enter:  $0 enter"
+        echo "  Inside: /isaac-sim/python.sh <your_isaaclab_script>.py"
+    fi
+    echo "  Stop:   $0 stop"
 
     # Auto-start the Zenoh router in the container (replaces the manual
     # `ros2 run rmw_zenoh_cpp rmw_zenohd` that used to run in frontier_leader_sim).
