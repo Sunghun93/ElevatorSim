@@ -16,7 +16,6 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-import omni.graph.core as og
 from pxr import Gf, Sdf, UsdPhysics
 
 from isaaclab.assets import Articulation as RobotArticulation
@@ -26,6 +25,12 @@ from capture_timing import advance_cameras_and_check_due
 from episode_recorder import EpisodeRecorder                # (utils dir = sys.path)
 
 
+# Action and observation graphs share builders in the inference directory.
+_INFERENCE_DIR = str(Path(__file__).resolve().parents[3] / "inference")
+if _INFERENCE_DIR not in sys.path:
+    sys.path.insert(0, _INFERENCE_DIR)
+
+
 ROBOT_PRIM = "/World/Robot"
 ARM_BRIDGE_GRAPH = "/World/ROS2ArmBridge"
 
@@ -33,9 +38,8 @@ ARM_BRIDGE_GRAPH = "/World/ROS2ArmBridge"
 def load_robot_cfg(cfg_module, cfg_symbol, camera_factory_name):
     """collector.yaml 의 robot.cfg_module(.py)을 동적 로드 → (ArticulationCfg, camera_factory).
 
-    **robot-agnostic**: frontier 외 로봇도 같은 계약을 따르는 자기 `*_cfg.py` 를 가리키면 됨
-    (모듈은 `cfg_symbol`=ArticulationCfg, `camera_factory_name`=(prim_path)->{name:CameraCfg}
-    함수를 노출). 이 수집 코드가 frontier_cfg 를 직접 import 하지 않게 해 frontier 비의존을 달성.
+    모듈은 `cfg_symbol`로 ArticulationCfg를 제공하고, 카메라를 사용할 때는
+    `camera_factory_name(prim_path) -> {name: CameraCfg}` 함수를 제공한다.
     camera_factory_name 이 빈값이면 camera_factory=None(카메라 정의 없는 로봇).
     ⚠️ isaaclab cfg(ArticulationCfg/CameraCfg) 의존 → AppLauncher 기동 후 호출."""
     module_path = Path(cfg_module)
@@ -126,7 +130,7 @@ def respawn_robot(robot, pos, quat, reset_joints=True):
     ⚠️ reset_joints(관절 텔레포트)는 **robot 측 제어기와 비동기 상태 점프**다 — JTC(arm_controller)는
     마지막 명령을 계속 hold 발행하므로 텔레포트 직후 팔이 옛 자세로 도로 끌려가고, 그 끌림 중의
     모든 move_group 실행이 start-state 검증(0.01rad)에서 ABORTED 된다(→ '팔이 안 움직임' 증상).
-    executor(MoveIt→JTC)로 팔을 구동하는 auto 모드는 reset_joints=False + 컨트롤된 home 복귀(REHOME
+    Cyclo MoveL로 팔을 구동하는 auto 모드는 reset_joints=False + 컨트롤된 home 복귀(REHOME
     위상)를 쓴다. teleop(팔을 매 step 직접 hold/구동)은 기존대로 True. docs/failures 2026-07-14 참조."""
     if robot is None:
         return
@@ -173,39 +177,14 @@ def reset_robot_to_initial(robot):
 
 
 def build_ros2_arm_bridge(stage, graph_prim, robot_prim, command_topic, domain_id):
-    """OmniGraph ROS2 팔 브리지 (L3 = robot/drive_frontier_arm_ros2.py 와 동일):
+    """OmniGraph ROS2 관절 명령 브리지:
     OnPlaybackTick → ROS2Context → ROS2 Subscribe Joint State(command_topic)
-    → IsaacArticulationController(robot_prim). 메시지의 jointNames(팔 관절) 만 구동하므로
-    베이스/헤드 등 그 외 관절은 영향 없음(robot-agnostic). rmw_zenoh dlopen 위해 LD_LIBRARY_PATH 필요."""
+    → IsaacArticulationController(robot_prim). 메시지의 jointNames에 지정된 관절을 구동한다."""
     from isaacsim.core.utils.extensions import enable_extension
-    from isaacsim.core.utils.prims import set_targets
-    enable_extension("isaacsim.ros2.bridge")   # ROS2* 노드 생성 전에 활성화
-    og.Controller.edit(
-        {"graph_path": graph_prim, "evaluator_name": "execution"},
-        {
-            og.Controller.Keys.CREATE_NODES: [
-                ("OnTick", "omni.graph.action.OnPlaybackTick"),
-                ("Context", "isaacsim.ros2.bridge.ROS2Context"),
-                ("SubscribeJointState", "isaacsim.ros2.bridge.ROS2SubscribeJointState"),
-                ("ArticulationController", "isaacsim.core.nodes.IsaacArticulationController"),
-            ],
-            og.Controller.Keys.SET_VALUES: [
-                ("Context.inputs:domain_id", domain_id),
-                ("SubscribeJointState.inputs:topicName", command_topic),
-            ],
-            og.Controller.Keys.CONNECT: [
-                ("OnTick.outputs:tick", "SubscribeJointState.inputs:execIn"),
-                ("OnTick.outputs:tick", "ArticulationController.inputs:execIn"),
-                ("Context.outputs:context", "SubscribeJointState.inputs:context"),
-                ("SubscribeJointState.outputs:jointNames",
-                 "ArticulationController.inputs:jointNames"),
-                ("SubscribeJointState.outputs:positionCommand",
-                 "ArticulationController.inputs:positionCommand"),
-            ],
-        },
-    )
-    set_targets(prim=stage.GetPrimAtPath(f"{graph_prim}/ArticulationController"),
-                attribute="inputs:targetPrim", target_prim_paths=[robot_prim])
+    enable_extension("isaacsim.ros2.bridge")
+    from isaac_ros2_graph import build_action_subscribe_graph
+
+    build_action_subscribe_graph(graph_prim, stage, robot_prim, command_topic, domain_id)
 
 
 class RobotSession:
@@ -313,7 +292,7 @@ class RobotSession:
         if configure is not None:
             configure(self.stage, ROBOT_PRIM)
 
-        # 팔 관절 = L3 ROS2 브리지로 leader teleop 구동 (메시지 jointNames 만; --no-arm-bridge 로 비활성).
+        # LeaderRuntime이 명령을 소유하는 경우를 제외하고 JointState 브리지를 설치한다.
         if not args_cli.no_arm_bridge and not self.leader_enabled:
             build_ros2_arm_bridge(self.stage, ARM_BRIDGE_GRAPH, ROBOT_PRIM,
                                   args_cli.command_topic, args_cli.domain_id)

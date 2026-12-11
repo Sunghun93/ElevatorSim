@@ -20,17 +20,12 @@ ROS2 로 발행한다. 팔은 teleop 과 동일한 액션 브리지(`/isaac/join
 
 ⚠️ 물리 device=cpu(코어가 이미 설정 — joint publish GPU 버그 회피). AppLauncher 기동 후 import.
 """
-import sys
 from pathlib import Path
 
 from mode_utils import (RobotSession, ROBOT_PRIM, ARM_BRIDGE_GRAPH,
                         reset_robot_to_initial, hold_robot)
 from config_loader import load_robot_interface
 
-# 추론 공유 OmniGraph 빌더(관측 발행) — inference/ 디렉토리(수집과 분리, 로봇 비의존).
-_INFERENCE_DIR = Path(__file__).resolve().parents[3] / "inference"
-if str(_INFERENCE_DIR) not in sys.path:
-    sys.path.insert(0, str(_INFERENCE_DIR))
 import isaac_ros2_graph as ros2_graph                       # noqa: E402
 
 JOINT_PUBLISH_GRAPH = "/World/ROS2JointStateBridge"
@@ -58,7 +53,6 @@ class InferenceMode:
         interface_path = getattr(args_cli, "interface", "") or \
             str(Path(run.robot.cfg_module).parent / "robot_interface.yaml")
         self.interface = load_robot_interface(interface_path)
-        self._interface_path = interface_path
         if self.interface.domain_id != self.args.domain_id:
             raise ValueError("--domain-id and interface transport.domain_id must match")
         if self.interface.command_topic != self.args.command_topic:

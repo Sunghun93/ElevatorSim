@@ -13,7 +13,7 @@
     - cam_head (ZED, head_link2/zed 부착) — collector 수집/관측 대상
     - cam_left_wrist / cam_right_wrist (D405, 각 arm_*_link7 부착)
 
-⚠️ 베이스 고정 방식 (frontier 와 다름):
+베이스 고정 방식:
     upstream FFW_SG2.usd의 `/Root/ffw_sg2_follower/FixedJoint`를 그대로 사용한다.
     body0가 없는 global joint지만 참조 prim의 spawn transform과 함께 합성되므로 로봇을
     월드 원점이 아니라 **요청한 init_state.pos/rot 위치에 고정**한다. 비영점
@@ -22,9 +22,8 @@
     동시에 사용하거나, FixedJoint를 비활성화한 채 non-rigid wrapper에
     `fix_root_link=True`를 적용하면 중복 고정 또는 `RigidBodyAPI` 예외가 발생한다.
 
-⚠️ actuator API: robotis_lab 원본은 `effort_limit_sim`/`velocity_limit_sim`(최신 Isaac Lab)을
-    쓰지만, 이 collector 컨테이너의 Isaac Lab 은 frontier_cfg 와 동일하게 `effort_limit`/
-    `velocity_limit`(비접미사) 관례다. 값은 원본 이식, 속성명만 컨테이너 관례로 맞췄다.
+actuator API: 수집 컨테이너의 Isaac Lab에서 사용하는 `effort_limit`와 `velocity_limit`에
+    robotis_lab의 토크·속도 한계를 적용한다.
 
 ⚠️ init_state = 2026-10-04 실제 ffw-SNPR48A1048 정지 자세 19축 측정값.
     카메라·home·URDF 범위는 real_robot_20261004.json을 단일 기준으로 사용한다.
@@ -33,6 +32,8 @@
 사용법 (collector robot-agnostic 계약 — mode_utils.load_robot_cfg 가 동적 로드):
     from ffw_sg2_cfg import FFW_SG2_CFG, build_camera_cfgs, SELF_COLLISION_FILTER_GROUPS
 """
+
+from pathlib import Path
 
 import isaaclab.sim as sim_utils
 from isaaclab.actuators import ImplicitActuatorCfg
@@ -43,9 +44,9 @@ from real_robot_alignment import (INITIAL_POSITIONS, JOINT_LIMITS, PROFILE_SHA25
 
 
 # ============================================================
-# 로봇 USD 경로 (컨테이너 bind-mount 경로 — collector.yaml robot.usd 가 override 가능)
+# 로봇 USD 경로 (collector.yaml의 robot.usd로 변경 가능)
 # ============================================================
-FFW_SG2_USD_PATH = "/workspace/frontier_simulation/source/isaac_sim/robot/ffw_sg2/FFW_SG2.usd"
+FFW_SG2_USD_PATH = str(Path(__file__).resolve().with_name("FFW_SG2.usd"))
 
 # FFW gripper 규약: 0.0=open, 1.0=close (USD upper≈1.1rad, Cyclo grasp threshold=0.85rad).
 RIGHT_GRIPPER_CLOSED_POS = 1.0
@@ -173,7 +174,6 @@ JOINT_GROUPS = {
 
 # ============================================================
 # 자기충돌 필터 그룹 (robot-identity; mode_utils.apply_self_collision_filters 가 읽어 적용).
-# FFW 는 frontier 스워브 베이스 같은 드라이브트레인 떨림 이슈가 없어 빈 목록.
 # (베이스는 USD baked FixedJoint로 고정, 휠은 0 홀드 actuator로 잠김. 팔↔몸체 충돌은 살림.)
 # 컨테이너서 휠/팔 자기충돌 jitter 관측 시 여기에 그룹 추가.
 # ============================================================
@@ -195,8 +195,7 @@ CAMERA_UPDATE_HZ = 15.0
 def build_camera_cfgs(robot_path="/World/Robot"):
     """CAMERA_CONFIGS → Isaac Lab CameraCfg (collector camera_factory 계약).
 
-    frontier build_camera_cfgs 와 달리 카메라별 offset(pos/rot/convention)을 개별 적용한다
-    (모든 카메라는 ROS optical convention 사용). prim_path = robot_path 기준."""
+    robot_path를 기준으로 각 카메라의 장착 위치와 회전(ROS optical convention)을 적용한다."""
     cfgs = {}
     for name, camera_conf in CAMERA_CONFIGS.items():
         prim_path = f"{robot_path}/{camera_conf['parent_link']}/{camera_conf['prim_name']}"

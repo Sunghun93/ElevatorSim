@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """joint_state_splitter.py — V1: Isaac 전체 JointState → 그룹별 JointState 분배.
 
-Isaac `ROS2PublishJointState` 는 articulation **전체 DOF**(frontier=16)를 한 토픽
+Isaac `ROS2PublishJointState` 는 articulation **전체 DOF**를 한 토픽
 (`joint_states_source`)에 발행한다. 그러나:
   - Isaac 5.1 PublishJointState 는 관절 subset 발행을 지원하지 않고,
   - GR00T RobotClient 는 그룹 토픽에서 받은 position 배열을 **통째로** 그 그룹 상태로 쓴다
     (joint_names 로 선별하지 않음), 게다가 Isaac DOF 순서 ≠ 학습 순서.
 → 이 노드가 source 의 JointState 에서 각 그룹의 joints 를 **이름으로 select + reorder** 해
-  그룹 토픽(/arm/joint_states 등)으로 재발행한다. (relay·image republisher 와 같은 어댑터 계층.)
+  그룹 토픽(FFW_SG2는 /joint_states)으로 재발행한다. (relay·image republisher 와 같은 어댑터 계층.)
 
 WHERE THIS RUNS: leader 컨테이너(py3.12, rclpy). Isaac py3.11 은 rclpy 불가 — relay 와 같은 자리.
 config_loader(scene_assembler 의존) 대신 robot_interface.yaml 을 직접 읽는다(relay 와 동일 standalone).
@@ -15,7 +15,7 @@ transport=Zenoh → 호스트 `rmw_zenoh_cpp rmw_zenohd` 라우터 필요.
 
 실행(leader 컨테이너, ROS2 sourced):
     python3 joint_state_splitter.py \
-        --ros-args -p interface_path:=/workspace/frontier_simulation/source/isaac_sim/robot/frontier/robot_interface.yaml
+        --ros-args -p interface_path:=/workspace/frontier_simulation/source/isaac_sim/robot/ffw_sg2/robot_interface.yaml
 """
 
 

@@ -165,7 +165,6 @@ class AutoMode:
         self._current_sample_seed = None    # 현재 모션 진단/HDF5 aux에 사용한 실제 seed
         self._current_sample_index = None   # 현재 모션 진단/HDF5 aux에 사용한 sample index
         self._success_count = 0        # 성공 저장 수
-        self._rehome_attempts = 0      # REHOME home 재요청 횟수(에피소드 전이마다 리셋)
         self._planning_frame_prim = None   # goal_frame(base_frame) prim — TF parent
         self._ee_link_prim_path = None     # ee_link_prim USD 존재 검증/로그용
         self._ee_body_index = None         # articulation body tensor의 물리 EE 기준 body index
@@ -209,9 +208,7 @@ class AutoMode:
         self._home_ee_pose = None          # 에피소드 시작 home EE world pose (pos, quat_wxyz) — home goal
         self._right_home_base_pose = None  # 최초 manipulation home의 base-relative right TCP
         self._left_home_body_pose = None   # episode 시작 PhysX body world home
-        self._left_home_link_pose = None   # episode 시작 Cyclo controlled-link world home
         self._left_home_body_base_pose = None
-        self._left_home_link_base_pose = None
         self._left_home_joint_snapshot = None
         self._right_home_joint_snapshot = None
         self._home_after_action = None
@@ -221,7 +218,6 @@ class AutoMode:
         self._approach_goal = None         # (pos, quat_wxyz) approach(pre-contact) 목표 — 발행 후 EE 수렴 판정
         self._press_goal = None            # (pos, quat_wxyz) press 목표 — approach 도달 후 발행
         self._pending_signal = None        # 기존 bimanual home Int32 신호만 다음 step에 level 발행.
-        self._failure_reason = None        # 실패 home 복귀 중 확정할 원래 실패 사유
         self._button_role = None
         self._button_key = None
         self._episode_recording_kwargs = None
@@ -1484,7 +1480,6 @@ class AutoMode:
     def _prepare_episode_recording(self, step):
         """Sample press goal at arms-home, then align head to button before recording."""
         run = self.run
-        self._failure_reason = None
         # home pose는 SETTLE의 _capture_bimanual_home()에서 이미 캡처했다.
         geometry = self._press_target_geometry()
         sampling = self.auto.press_sampling
@@ -1744,7 +1739,6 @@ class AutoMode:
             "unknown" if displacement is None else f"{displacement * 1000.0:.2f}mm"
         )
         threshold_text = f"{buttons.press_threshold * 1000.0:.2f}mm"
-        self._failure_reason = "press timeout"
         self._begin_bimanual_home(
             step, success=False, reason="press timeout"
         )
@@ -1797,15 +1791,12 @@ class AutoMode:
             if success:
                 self._success_count += 1                 # 기록 off — task 성공으로 집계
             print(f"  [auto] ep{self._episode_count} {reason} → (기록off{' 성공' if success else ''})")
-        self._failure_reason = None
         self._enter_phase(PHASE_COOLDOWN, step)
 
     def _start_next_episode(self, step):
         """양팔 home이 확인된 완료 episode 뒤에만 다음 random base spawn을 적용한다."""
         if self.session.record_active:
             self.session.recorder.discard()
-        self._failure_reason = None
-        self._rehome_attempts = 0
         if self.left_observation is None:
             if self._home_reached():
                 self._after_rehome(step)
@@ -2404,33 +2395,20 @@ class AutoMode:
                 f"{self._format_joint_home_diag(joint_diag)}"
             )
         base_pose = self._base_pose()
-        body_to_controlled_link = (
-            tuple(self.left_observation.body_to_controlled_link_offset),
-            tuple(self.left_observation.body_to_controlled_link_rotation_wxyz),
-        )
         if self._right_home_base_pose is None:
             current_right_home = self._ee_pose()
             current_left_body_home = self._left_body_pose()
-            current_left_link_home = compose_pose(
-                current_left_body_home, body_to_controlled_link
-            )
             self._right_home_base_pose = relative_pose(
                 base_pose, current_right_home
             )
             self._left_home_body_base_pose = relative_pose(
                 base_pose, current_left_body_home
             )
-            self._left_home_link_base_pose = relative_pose(
-                base_pose, current_left_link_home
-            )
         self._home_ee_pose = compose_pose(
             base_pose, self._right_home_base_pose
         )
         self._left_home_body_pose = compose_pose(
             base_pose, self._left_home_body_base_pose
-        )
-        self._left_home_link_pose = compose_pose(
-            base_pose, self._left_home_link_base_pose
         )
         print(
             "  [auto] 양팔 configured nominal home 목표 갱신 "
@@ -2757,7 +2735,7 @@ class AutoMode:
 
     # ── 로봇 하위에서 이름으로 링크 prim 찾기 ──
     def _find_link_prim(self, link_name: str):
-        """ROBOT_PRIM 하위에서 이름이 link_name 인 prim 경로 반환(planning frame = omy_link0)."""
+        """ROBOT_PRIM 하위에서 이름이 link_name 인 prim 경로 반환(planning frame은 auto.motion.goal_frame)."""
         robot_root = self.stage.GetPrimAtPath(ROBOT_PRIM)
         if not robot_root or not robot_root.IsValid():
             return None

@@ -24,7 +24,7 @@ def isaac_raw_topic(camera_name: str) -> str:
 def find_articulation_root(stage, container_path: str) -> str:
     """container_path 아래에서 ArticulationRootAPI 가진 prim 을 찾는다(없으면 container 그대로).
 
-    USD 를 prim_path 에 reference 하면 root 가 자식에 올 수 있다(frontier=`/World/Robot/base_link`).
+    USD 를 prim_path 에 reference 하면 root 가 자식에 올 수 있다.
     ROS2Publish/Subscribe 노드의 targetPrim 은 정확한 root 를 요구한다."""
     container_prim = stage.GetPrimAtPath(container_path)
     if container_prim and container_prim.IsValid():
@@ -38,7 +38,7 @@ def build_action_subscribe_graph(graph_prim, stage, articulation_root, command_t
     """OnPlaybackTick → ROS2SubscribeJointState(command_topic) → IsaacArticulationController.
 
     메시지 jointNames 만 구동(나머지 DOF 는 현재 타겟 유지). teleop·추론 공유 액션 경로."""
-    og.Controller.edit(
+    graph, _, _, _ = og.Controller.edit(
         {"graph_path": graph_prim, "evaluator_name": "execution"},
         {
             og.Controller.Keys.CREATE_NODES: [
@@ -63,6 +63,7 @@ def build_action_subscribe_graph(graph_prim, stage, articulation_root, command_t
     )
     set_targets(prim=stage.GetPrimAtPath(f"{graph_prim}/ArticulationController"),
                 attribute="inputs:targetPrim", target_prim_paths=[articulation_root])
+    return graph
 
 
 def build_jointstate_publish_graph(graph_prim, stage, articulation_root, topic, domain_id):

@@ -8,6 +8,25 @@ import math
 from pxr import Usd, UsdShade, UsdGeom, Sdf, Gf
 
 
+def make_uv_texture(stage, path):
+    """Define a clamped RGB sampler; the caller supplies its file and UV source."""
+    texture = UsdShade.Shader.Define(stage, path)
+    texture.CreateIdAttr("UsdUVTexture")
+    texture.CreateInput("file", Sdf.ValueTypeNames.Asset)
+    texture.CreateInput("wrapS", Sdf.ValueTypeNames.Token).Set("clamp")
+    texture.CreateInput("wrapT", Sdf.ValueTypeNames.Token).Set("clamp")
+    texture.CreateOutput("rgb", Sdf.ValueTypeNames.Float3)
+    return texture
+
+
+def _make_uv_reader(stage, material_path):
+    uv_reader = UsdShade.Shader.Define(stage, f"{material_path}/UV")
+    uv_reader.CreateIdAttr("UsdPrimvarReader_float2")
+    uv_reader.CreateInput("varname", Sdf.ValueTypeNames.Token).Set("st")
+    uv_reader.CreateOutput("result", Sdf.ValueTypeNames.Float2)
+    return uv_reader
+
+
 def make_emissive_material(stage, material_path: str):
     """UsdPreviewSurface 기반 emissive material.
        diffuseColor + emissiveColor 모두 텍스처 rgb 에 연결 → 발광 + 비발광 시 검정.
@@ -18,17 +37,9 @@ def make_emissive_material(stage, material_path: str):
     shader = UsdShade.Shader.Define(stage, f"{material_path}/Shader")
     shader.CreateIdAttr("UsdPreviewSurface")
 
-    texture_shader = UsdShade.Shader.Define(stage, f"{material_path}/Tex")
-    texture_shader.CreateIdAttr("UsdUVTexture")
-    texture_file_input = texture_shader.CreateInput("file", Sdf.ValueTypeNames.Asset)
-    texture_shader.CreateInput("wrapS", Sdf.ValueTypeNames.Token).Set("clamp")
-    texture_shader.CreateInput("wrapT", Sdf.ValueTypeNames.Token).Set("clamp")
-    texture_shader.CreateOutput("rgb", Sdf.ValueTypeNames.Float3)
+    texture_shader = make_uv_texture(stage, f"{material_path}/Tex")
 
-    uv_reader = UsdShade.Shader.Define(stage, f"{material_path}/UV")
-    uv_reader.CreateIdAttr("UsdPrimvarReader_float2")
-    uv_reader.CreateInput("varname", Sdf.ValueTypeNames.Token).Set("st")
-    uv_reader.CreateOutput("result", Sdf.ValueTypeNames.Float2)
+    uv_reader = _make_uv_reader(stage, material_path)
 
     texture_shader.CreateInput("st", Sdf.ValueTypeNames.Float2).ConnectToSource(
         uv_reader.ConnectableAPI(), "result"
@@ -43,7 +54,7 @@ def make_emissive_material(stage, material_path: str):
     shader.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(0.8)
     shader.CreateInput("metallic", Sdf.ValueTypeNames.Float).Set(0.0)
     material.CreateSurfaceOutput().ConnectToSource(shader.ConnectableAPI(), "surface")
-    return material, texture_file_input
+    return material, texture_shader.GetInput("file")
 
 
 def _uv_center_transform(rotation_deg: float, flip_u: bool):
@@ -78,25 +89,12 @@ def make_button_led_material(stage, material_path: str, texture_path: str,
     shader = UsdShade.Shader.Define(stage, f"{material_path}/Shader")
     shader.CreateIdAttr("UsdPreviewSurface")
 
-    texture_shader = UsdShade.Shader.Define(stage, f"{material_path}/Tex")
-    texture_shader.CreateIdAttr("UsdUVTexture")
-    texture_shader.CreateInput("file", Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath(texture_path))
-    texture_shader.CreateInput("wrapS", Sdf.ValueTypeNames.Token).Set("clamp")
-    texture_shader.CreateInput("wrapT", Sdf.ValueTypeNames.Token).Set("clamp")
-    # rgb = 텍스처 × scale + bias.
-    #   scale = 발광색 × 세기 → 심볼(텍스처 밝은 부분)이 그 색으로 HDR 발광
-    #   bias  = 배경색        → 텍스처 검정(=0) 부분이 배경색으로 채워짐(0×scale+bias)
-    texture_shader.CreateInput("scale", Sdf.ValueTypeNames.Float4).Set(
-        Gf.Vec4f(emissive_color[0] * glow, emissive_color[1] * glow, emissive_color[2] * glow, 1.0))
-    texture_shader.CreateInput("bias", Sdf.ValueTypeNames.Float4).Set(
-        Gf.Vec4f(bg_color[0], bg_color[1], bg_color[2], 0.0))
-    texture_shader.CreateOutput("rgb", Sdf.ValueTypeNames.Float3)
+    texture_shader = make_uv_texture(stage, f"{material_path}/Tex")
+    texture_shader.GetInput("file").Set(Sdf.AssetPath(texture_path))
+    _set_led_emission(texture_shader, emissive_color, glow, bg_color)
     texture_shader.CreateOutput("a", Sdf.ValueTypeNames.Float)
 
-    uv_reader = UsdShade.Shader.Define(stage, f"{material_path}/UV")
-    uv_reader.CreateIdAttr("UsdPrimvarReader_float2")
-    uv_reader.CreateInput("varname", Sdf.ValueTypeNames.Token).Set("st")
-    uv_reader.CreateOutput("result", Sdf.ValueTypeNames.Float2)
+    uv_reader = _make_uv_reader(stage, material_path)
 
     # 기호 방향 보정(UV 중심 회전/반전) — 캡 radial UV 에서 digit 이 돌아/뒤집혀 보이는 것 교정.
     uv_scale, uv_translation = _uv_center_transform(symbol_rotation_deg, symbol_flip_u)
@@ -115,16 +113,12 @@ def make_button_led_material(stage, material_path: str, texture_path: str,
     # 불투명 유지: subset 을 body 캡에 직접 바인딩하므로 opacity cutout 이면 캡이 see-through 된다.
     # 반사 표면색과 발광을 분리한다. OFF의 밝기를 낮추기 위해 심볼을 지우거나
     # ON 때 diffuse까지 HDR로 증폭하지 않는다. Hall style 변경 시 file도 함께 갱신한다.
-    base_texture = UsdShade.Shader.Define(stage, f"{material_path}/BaseTex")
-    base_texture.CreateIdAttr("UsdUVTexture")
-    base_texture.CreateInput("file", Sdf.ValueTypeNames.Asset).Set(Sdf.AssetPath(texture_path))
-    base_texture.CreateInput("wrapS", Sdf.ValueTypeNames.Token).Set("clamp")
-    base_texture.CreateInput("wrapT", Sdf.ValueTypeNames.Token).Set("clamp")
+    base_texture = make_uv_texture(stage, f"{material_path}/BaseTex")
+    base_texture.GetInput("file").Set(Sdf.AssetPath(texture_path))
     base_texture.CreateInput("scale", Sdf.ValueTypeNames.Float4).Set(Gf.Vec4f(0.25, 0.25, 0.25, 1.0))
     base_texture.CreateInput("st", Sdf.ValueTypeNames.Float2).ConnectToSource(
         uv_xform.ConnectableAPI(), "result"
     )
-    base_texture.CreateOutput("rgb", Sdf.ValueTypeNames.Float3)
     shader.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).ConnectToSource(
         base_texture.ConnectableAPI(), "rgb"
     )
@@ -145,8 +139,11 @@ def set_button_led_appearance(stage, material: UsdShade.Material,
     리셋이 일어나지 않는다** — led_on/off 가 버튼 body 를 튕겨내 pusher 를 삼키던 문제의 해법.
       scale = 발광색 × glow,  bias = 배경색."""
     tex = UsdShade.Shader.Get(stage, material.GetPrim().GetPath().AppendChild("Tex"))
-    if not tex:
-        return
+    if tex:
+        _set_led_emission(tex, emissive_color, glow, bg_color)
+
+
+def _set_led_emission(tex, emissive_color, glow, bg_color):
     tex.CreateInput("scale", Sdf.ValueTypeNames.Float4).Set(
         Gf.Vec4f(emissive_color[0] * glow, emissive_color[1] * glow, emissive_color[2] * glow, 1.0))
     tex.CreateInput("bias", Sdf.ValueTypeNames.Float4).Set(

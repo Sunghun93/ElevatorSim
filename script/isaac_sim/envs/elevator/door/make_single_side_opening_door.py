@@ -14,60 +14,16 @@ from pathlib import Path
 _DOOR_DIR = str(Path(__file__).resolve().parent)
 if _DOOR_DIR not in sys.path:
     sys.path.insert(0, _DOOR_DIR)
-from door_drive_physics import apply_door_drive
+from door_drive_physics import create_cabin_door_stage, create_driven_panel
 
 
 def build(spec: dict, params: dict, out_path: Path, variant: str | None = None) -> Path:
-    from pxr import Usd, UsdGeom, Gf, UsdPhysics, Sdf
-
     out_path = Path(out_path)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-
-    prim_name = params['prim_name']
-    side_w = params['side_width']
-    # Door is mounted on the cabin (C1) → prims named cabin_* (floor-independent).
-
-    door_h = params['height']
-    door_t = params['thickness']
-    wall_t = params['wall_thickness']
-    # runner가 door.common의 drive tuning을 resolved params로 주입한다.
-    drive_stiffness = params.get('stiffness')
-    drive_damping = params.get('damping')
-
-    door_y = -(wall_t / 2 + door_t / 2 + 0.001)
-
-    stage = Usd.Stage.CreateNew(str(out_path))
-    UsdGeom.SetStageMetersPerUnit(stage, 1.0)
-    UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
-
-    root = UsdGeom.Xform.Define(stage, f'/{prim_name}')
-    stage.SetDefaultPrim(root.GetPrim())
-    UsdGeom.Scope.Define(stage, f'/{prim_name}/looks')
-
-    # door_anchor: 정적 앵커(빈 Xform). cabin 에 참조되면 PhysX 가 최근접 RigidBody 조상
-    # = cabin_frame 으로 해석 → door_joint body0 가 cabin_frame 링크가 된다(버튼 bezel 패턴).
-    anchor_path = f'/{prim_name}/door_anchor'
-    UsdGeom.Xform.Define(stage, anchor_path)
-    anchor_prim = stage.GetPrimAtPath(anchor_path)
-
-    # 단일 도어 패널 = articulation 링크(door_joint: Prismatic X + position drive).
-    # 닫힘 = joint 0(authored X), 열림 = +side_w. cabin_frame 에 묶여 함께 이동.
-    door_path = f'/{prim_name}/cabin_single_door'
-    panel = UsdGeom.Cube.Define(stage, door_path)
-    panel.GetSizeAttr().Set(1.0)
-    xf = UsdGeom.Xformable(panel)
-    xf.AddTranslateOp().Set(Gf.Vec3d(0, door_y, door_h / 2))
-    xf.AddScaleOp().Set(Gf.Vec3f(side_w, door_t, door_h))
-    panel_prim = panel.GetPrim()
-    UsdPhysics.CollisionAPI.Apply(panel_prim)
-    # cabin:openX 유지(DoorController 가 열림 목표로 읽음; = door_joint limit).
-    panel_prim.CreateAttribute('cabin:openX', Sdf.ValueTypeNames.Float).Set(float(side_w))
-    drive_kwargs = {}
-    if drive_stiffness is not None:
-        drive_kwargs['stiffness'] = float(drive_stiffness)
-    if drive_damping is not None:
-        drive_kwargs['damping'] = float(drive_damping)
-    apply_door_drive(panel_prim, anchor_prim, open_x=side_w, **drive_kwargs)
+    width = params['side_width']
+    y = -(params['wall_thickness'] / 2 + params['thickness'] / 2 + 0.001)
+    stage = create_cabin_door_stage(out_path, params['prim_name'])
+    create_driven_panel(stage, 'cabin_single_door', params,
+                        width=width, x=0, y=y, open_x=width)
 
     stage.Save()
     return out_path

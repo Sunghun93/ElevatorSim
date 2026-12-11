@@ -44,6 +44,40 @@ def _local_translate(prim):
     return Gf.Vec3d(0.0, 0.0, 0.0)
 
 
+def create_cabin_door_stage(out_path, prim_name):
+    from pxr import Usd, UsdGeom
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    stage = Usd.Stage.CreateNew(str(out_path))
+    UsdGeom.SetStageMetersPerUnit(stage, 1.0)
+    UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
+    root = UsdGeom.Xform.Define(stage, f'/{prim_name}').GetPrim()
+    stage.SetDefaultPrim(root)
+    UsdGeom.Scope.Define(stage, root.GetPath().AppendChild('looks'))
+    # Inside a cabin reference this anchor resolves to the cabin_frame rigid body.
+    UsdGeom.Xform.Define(stage, root.GetPath().AppendChild('door_anchor'))
+    return stage
+
+
+def create_driven_panel(stage, name, params, *, width, x, y, open_x):
+    from pxr import Gf, Sdf, UsdGeom, UsdPhysics
+
+    root = stage.GetDefaultPrim()
+    panel = UsdGeom.Cube.Define(stage, root.GetPath().AppendChild(name))
+    panel.GetSizeAttr().Set(1.0)
+    height = params['height']
+    panel.AddTranslateOp().Set(Gf.Vec3d(x, y, height / 2))
+    panel.AddScaleOp().Set(Gf.Vec3f(width, params['thickness'], height))
+
+    prim = panel.GetPrim()
+    UsdPhysics.CollisionAPI.Apply(prim)
+    prim.CreateAttribute('cabin:openX', Sdf.ValueTypeNames.Float).Set(float(open_x))
+    tuning = {key: float(params[key]) for key in ('stiffness', 'damping')
+              if params.get(key) is not None}
+    apply_door_drive(prim, root.GetChild('door_anchor'), open_x=open_x, **tuning)
+    return prim
+
+
 def apply_door_drive(
     panel_prim,
     anchor_prim,

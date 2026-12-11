@@ -10,23 +10,14 @@ import math
 import sys
 from pathlib import Path
 
-# button_press_physics 는 같은 디렉토리의 standalone 모듈 — 빌더가 importlib 로 독립 로드(패키지 아님)
-# 되므로 sys.path 보강 후 import. pxr 은 헬퍼 내부에서 lazy import 되어 본 import 는 부팅 영향 없음.
 _BUTTON_DIR = str(Path(__file__).resolve().parent)
 if _BUTTON_DIR not in sys.path:
     sys.path.insert(0, _BUTTON_DIR)
-from button_press_physics import apply_press_physics, reverse_button_facing
+from button_geometry import create_bezel, create_body, create_button_stage, mount_button
 
 
-def _create_stadium(stage, prim_path, width, height_z, depth, axis='Y', arc_segments=16):
-    from pxr import UsdGeom, Gf, Sdf
-
-    mesh = UsdGeom.Mesh.Define(stage, prim_path)
-
-    half_w = width / 2.0
-    half_d = depth / 2.0
-
-    radius = half_w
+def _stadium_outline(width, height_z, arc_segments):
+    radius = width / 2.0
 
     straight_half = (height_z - width) / 2.0
     if straight_half < 0:
@@ -46,257 +37,17 @@ def _create_stadium(stage, prim_path, width, height_z, depth, axis='Y', arc_segm
         z = -straight_half + radius * math.sin(angle)
         outline.append((x, z))
 
-    num_outline = len(outline)
-
-    points = []
-    for x, z in outline:
-        points.append(Gf.Vec3f(x, -half_d, z))
-        points.append(Gf.Vec3f(x,  half_d, z))
-
-    points.append(Gf.Vec3f(0, -half_d, 0))
-    points.append(Gf.Vec3f(0,  half_d, 0))
-
-    back_center = num_outline * 2
-    front_center = num_outline * 2 + 1
-
-    normals = []
-    uvs = []
-    face_vertex_indices = []
-    face_vertex_counts = []
-
-    perimeter = 0.0
-    edge_lengths = []
-    for i in range(num_outline):
-        next_i = (i + 1) % num_outline
-        dx = outline[next_i][0] - outline[i][0]
-        dz = outline[next_i][1] - outline[i][1]
-        length = math.sqrt(dx * dx + dz * dz)
-        edge_lengths.append(length)
-        perimeter += length
-
-    cumulative = 0.0
-    for i in range(num_outline):
-        next_i = (i + 1) % num_outline
-
-        i_b = i * 2
-        i_f = i * 2 + 1
-        ni_b = next_i * 2
-        ni_f = next_i * 2 + 1
-
-        face_vertex_indices.extend([i_b, ni_b, ni_f, i_f])
-        face_vertex_counts.append(4)
-
-        dx = outline[next_i][0] - outline[i][0]
-        dz = outline[next_i][1] - outline[i][1]
-        length = math.sqrt(dx * dx + dz * dz)
-        if length > 0:
-            nx = dz / length
-            nz = -dx / length
-        else:
-            nx, nz = 1, 0
-        n = Gf.Vec3f(nx, 0, nz)
-        normals.extend([n, n, n, n])
-
-        u0 = cumulative / perimeter
-        u1 = (cumulative + edge_lengths[i]) / perimeter
-        uvs.extend([
-            Gf.Vec2f(u0, 0), Gf.Vec2f(u1, 0),
-            Gf.Vec2f(u1, 1), Gf.Vec2f(u0, 1)
-        ])
-        cumulative += edge_lengths[i]
-
-    for i in range(num_outline):
-        next_i = (i + 1) % num_outline
-        face_vertex_indices.extend([back_center, i * 2, next_i * 2])
-        face_vertex_counts.append(3)
-
-        normals.extend([Gf.Vec3f(0, -1, 0)] * 3)
-
-        ox, oz = outline[i]
-        nox, noz = outline[next_i]
-        uvs.extend([
-            Gf.Vec2f(0.5, 0.5),
-            Gf.Vec2f(0.5 + ox / width, 0.5 + oz / height_z),
-            Gf.Vec2f(0.5 + nox / width, 0.5 + noz / height_z)
-        ])
-
-    for i in range(num_outline):
-        next_i = (i + 1) % num_outline
-        face_vertex_indices.extend([front_center, next_i * 2 + 1, i * 2 + 1])
-        face_vertex_counts.append(3)
-
-        normals.extend([Gf.Vec3f(0, 1, 0)] * 3)
-
-        ox, oz = outline[i]
-        nox, noz = outline[next_i]
-        uvs.extend([
-            Gf.Vec2f(0.5, 0.5),
-            Gf.Vec2f(0.5 + nox / width, 0.5 + noz / height_z),
-            Gf.Vec2f(0.5 + ox / width, 0.5 + oz / height_z)
-        ])
-
-    mesh.CreatePointsAttr(points)
-    mesh.CreateFaceVertexIndicesAttr(face_vertex_indices)
-    mesh.CreateFaceVertexCountsAttr(face_vertex_counts)
-    mesh.CreateNormalsAttr(normals)
-    mesh.SetNormalsInterpolation('faceVarying')
-    mesh.CreateSubdivisionSchemeAttr('none')
-
-    primvars_api = UsdGeom.PrimvarsAPI(mesh)
-    uv_primvar = primvars_api.CreatePrimvar('st', Sdf.ValueTypeNames.TexCoord2fArray,
-                                             UsdGeom.Tokens.faceVarying)
-    uv_primvar.Set(uvs)
-
-    # num_outline 도 반환: 면 순서 [측면 N · 뒷면(−Y) N · 앞면(+Y) N] → +Y 앞면 = range(2N,3N).
-    return mesh, num_outline
-
-
-def _add_symbol_subset(stage, body_mesh, num_outline):
-    """body +Y 앞면(front cap) 면들을 materialBind GeomSubset 'symbol' 으로 묶어 둔다.
-    (기존 ellipse 는 기호가 없었음 — circle/rectangle/square 와 동일하게 LED 기호 바인딩 대상 추가,
-    평탄화 시 body 서브-prim 참조에 함께 따라오도록.) 앞면 = range(2N, 3N)."""
-    from pxr import UsdGeom, UsdShade, Vt
-
-    front_cap_faces = list(range(2 * num_outline, 3 * num_outline))
-    symbol_subset = UsdGeom.Subset.CreateGeomSubset(
-        body_mesh, "symbol", UsdGeom.Tokens.face,
-        Vt.IntArray(front_cap_faces), "materialBind")
-    UsdShade.MaterialBindingAPI.Apply(symbol_subset.GetPrim())
-    return symbol_subset
-
-
-def _create_stadium_ring(stage, prim_path, outer_w, outer_h, inner_w, inner_h, depth,
-                         axis='Y', arc_segments=16):
-    from pxr import UsdGeom, Gf, Sdf
-
-    mesh = UsdGeom.Mesh.Define(stage, prim_path)
-
-    half_d = depth / 2.0
-
-    def make_stadium_outline(w, h, segs):
-        half_w = w / 2.0
-        radius = half_w
-        straight_half = (h - w) / 2.0
-        if straight_half < 0:
-            straight_half = 0
-
-        outline = []
-        for i in range(segs + 1):
-            angle = -math.pi / 2 + math.pi * i / segs
-            x = radius * math.cos(angle)
-            z = straight_half + radius * math.sin(angle)
-            outline.append((x, z))
-        for i in range(segs + 1):
-            angle = math.pi / 2 + math.pi * i / segs
-            x = radius * math.cos(angle)
-            z = -straight_half + radius * math.sin(angle)
-            outline.append((x, z))
-        return outline
-
-    outer_outline = make_stadium_outline(outer_w, outer_h, arc_segments)
-    inner_outline = make_stadium_outline(inner_w, inner_h, arc_segments)
-
-    num_pts = len(outer_outline)
-
-    points = []
-    for i in range(num_pts):
-        ox, oz = outer_outline[i]
-        ix, iz = inner_outline[i]
-        points.append(Gf.Vec3f(ox, -half_d, oz))
-        points.append(Gf.Vec3f(ox,  half_d, oz))
-        points.append(Gf.Vec3f(ix, -half_d, iz))
-        points.append(Gf.Vec3f(ix,  half_d, iz))
-
-    normals = []
-    uvs = []
-    face_vertex_indices = []
-    face_vertex_counts = []
-
-    for i in range(num_pts):
-        next_i = (i + 1) % num_pts
-
-        o_b = i * 4
-        o_f = i * 4 + 1
-        i_b = i * 4 + 2
-        i_f = i * 4 + 3
-        no_b = next_i * 4
-        no_f = next_i * 4 + 1
-        ni_b = next_i * 4 + 2
-        ni_f = next_i * 4 + 3
-
-        u0 = i / num_pts
-        u1 = (i + 1) / num_pts
-
-        ox1, oz1 = outer_outline[i]
-        ox2, oz2 = outer_outline[next_i]
-        dx, dz = ox2 - ox1, oz2 - oz1
-        length = math.sqrt(dx * dx + dz * dz)
-        if length > 0:
-            n_out = Gf.Vec3f(dz / length, 0, -dx / length)
-        else:
-            n_out = Gf.Vec3f(1, 0, 0)
-        n_in = Gf.Vec3f(-n_out[0], 0, -n_out[2])
-
-        face_vertex_indices.extend([o_b, no_b, no_f, o_f])
-        face_vertex_counts.append(4)
-        normals.extend([n_out, n_out, n_out, n_out])
-        uvs.extend([Gf.Vec2f(u0, 0), Gf.Vec2f(u1, 0),
-                     Gf.Vec2f(u1, 1), Gf.Vec2f(u0, 1)])
-
-        face_vertex_indices.extend([i_f, ni_f, ni_b, i_b])
-        face_vertex_counts.append(4)
-        normals.extend([n_in, n_in, n_in, n_in])
-        uvs.extend([Gf.Vec2f(u0, 0), Gf.Vec2f(u1, 0),
-                     Gf.Vec2f(u1, 1), Gf.Vec2f(u0, 1)])
-
-        face_vertex_indices.extend([o_f, no_f, ni_f, i_f])
-        face_vertex_counts.append(4)
-        normals.extend([Gf.Vec3f(0, 1, 0)] * 4)
-        uvs.extend([Gf.Vec2f(u0, 0), Gf.Vec2f(u1, 0),
-                     Gf.Vec2f(u1, 1), Gf.Vec2f(u0, 1)])
-
-        face_vertex_indices.extend([i_b, ni_b, no_b, o_b])
-        face_vertex_counts.append(4)
-        normals.extend([Gf.Vec3f(0, -1, 0)] * 4)
-        uvs.extend([Gf.Vec2f(u0, 0), Gf.Vec2f(u1, 0),
-                     Gf.Vec2f(u1, 1), Gf.Vec2f(u0, 1)])
-
-    mesh.CreatePointsAttr(points)
-    mesh.CreateFaceVertexIndicesAttr(face_vertex_indices)
-    mesh.CreateFaceVertexCountsAttr(face_vertex_counts)
-    mesh.CreateNormalsAttr(normals)
-    mesh.SetNormalsInterpolation('faceVarying')
-    mesh.CreateSubdivisionSchemeAttr('none')
-
-    primvars_api = UsdGeom.PrimvarsAPI(mesh)
-    uv_primvar = primvars_api.CreatePrimvar('st', Sdf.ValueTypeNames.TexCoord2fArray,
-                                             UsdGeom.Tokens.faceVarying)
-    uv_primvar.Set(uvs)
-
-    return mesh
+    return outline
 
 
 def build(spec: dict, params: dict, out_path: Path, variant: str | None = None) -> Path:
-    from pxr import Usd, UsdGeom, Gf, UsdPhysics
-
     out_path = Path(out_path)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
 
     prim_name = params['prim_name']
     body = params['body']
     bezel = params['bezel']
     common = (spec.get('button') or {}).get('common', {})
-    wall_gap = common.get('wall_gap', 0.005)
-    press_depth = common.get('press_depth', 0.002)
-    press_stiffness = common.get('press_stiffness', 200.0)
-
-    stage = Usd.Stage.CreateNew(str(out_path))
-    UsdGeom.SetStageMetersPerUnit(stage, 1.0)
-    UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
-
-    root = UsdGeom.Xform.Define(stage, f'/{prim_name}')
-    stage.SetDefaultPrim(root.GetPrim())
-    UsdGeom.Scope.Define(stage, f'/{prim_name}/looks')
+    stage = create_button_stage(out_path, prim_name)
 
     if bezel['inner_w'] >= bezel['outer_w'] or bezel['inner_h'] >= bezel['outer_h']:
         raise ValueError(
@@ -305,34 +56,13 @@ def build(spec: dict, params: dict, out_path: Path, variant: str | None = None) 
             f"inner=({bezel['inner_w']}, {bezel['inner_h']}). "
             f"Enlarge outer or reduce inner.")
 
-    bezel_mesh = _create_stadium_ring(stage, f'/{prim_name}/bezel',
-                                      outer_w=bezel['outer_w'],
-                                      outer_h=bezel['outer_h'],
-                                      inner_w=bezel['inner_w'],
-                                      inner_h=bezel['inner_h'],
-                                      depth=bezel['depth'],
-                                      axis='Y', arc_segments=16)
-    bezel_y = wall_gap + bezel['depth'] / 2
-    UsdGeom.Xformable(bezel_mesh).AddTranslateOp().Set(Gf.Vec3d(0, bezel_y, 0))
-    UsdPhysics.CollisionAPI.Apply(bezel_mesh.GetPrim())
-
-    body_mesh, body_outline_count = _create_stadium(
-        stage, f'/{prim_name}/body',
-        width=body['width'],
-        height_z=body['height_z'],
-        depth=body['depth'],
-        axis='Y', arc_segments=16)
-    body_y = wall_gap + bezel['depth'] / 2
-    UsdGeom.Xformable(body_mesh).AddTranslateOp().Set(Gf.Vec3d(0, body_y, 0))
-    UsdPhysics.CollisionAPI.Apply(body_mesh.GetPrim())
-
-    # body 를 정적 bezel 앵커에 PrismaticJoint + 복원 스프링으로 물리화(누름 감지용).
-    reverse_button_facing(body_mesh.GetPrim(), bezel_mesh.GetPrim())
-    apply_press_physics(body_mesh.GetPrim(), bezel_mesh.GetPrim(),
-                        press_depth=press_depth, press_stiffness=press_stiffness)
-
-    # symbol = body +Y 앞면의 GeomSubset (circle/rectangle/square 와 동일 방식 / 평탄화 호환).
-    _add_symbol_subset(stage, body_mesh, body_outline_count)
+    outer = _stadium_outline(bezel['outer_w'], bezel['outer_h'], 16)
+    inner = _stadium_outline(bezel['inner_w'], bezel['inner_h'], 16)
+    bezel_mesh = create_bezel(stage, f'/{prim_name}/bezel', outer, inner, bezel['depth'])
+    outline = _stadium_outline(body['width'], body['height_z'], 16)
+    body_mesh, body_outline_count = create_body(
+        stage, f'/{prim_name}/body', outline, body['width'], body['height_z'], body['depth'])
+    mount_button(body_mesh, bezel_mesh, body_outline_count, bezel['depth'], common)
 
     stage.Save()
     return out_path

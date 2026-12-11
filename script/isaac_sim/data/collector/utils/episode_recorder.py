@@ -31,12 +31,25 @@ auto 모드(무인 루프)는 에피소드당 1개인 메타를 aux 그룹 **att
     teleop 은 auto 전용 값을 안 주므로 attrs 미기록(하위호환).
 """
 
+from contextlib import contextmanager
+from itertools import count
 import math
 import os
 from pathlib import Path
 from typing import Optional
 
 import numpy as np
+
+
+def _copy_frame_vector(field_name, values, length):
+    """Snapshot one finite float32 state or command vector before buffering the frame."""
+    vector = np.array(values, dtype=np.float32, copy=True)
+    expected_shape = (length,)
+    if vector.shape != expected_shape:
+        raise ValueError(f"{field_name} shape={vector.shape}, 기대={expected_shape}")
+    if not np.all(np.isfinite(vector)):
+        raise ValueError(f"{field_name}에 유한하지 않은 값이 있습니다")
+    return vector
 
 
 class EpisodeRecorder:
@@ -202,41 +215,18 @@ class EpisodeRecorder:
         # append를 섞으면 뒤쪽 카메라/depth 실패 시 앞쪽 버퍼만 늘어나는 부분 commit이 생긴다.
         # copy=True는 Isaac Lab이 제자리 갱신하는 sensor/robot tensor의 numpy view를
         # 에피소드 버퍼에서 분리한다(그렇지 않으면 과거 프레임이 마지막 값으로 변할 수 있음).
-        joint_pos = np.array(joint_pos, dtype=np.float32, copy=True)
-        joint_vel = np.array(joint_vel, dtype=np.float32, copy=True)
-        joint_target = np.array(joint_target, dtype=np.float32, copy=True)
-        expected_shape = (len(self.joint_names),)
-        for field_name, values in (
-            ("joint_pos", joint_pos),
-            ("joint_vel", joint_vel),
-            ("joint_target", joint_target),
-        ):
-            if values.shape != expected_shape:
-                raise ValueError(f"{field_name} shape={values.shape}, 기대={expected_shape}")
-            if not np.all(np.isfinite(values)):
-                raise ValueError(f"{field_name}에 유한하지 않은 값이 있습니다")
-        mobile_expected_shape = (len(self.mobile_names),)
+        joint_count = len(self.joint_names)
+        joint_pos = _copy_frame_vector("joint_pos", joint_pos, joint_count)
+        joint_vel = _copy_frame_vector("joint_vel", joint_vel, joint_count)
+        joint_target = _copy_frame_vector("joint_target", joint_target, joint_count)
         if self.mobile_names:
             if mobile_velocity is None or mobile_command is None:
                 raise ValueError(
                     "mobile 저장이 활성인데 mobile_velocity/mobile_command가 누락됐습니다"
                 )
-            mobile_velocity = np.array(
-                mobile_velocity, dtype=np.float32, copy=True
-            )
-            mobile_command = np.array(
-                mobile_command, dtype=np.float32, copy=True
-            )
-            for field_name, values in (
-                ("mobile_velocity", mobile_velocity),
-                ("mobile_command", mobile_command),
-            ):
-                if values.shape != mobile_expected_shape:
-                    raise ValueError(
-                        f"{field_name} shape={values.shape}, 기대={mobile_expected_shape}"
-                    )
-                if not np.all(np.isfinite(values)):
-                    raise ValueError(f"{field_name}에 유한하지 않은 값이 있습니다")
+            mobile_count = len(self.mobile_names)
+            mobile_velocity = _copy_frame_vector("mobile_velocity", mobile_velocity, mobile_count)
+            mobile_command = _copy_frame_vector("mobile_command", mobile_command, mobile_count)
         elif mobile_velocity is not None or mobile_command is not None:
             raise ValueError(
                 "mobile_names가 비어 있는데 mobile_velocity/mobile_command가 전달됐습니다"
@@ -292,13 +282,12 @@ class EpisodeRecorder:
             return None
 
         self._validate_buffer_lengths()
-        episode_index = self._next_index()
-        final_path = self.run_dir / f"episode_{episode_index:04d}.hdf5"
-        path = self.run_dir / f".episode_{episode_index:04d}.hdf5.partial"
-        path.unlink(missing_ok=True)
         string_dt = h5py.string_dtype(encoding="utf-8")
 
-        with h5py.File(path, "w") as handle:
+        with (
+            self._reserve_episode_path() as (episode_index, partial_path, final_path),
+            h5py.File(partial_path, "x") as handle,
+        ):
             handle.attrs["contract_ver"] = "v2"
             handle.attrs["robot_type"] = self.robot_type
             handle.attrs["task_desc"] = self.task_desc
@@ -354,17 +343,12 @@ class EpisodeRecorder:
             aux.create_dataset("dest_floor", data=np.array(self._dest_floor, dtype=string_dt))
             aux.create_dataset("sim_step", data=np.asarray(self._sim_step, dtype=np.int64))
             # auto 모드 에피소드-레벨 메타(있을 때만; 시계열 아니라 attrs).
-            if "goal_pose" in self._episode_meta:
-                aux.attrs["goal_pose"] = self._episode_meta["goal_pose"]
-            if "button_role" in self._episode_meta:
-                aux.attrs["button_role"] = self._episode_meta["button_role"]
-            if "button_key" in self._episode_meta:
-                aux.attrs["button_key"] = self._episode_meta["button_key"]
-            if "sample_seed" in self._episode_meta:
-                aux.attrs["sample_seed"] = self._episode_meta["sample_seed"]
-            if "sample_index" in self._episode_meta:
-                aux.attrs["sample_index"] = self._episode_meta["sample_index"]
             for key in (
+                "goal_pose",
+                "button_role",
+                "button_key",
+                "sample_seed",
+                "sample_index",
                 "spawn_parameters",
                 "spawn_pose_requested",
                 "spawn_pose_actual",
@@ -375,7 +359,6 @@ class EpisodeRecorder:
             if success is not None:
                 aux.attrs["success"] = np.uint8(1 if success else 0)
 
-        os.replace(path, final_path)
         self._reset_buffers()
         self.recording = False
         return final_path
@@ -423,9 +406,33 @@ class EpisodeRecorder:
                 f"에피소드 버퍼 길이 불일치(joint_pos={expected}): {mismatched}"
             )
 
+    @contextmanager
+    def _reserve_episode_path(self):
+        """Reserve an index until the closed HDF5 file is published or its write fails."""
+        for index in count(self._next_index()):
+            final_path = self.run_dir / f"episode_{index:04d}.hdf5"
+            reservation = self.run_dir / f".{final_path.name}.partial"
+            try:
+                reservation.mkdir()
+            except FileExistsError:
+                # Another writer owns this slot, or a crashed writer left it for recovery.
+                continue
+
+            partial_path = reservation / final_path.name
+            try:
+                # A writer may have published since we scanned the completed files.
+                if final_path.exists():
+                    continue
+                yield index, partial_path, final_path
+                os.replace(partial_path, final_path)
+                return
+            finally:
+                partial_path.unlink(missing_ok=True)
+                reservation.rmdir()
+
     def _next_index(self) -> int:
-        """run_dir 내 episode_%04d.hdf5 스캔 → 다음 인덱스(기존과 충돌 없이 증번)."""
-        existing = sorted(self.run_dir.glob("episode_*.hdf5"))
+        """First candidate index after the existing completed episodes."""
+        existing = self.run_dir.glob("episode_*.hdf5")
         max_index = -1
         for path in existing:
             stem = path.stem.split("_")[-1]

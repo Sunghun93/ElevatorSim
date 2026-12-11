@@ -54,9 +54,8 @@ for _support_dir in (_ELEVATOR_DIR, _UTILS_DIR):
 from elevator_config import ElevatorConfig             # noqa: E402
 from elevator_controller import ElevatorController      # noqa: E402
 from asset_registry import get_asset_spec_from_dir      # noqa: E402
-from scene_assembler import (SceneLibrary, assemble_cabin,         # noqa: E402
-                             assemble_floors, clear_floor_scopes,
-                             preflight_scene_geometry)
+from scene_assembler import assemble_cabin, clear_floor_scopes, SceneLibrary
+from multifloor_runtime import add_default_lights, assemble_floor_slots, prepare_building, run_and_close
 from episode_director import sample_episode             # noqa: E402
 from landing_door_controller import LandingDoorController  # noqa: E402
 # collector-local (이 디렉토리). config_loader 가 elevator/scene_assembler 를 import → 위 sys.path 추가 이후에 둠
@@ -96,10 +95,8 @@ def run_episode(
     clear_floor_scopes(stage, ENV_PREFIX)
     plan, floors, halt_labels = sample_episode(label_pool, cfg.slot_spacing,
                                                max_stops=cfg.episode_max_stops, random_gen=random_gen)
-    mapping = assemble_floors(stage, ENV_PREFIX, floors, plan, library,
-                              random_gen=random_gen, env_dock_y=cfg.env_dock_y)
-    from scene_assembler import assemble_landing_sills
-    assemble_landing_sills(stage, ENV_PREFIX, floors, asset_spec=spec)
+    mapping, _ = assemble_floor_slots(stage, ENV_PREFIX, floors, plan, library,
+                                     cfg=cfg, spec=spec, random_gen=random_gen)
     env_names = [Path(slot['env']).name if slot['env'] else '-' for slot in mapping.values()]
     print(f"  plan: {plan.start} → {plan.target}  halts={halt_labels}  envs={env_names}")
 
@@ -128,19 +125,16 @@ def run_episode(
     ev.cabin.reset(floors.height(plan.start))
 
     ev.start_trip(from_floor=plan.start, to_floor=plan.target, stops=plan.stops)
-    step = 0
-    while simulation_app.is_running():
+    for step in range(1, STEP_LIMIT + 1):
+        if not simulation_app.is_running():
+            raise RuntimeError(f"Simulation closed before arrival at {plan.target}")
         sim.step()
         trip_done = ev.update(SIM_DT)
         # landing 문 = cabin 문 progress 미러(현재 cabin 층 패널만 동기 개폐)
         landing.apply(ev.cabin.current_z(), ev.doors.progress)
         if trip_done:
-            break
-        step += 1
-        if step > STEP_LIMIT:
-            print("  [warn] step 상한 초과 — 강제 종료")
-            break
-    return f"{plan.start}→{plan.target} (steps={step}, z={ev.cabin.current_z():.2f})"
+            return f"{plan.start}→{plan.target} (steps={step}, z={ev.cabin.current_z():.2f})"
+    raise RuntimeError(f"Trip {plan.start}→{plan.target} did not arrive within {STEP_LIMIT} steps")
 
 
 def main():
@@ -172,25 +166,11 @@ def main():
     random_gen = random.Random(seed)
     indicator_random = random.Random(seed ^ 0x494E4449)
 
-    from source_asset import is_source_assembly, configure_source_appearance
-    configure_source_appearance(library, cfg)
-    checked_facades = preflight_scene_geometry(library, spec)
-    geometry = spec.geometry
-    print(
-        f"  [geometry] spec={spec.spec_path} doorway="
-        f"{geometry.doorway_width:.3f}x{geometry.doorway_height:.3f}m "
-        f"wall_t={geometry.wall_thickness:.3f}m "
-        f"door_t={geometry.selected_door_thickness:.3f}m "
-        f"cabin_y={geometry.cabin_root_y:.3f}m "
-        f"facades_checked={len(checked_facades)}")
+    prepare_building(library, spec, cfg)
 
     sim = SimulationContext(sim_utils.SimulationCfg(dt=SIM_DT, device=args_cli.device))
     sim.set_camera_view(eye=[3.5, -3.5, 2.2], target=[0.0, 1.0, 1.0])
-    if not is_source_assembly(library):
-        sim_utils.DomeLightCfg(intensity=800.0).func(
-            "/World/dome", sim_utils.DomeLightCfg(intensity=800.0))
-        sim_utils.DistantLightCfg(intensity=2000.0).func(
-            "/World/light", sim_utils.DistantLightCfg(intensity=2000.0))
+    add_default_lights(library)
     stage = omni.usd.get_context().get_stage()
 
     # ── setup(1회): 공유 cabin 배치 (floors 는 매 에피소드 재조립) ──
@@ -221,10 +201,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    finally:
-        if args_cli.headless:
-            # Detach Isaac Lab's timeline stop callback before Kit closes the stage.
-            SimulationContext.clear_instance()
-        simulation_app.close()
+    run_and_close(main, simulation_app, clear_context=args_cli.headless)
